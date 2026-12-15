@@ -10,3 +10,14 @@ h1{font-size:clamp(34px,4.1vw,76px)}
 article p{font-size:clamp(16px,1.05vw,19px)}
 .links{font-size:16px}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.intro{grid-column:1;grid-row:1;padding:30px 0}.hero img{grid-column:1;grid-row:2;max-height:none;width:100%;height:auto}.projects{grid-template-columns:1fr}article{grid-template-columns:56px 1fr}}
+/* Fit the complete desktop composition into a normal viewport. */
+@media(min-width:901px){
+.wrap{max-width:1600px;padding:0 2.2vw}
+header{padding:12px 16px;gap:16px;flex-wrap:nowrap}
+.brand{gap:14px;font-size:clamp(16px,1.5vw,24px)}.brand strong{font-size:clamp(26px,2.5vw,38px)}.brand small{font-size:12px}nav{gap:clamp(10px,1.5vw,24px);font-size:14px}
+.hero{height:clamp(280px,44vh,440px);grid-template-columns:46% 54%;overflow:hidden}
+.hero img{height:100%;max-height:100%;min-height:0;object-fit:contain;object-position:right center;align-self:stretch}
+.intro{padding:16px;min-width:0}h1{font-size:clamp(30px,min(3.5vw,6.5vh),62px);margin-bottom:18px}.intro p{font-size:clamp(15px,1.3vw,20px);margin-bottom:18px}.meta{font-size:13px;gap:8px}
+.projects{gap:16px;margin:18px 0 22px}article{grid-template-columns:clamp(38px,4vw,60px) minmax(0,1fr);gap:12px;padding:16px}article svg{height:48px;padding-right:8px}h2{font-size:clamp(20px,1.8vw,28px)}h3{font-size:14px;margin-bottom:6px}article p{font-size:15px;line-height:1.4;margin:4px 0 14px}.links{font-size:14px;gap:8px}.links a+a:before{margin-right:8px}footer{padding:16px 0;gap:16px}footer section{padding:0 16px}footer h2{font-size:18px}footer p{font-size:13px}
+}
+@media(max-width:900px){.hero{height:auto}.hero img{height:auto;object-fit:contain}.projects{grid-template-columns:1fr}footer{grid-template-columns:1fr}footer section+section{border-left:0}}
