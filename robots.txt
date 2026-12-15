@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://timox.github.io/sitemap.xml
