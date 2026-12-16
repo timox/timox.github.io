@@ -1,0 +1,31 @@
+.lead, .row {
+  display: grid;
+  align-items: start;
+  gap: clamp(24px, 5vw, 86px);
+  padding: clamp(28px, 4vw, 64px) 16px;
+}
+.lead { grid-template-columns: 5fr 6fr; align-items: center; }
+.lead h1 { font-size: clamp(32px, 5vw, 78px); margin: 12px 0; }
+.label, .row h3, summary { color: var(--accent); }
+.label { text-transform: uppercase; letter-spacing: .1em; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 26px 0; }
+.download { padding: 12px 18px; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: bold; }
+.download:hover { color: var(--bg); background: white; }
+.fine, figcaption, .actions, .label { font-size: 14px; }
+figure { margin: 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+figcaption { margin-top: 10px; color: var(--muted); }
+.row { grid-template-columns: 1fr 2fr; border-top: 1px solid var(--line); }
+.row > div { max-width: 76ch; min-width: 0; }
+.row h3 { font-size: 18px; font-weight: bold; }
+.row p, .fine { color: var(--muted); }
+.row p { margin: 0 0 16px; }
+.row strong { color: var(--text); }
+.row p + h3 { margin-top: 30px; }
+summary { cursor: pointer; }
+details p { padding-top: 10px; }
+pre { background: #222; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .lead, .row { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+  .lead h1 { font-size: clamp(32px, 8vw, 56px); }
+}
