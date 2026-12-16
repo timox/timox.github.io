@@ -28,6 +28,7 @@
         </div>
         <p>Both can coexist. Accept the separate SuperCollider 3.14.1 x64 installation offered by Setup, even if you have SCMixer. Rescan VST3 effects in your host.</p>
         <p class="fine">Unsigned installers. <a href="#docs">Check the SHA256 sums and guides</a>.</p>
+        <p><a href="#synthdef">Adapt a SuperCollider SynthDef ↓</a></p>
       </div>
       <figure>
         <a href="../assets/sc-vst/direct-renoise-detune.png"><img src="../assets/sc-vst/direct-renoise-detune.png" width="931" height="723" alt="Timox SC FX Direct in Renoise with separate left and right detune controls. Open full size."></a>
@@ -82,6 +83,28 @@
         <a href="../assets/sc-vst/capture-cas-4-firefox-vers-live.png"><img src="../assets/sc-vst/capture-cas-4-firefox-vers-live.png" width="1298" height="688" loading="lazy" alt="The relay output feeds Ableton Live inputs 1/2 and Live feeds the SSL interface. Open full size."></a>
         <figcaption>Follow RELAI-OUT to Live. Renoise still hosts the effect.</figcaption>
       </figure>
+    </section>
+    <section class="row" id="synthdef">
+      <h2>Adapt a SuperCollider SynthDef</h2>
+      <div>
+        <p><strong>Start with the SuperCollider source.</strong> In both SC-VST 1.2.4 effects, the editor takes a Function. The plug-in wraps it in a SynthDef and compiles it with sclang. A compiled <code>.scsyndef</code> file alone cannot be imported here.</p>
+        <h3>Try a stereo low-pass filter</h3>
+        <p>Play a loop at low volume. Replace the contents of <strong>Fonction SuperCollider</strong> with this function in either Direct or TimoxVasio SC FX.</p>
+        <pre><code>// @range freq 200 8000
+// @range niveau 0 1
+{ |input, freq, niveau|
+    LPF.ar(input, freq) * niveau
+}</code></pre>
+        <p>Click <strong>Start SC</strong> if stopped, or <strong>Évaluer le code</strong> (Ctrl + Enter) if running. Set Dry/Wet to 100%, raise <code>niveau</code> to 0.5 and sweep <code>freq</code> down from 8000 Hz. The high frequencies should fade. At zero gain the wet signal is silent.</p>
+        <h3>What to keep from your SynthDef</h3>
+        <ul>
+          <li>Keep the DSP between the input and output calls. Replace the bus read with <code>input</code>, the first argument. Remove the outer <code>SynthDef</code>, <code>.add</code>, bus writes and playback commands. The plug-in owns the buses and node lifetime.</li>
+          <li>Return the audio as the last expression. The wrapper repeats a mono signal on both sides and keeps the first two channels of a larger array.</li>
+          <li>Expose up to 16 numeric arguments after <code>input</code>. Give each a named <code>// @range</code> line with a minimum and maximum. The default range is 0 to 1.</li>
+          <li>Use UGens available in the embedded engine. A buffer number or a custom UGen from a separate scsynth session does not bring that resource into the plug-in. Only evaluate source you trust.</li>
+        </ul>
+        <p>Check the <a href="https://github.com/timox/SC-VST/blob/v1.2.4/direct/compile.scd">actual SynthDef wrapper</a> or try the <a href="../scmixer/#synthdef">same low-pass filter in SCMixer</a>.</p>
+      </div>
     </section>
     <section class="row" id="docs">
       <h2>Guides in French</h2>
