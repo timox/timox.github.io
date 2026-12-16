@@ -25,6 +25,7 @@
         <div class="actions"><a class="download" href="https://github.com/timox/SCMixer/releases/download/v0.2.14/SCMixer-0.2.14-Setup.exe">Download 0.2.14 ↓</a><a href="#docs">Guides &amp; checksums</a></div>
         <p>First <a href="../timoxvasio/">set up TimoxVasio</a> (1.3.5 or later) and test your output. SCMixer includes SuperCollider 3.14.1 and VSTPlugin 0.6.2. If Node.js 22 or later is missing, accept Node.js 24 LTS in Setup and keep <strong>Add to PATH</strong> selected.</p>
         <p class="fine">Upgrading? Back up <code>%LOCALAPPDATA%\SCMixer</code> first.</p>
+        <p><a href="#synthdef">Adapt a SynthDef in SCMixer ↓</a></p>
       </div>
       <figure>
         <a href="../assets/scmixer/scmixer-console.png"><img src="../assets/scmixer/scmixer-console.png" width="1920" height="1032" alt="SCMixer console with Renoise feeding the Master and a silent Cue output. Open full size."></a>
@@ -79,6 +80,23 @@
         <a href="../assets/scmixer/scmixer-vue-master.png"><img src="../assets/scmixer/scmixer-vue-master.png" width="1920" height="1032" loading="lazy" alt="Master stages, spectrum, dynamics curves and separate Master and Cue meters. Open full size."></a>
         <figcaption>Only Master is carrying audio here. Check the stage indicators before interpreting the dynamics curves.</figcaption>
       </figure>
+    </section>
+    <section class="row" id="synthdef">
+      <h2>Adapt a SynthDef in SCMixer</h2>
+      <div>
+        <p><strong>SCMixer 0.2.14 builds the SynthDef for you.</strong> You can edit the processing expression in a copy of a source high-pass or low-pass filter, or a Master/Cue compressor or limiter. Other stages, including the EQ, have no formula editor in this release.</p>
+        <h3>Give a low-pass filter a level control</h3>
+        <ol>
+          <li>In <strong>Traitements</strong>, select a source, open <strong>Passe-bas</strong> and choose the <code>LPF</code> model. Open <strong>Fiche DSP → Variantes → Créer une variante pour modifier</strong>.</li>
+          <li>Click <strong>Ajouter une variable</strong>. Name it <code>niveau</code>, set the minimum to 0, maximum to 1 and default to 1.</li>
+          <li>Wrap the existing formula in parentheses and multiply by <code>niveau</code>. For this LPF model the complete expression is</li>
+        </ol>
+        <pre><code>(LPF.ar(dry, cutoff, lg.(\mul, 1), lg.(\add, 0))) * niveau</code></pre>
+        <p>Click <strong>Vérifier</strong>, then <strong>Enregistrer</strong>. Select the target and apply the variant. With the stage active, move its cutoff and set <code>niveau</code> to 0.5 to halve the filtered amplitude. At 1 you recover the original filter. Reapply after editing the library copy. Each target keeps a snapshot.</p>
+        <h3>What the validator accepts</h3>
+        <p>Use one expression with the model’s permitted calls, existing arguments and declared controls. Here <code>dry</code> is the source signal and <code>cutoff</code> comes from the filter. Preserve the source channel count, or stereo for a Master/Cue stage. SCMixer handles routing and bypass. It rejects bus access such as <code>In.ar</code> or <code>Out.ar</code>, full SynthDef scripts and undeclared variables. There is no <code>.scsyndef</code> import in this editor.</p>
+        <p>For a free-form stereo function, use <a href="../sc-vst/#synthdef">SC-VST’s function editor</a>. For a new native SCMixer model, register the SynthDef and controls in the <a href="https://github.com/timox/SCMixer/blob/v0.2.14/engine/src/contract/synthdef-catalog.js">catalogue</a>, add the graph selector and test channel widths and defaults. See the <a href="https://github.com/timox/SCMixer/blob/v0.2.14/AGENTS.md#ajouter-une-variante-de-traitement">integration checklist</a> and <a href="https://github.com/timox/SCMixer/blob/v0.2.14/engine/tests/variant-formula.test.js">formula tests</a>.</p>
+      </div>
     </section>
     <section class="row" id="docs">
       <h2>Guides in French</h2>
