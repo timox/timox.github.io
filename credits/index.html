@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open source &amp; credits · timox</title>
+  <meta name="description" content="The code we studied, the ideas we borrowed and the people behind the tools that made TimoxVasio, SCMixer and SC-VST possible.">
+  <link rel="icon" href="../assets/icon.svg">
+  <link rel="canonical" href="https://timox.github.io/credits/">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><strong>timox<span>/</span></strong><div>audio projects<small>Reliable software for inaudible music.</small></div></a>
+    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../timoxvasio/">TimoxVasio</a><a href="../scmixer/">SCMixer</a><a href="../sc-vst/">SC-VST</a><a href="./" aria-current="page">Credits</a></nav>
+  </header>
+  <main>
+    <section class="ack">
+      <p class="label">TimoxVasio / SCMixer / SC-VST</p>
+      <h1>Thanks to open source<span>.</span></h1>
+      <p>These three projects exist largely because other people shared their code. We could follow an audio buffer from the driver to the application, test our assumptions and understand why a device disappeared from a menu. Thank you to everyone who wrote, documented, reviewed and maintained that code.</p>
+      <p class="fine"><a href="#asio">Learning ASIO</a> · <a href="#design">Design influences</a> · <a href="#audio">Audio projects</a> · <a href="#tools">Tools</a> · <a href="#licenses">Licences</a></p>
+    </section>
+    <section class="row" id="asio">
+      <h2>Learning ASIO by reading code</h2>
+      <div>
+        <p>We studied the sources of four projects to understand how applications, drivers and audio servers work together.</p>
+        <h3><a href="https://gitlab.freedesktop.org/pipewire/pipewire">PipeWire</a></h3>
+        <p>How does a graph of clients keep time? PipeWire gave us a way to think about clocks and scheduling. Its <code>pw-top</code> and <code>pw-profiler</code> inspired the TimoxVasio graph profiler, which shows how much of each audio cycle clients spend waiting or processing.</p>
+        <h3><a href="https://github.com/mixxxdj/mixxx">Mixxx</a> and <a href="https://github.com/PortAudio/portaudio">PortAudio</a></h3>
+        <p>We followed device discovery from <a href="https://github.com/PortAudio/portaudio/blob/master/src/hostapi/asio/pa_asio.cpp">PortAudio’s ASIO backend</a> into Mixxx. PortAudio reported all 256 inputs and outputs. In the Mixxx 2.6 beta build we tested, the channel count was stored in an eight-bit unsigned integer. Its maximum was 255. Mixxx treated both counts as invalid and hid the device.</p>
+        <p>Reading <a href="https://github.com/mixxxdj/mixxx/blob/e1c1e5b72b/src/audio/types.h">the channel type in that build</a> explained why the driver was missing from the list. We kept the <a href="https://github.com/timox/TimoxVasio/blob/main/docs/mixxx-256-channel-compatibility.en.md">probe results and diagnosis</a> so others can check the same path.</p>
+        <h3><a href="https://github.com/jackaudio/jack2">JACK Audio Connection Kit</a></h3>
+        <p>JACK gave us a working example of applications exchanging audio through ports. The original task was to get Mixxx and Renoise into SuperCollider on separate channels under Windows.</p>
+        <p>We checked the driver against <a href="https://github.com/audiosdk/asio/blob/main/common/iasiodrv.h">Steinberg’s IASIO interface</a>. See the <a href="https://github.com/timox/TimoxVasio/blob/main/docs/ASIO_CONFORMITE.en.md">driver checks</a> and our <a href="https://github.com/timox/TimoxVasio/blob/main/docs/ASIO_WASAPI_GUIDE.en.md">WASAPI notes</a> on <a href="https://github.com/dechamps/FlexASIO">FlexASIO</a> and <a href="https://github.com/levmin/ASIO2WASAPI">ASIO2WASAPI</a>.</p>
+      </div>
+    </section>
+    <section class="row" id="design">
+      <h2>Ideas we studied</h2>
+      <div>
+        <h3>Reading a mixer at a glance</h3>
+        <p><a href="https://github.com/slaygon/sidbase">Slaygon’s SIDbase</a> and its egui-daw widgets inspired the spectrum for each SCMixer lane and the hatching that makes mute visible without relying on colour. They also prompted <a href="https://github.com/timox/TimoxVasio/pull/19">TimoxVasio port meter and cable drop zone studies</a>.</p>
+        <p><a href="https://github.com/lemonxah/zestbay">ZestBay</a> shaped the SCMixer interface. Look for the layered panels, fine borders, tinted badges and pairing of <a href="https://github.com/IBM/plex">IBM Plex Sans and Mono</a> in the <a href="https://github.com/timox/SCMixer/blob/main/docs/design/projets-inspiration.md">design studies and mockups</a>.</p>
+        <h3>Taking a sound into a DAW</h3>
+        <p>Our <a href="https://github.com/timox/SCMixer/blob/main/renoise/README.md">Renoise research</a> explored <a href="https://github.com/asb2m10/plugincollider">PluginCollider</a> for running scsynth in a plug-in, <a href="https://github.com/rjungemann/hypercollider">HyperCollider</a> for WebAssembly, <a href="https://faust.grame.fr/">Faust</a> for DSP generation and <a href="https://github.com/alikthename/Musical-Design-in-Supercollider">Musical Design in SuperCollider</a> for synthesis and synchronisation examples.</p>
+        <p><a href="https://www.renoise.com/">Renoise</a>, <a href="https://www.ableton.com/live/">Ableton Live</a>, Mixxx, <a href="https://www.mozilla.org/firefox/">Firefox</a>, <a href="https://obsproject.com/">OBS Studio</a> and <a href="https://kilohearts.com/products/clipper">Kilohearts Clipper</a> appear in our examples. <a href="https://www.reaper.fm/">REAPER’s ReaRoute</a> and <a href="https://vb-audio.com/">VB-Audio</a> were among the routing options we explored.</p>
+      </div>
+    </section>
+    <section class="row" id="audio">
+      <h2>Audio software we build on</h2>
+      <div>
+        <h3>SuperCollider</h3>
+        <p>James McCartney and the <a href="https://github.com/supercollider/supercollider">SuperCollider community</a> gave us a language for describing a sound and a server for playing it. SCMixer builds processing chains with it. SC-VST lets you edit a function while listening on a track. Christof Ressi’s <a href="https://git.iem.at/pd/vstplugin">VSTPlugin</a> lets SCMixer host VST effects in SuperCollider.</p>
+        <h3>Drivers, plug-ins and timing</h3>
+        <p>Steinberg publishes the <a href="https://github.com/audiosdk/asio">ASIO</a> and <a href="https://github.com/steinbergmedia/vst3sdk">VST3</a> SDKs. The TimoxVasio MIDI work draws on <a href="https://github.com/microsoft/MIDI">Windows MIDI Services</a> and <a href="https://github.com/Ableton/link">Ableton Link</a>. SC-VST uses the <a href="../timoxvasio/#docs">TimoxVasio client SDK</a> for its relay.</p>
+        <h3>Network audio and hardware</h3>
+        <p>TimoxVasio’s network module builds on <a href="https://github.com/ripxorip/PWAR">ripxorip’s PipeWire ASIO Relay</a>. Each peer can act as client and server, between two Windows machines or between Windows and Linux. See our <a href="https://github.com/timox/TimoxVasio/tree/main/pwar">PWAR changes</a>.</p>
+        <p>The SSL 12 controls owe a debt to <a href="https://github.com/xenicle/douze">xenicle’s Douze</a>. Its public protocol notes, captures and <code>sslctl.py</code> helped us understand the interface. See the <a href="https://github.com/timox/TimoxVasio/blob/main/include/ssl12_protocol.h">adaptation notes</a>.</p>
+        <p>Virtual device work uses <a href="https://github.com/vadimgrn/usbip-win2">usbip-win2</a>. We explored USB audio with <a href="https://github.com/Alia5/VIIPER">VIIPER</a>. The separate native driver prototype adapts Microsoft’s <a href="https://github.com/microsoft/Windows-driver-samples/tree/main/audio/sysvad">SysVAD sample</a>.</p>
+      </div>
+    </section>
+    <section class="row" id="tools">
+      <h2>Interfaces &amp; tools</h2>
+      <div>
+        <p><a href="https://www.qt.io/">Qt</a>, Qt Quick and QML power the SCMixer desktop. <a href="https://nodejs.org/">Node.js</a> runs its engine service. The TimoxVasio panel uses <a href="https://www.electronjs.org/">Electron</a>, <a href="https://react.dev/">React</a> and <a href="https://reactflow.dev/">React Flow</a> for the patchbay.</p>
+        <p>TimoxVasio and SC-VST use <a href="https://github.com/yhirose/cpp-httplib">Yuji Hirose’s cpp-httplib</a> and <a href="https://github.com/nlohmann/json">Niels Lohmann’s JSON for Modern C++</a>.</p>
+        <details><summary>JavaScript packages and development tools</summary>
+          <p>SCMixer uses <a href="https://github.com/crucialfelix/supercolliderjs">supercolliderjs</a>, Express, JSON5, ws, YAML and Zod, with ESLint, @eslint/js, globals and Prettier. See the <a href="https://github.com/timox/SCMixer/blob/main/engine/package.json">engine manifest</a> and <a href="https://github.com/timox/SCMixer/blob/main/engine/package-lock.json">full dependency tree</a>.</p>
+          <p>TimoxVasio also uses React DOM, Axios, electron-is-dev, ws, Testing Library DOM, concurrently, electron-builder, react-scripts, Swagger UI and wait-on. See the <a href="https://github.com/timox/TimoxVasio/blob/main/gui/package.json">panel manifest</a> and <a href="https://github.com/timox/TimoxVasio/blob/main/gui/package-lock.json">full dependency tree</a>.</p>
+        </details>
+        <details><summary>Building, packaging and documentation</summary>
+          <p><a href="https://cmake.org/">CMake</a>, Visual Studio, <a href="https://doc.qt.io/qtinstallerframework/">Qt Installer Framework</a>, <a href="https://jrsoftware.org/isinfo.php">Inno Setup</a>, <a href="https://nsis.sourceforge.io/">NSIS</a> and GitHub Actions help build and distribute the software. <a href="https://www.openapis.org/">OpenAPI</a>, <a href="https://mermaid.js.org/">Mermaid</a> and GitHub Pages help us document it.</p>
+        </details>
+      </div>
+    </section>
+    <section class="row" id="licenses">
+      <h2>Licences &amp; notices</h2>
+      <div>
+        <p>Reading source, adapting code and shipping a library are different forms of reuse. Check the notices for the version you distribute.</p>
+        <p><strong>TimoxVasio</strong> · <a href="https://github.com/timox/TimoxVasio/blob/main/docs/LICENSING.en.md">GPLv3 and ASIO SDK</a> · <a href="https://github.com/timox/TimoxVasio/tree/main/vendor">Libraries</a> · <a href="https://github.com/timox/TimoxVasio/tree/main/gui/legal">Installer notices</a> · <a href="https://github.com/timox/TimoxVasio/blob/main/native-windows-audio/driver/THIRD_PARTY_NOTICES.md">Driver prototype</a></p>
+        <p><strong>SCMixer</strong> · <a href="https://github.com/timox/SCMixer#readme">SuperCollider and Qt terms</a> · <a href="https://github.com/timox/SCMixer/blob/main/renoise/eq3/THIRD_PARTY_NOTICES.md">EQ3 notices</a></p>
+        <p><strong>SC-VST</strong> · <a href="https://github.com/timox/SC-VST/blob/main/LICENSE">GPLv3</a> · <a href="https://github.com/timox/SC-VST/tree/main/third_party">Third-party licences</a></p>
+      </div>
+    </section>
+
+  </main>
+  <footer>
+    <section><h2>Routing</h2><p><a href="../timoxvasio/">Set up TimoxVasio</a></p></section>
+    <section><h2>Processing</h2><p><a href="../scmixer/">SCMixer</a> · <a href="../sc-vst/">SC-VST</a></p></section>
+    <section><h2>Contribute</h2><p><a href="https://github.com/timox/timox.github.io/issues">Suggest a credit or correction</a></p></section>
+  </footer>
+</div>
+</body>
+</html>

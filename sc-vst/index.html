@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SC-VST 1.2.4 for Windows · Getting started</title>
+  <meta name="description" content="Choose a SuperCollider VST3 for Windows. Process a track in Renoise or route Firefox through a plug-in to Ableton Live.">
+  <link rel="icon" href="../assets/icon.svg">
+  <link rel="canonical" href="https://timox.github.io/sc-vst/">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><strong>timox<span>/</span></strong><div>audio projects<small>Reliable software for inaudible music.</small></div></a>
+    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../timoxvasio/">TimoxVasio</a><a href="../scmixer/">SCMixer</a><a href="./" aria-current="page">SC-VST</a><a href="../credits/">Credits</a><a href="#docs">Docs</a></nav>
+  </header>
+  <main>
+    <section class="lead">
+      <div>
+        <p class="label">1.2.4 · Windows x64</p>
+        <h1>SC-VST</h1>
+        <p>Two VST3 effects share a SuperCollider editor. Choose <strong>Direct</strong> to process a track in your DAW. Choose <strong>TimoxVasio SC FX</strong> to take audio from another app or send the result to one.</p>
+        <div class="actions">
+          <a class="download" href="https://github.com/timox/SC-VST/releases/download/v1.2.4/Timox-SC-FX-Direct-1.2.4-Setup-x64.exe">Direct 1.2.4 ↓</a>
+          <a class="download" href="https://github.com/timox/SC-VST/releases/download/v1.2.4/TimoxVasio-SC-FX-1.2.4-Setup-x64.exe">TimoxVasio SC FX 1.2.4 ↓</a>
+        </div>
+        <p>Both can coexist. Accept the separate SuperCollider 3.14.1 x64 installation offered by Setup, even if you have SCMixer. Rescan VST3 effects in your host.</p>
+        <p class="fine">Unsigned installers. <a href="#docs">Check the SHA256 sums and guides</a>.</p>
+      </div>
+      <figure>
+        <a href="../assets/sc-vst/direct-renoise-detune.png"><img src="../assets/sc-vst/direct-renoise-detune.png" width="931" height="723" alt="Timox SC FX Direct in Renoise with separate left and right detune controls. Open full size."></a>
+        <figcaption>Direct running on a Renoise track. Open any screenshot at full size. Some views show earlier interfaces.</figcaption>
+      </figure>
+    </section>
+    <section class="row illustrated">
+      <div>
+        <p class="label">01</p>
+        <h2>Start on one track</h2>
+        <p>Play a stereo loop quietly in Renoise and insert <strong>Timox SC FX Direct</strong>. It works with your usual audio driver.</p>
+        <p>Under <strong>Presets</strong>, choose <strong>Direct - 4-10 ms - Clip du retard</strong> and click <strong>Charger</strong>. Select <strong>SC → Start SC</strong>. When the indicator turns green, set <strong>Dry/Wet</strong> to 100% in <strong>Principal</strong> and move a slider.</p>
+      </div>
+      <figure>
+        <a href="../assets/sc-vst/direct.png"><img src="../assets/sc-vst/direct.png" width="931" height="671" loading="lazy" alt="Parametric equaliser preset with centre, width, gain and Dry/Wet controls. Open full size."></a>
+        <figcaption>Try the parametric EQ next. Its controls change with the selected function.</figcaption>
+      </figure>
+    </section>
+    <section class="row illustrated">
+      <div>
+        <p class="label">02</p>
+        <h2>Edit the effect</h2>
+        <p>Open <strong>Fiche DSP</strong> to inspect the arguments of the selected function. In this EQ example, find the frequency control and check its range before changing it.</p>
+        <p>In <strong>Fonction SuperCollider</strong>, edit the function and press <strong>Ctrl + Enter</strong> or click <strong>Évaluer le code</strong>. Turn Dry/Wet down to compare with the original loop.</p>
+      </div>
+      <figure>
+        <a href="../assets/sc-vst/dsp-sheet.png"><img src="../assets/sc-vst/dsp-sheet.png" width="931" height="671" loading="lazy" alt="Fiche DSP showing the frequency argument of the SuperCollider function. Open full size."></a>
+        <figcaption>The DSP sheet connects the names in the function to the controls you hear.</figcaption>
+      </figure>
+    </section>
+    <section class="row illustrated">
+      <div>
+        <p class="label">03</p>
+        <h2>Bring Firefox into Renoise</h2>
+        <p>For the next two examples, <a href="../timoxvasio/">start TimoxVasio</a> (1.3.5 or later) at the project sample rate. Select its ASIO driver in Renoise.</p>
+        <p>Play audio in Firefox. Insert <strong>TimoxVasio SC FX</strong> in Renoise and click <strong>Start SC</strong>. Under <strong>Principal</strong>, set IN to the Windows Firefox pair 1/2 and OUT to <strong>Piste</strong>. Click <strong>Appliquer IN/OUT</strong>.</p>
+        <p>Look for <strong>IN on, OUT off</strong>. If Firefox is missing, reopen the list while audio is playing.</p>
+      </div>
+      <figure>
+        <a href="../assets/sc-vst/capture-cas-2-firefox-in.png"><img src="../assets/sc-vst/capture-cas-2-firefox-in.png" width="1074" height="434" loading="lazy" alt="Firefox WASAPI audio enters RELAI-IN and RELAI-OUT remains unused. Open full size."></a>
+        <figcaption>Earlier TimoxVasio patchbay. The processed signal stays on the Renoise track.</figcaption>
+      </figure>
+    </section>
+    <section class="row illustrated">
+      <div>
+        <p class="label">04</p>
+        <h2>Send the result to Live</h2>
+        <p>Keep Firefox playing. In Ableton Live, select the TimoxVasio ASIO driver. Set an audio track to <strong>In 1/2</strong> and monitoring to <strong>In</strong>. Check that Live feeds your listening outputs.</p>
+        <p>In the Renoise plug-in, change OUT to Live 1/2 and apply again. With <strong>IN on, OUT on</strong>, listen through Live. The Renoise track now stays silent.</p>
+      </div>
+      <figure>
+        <a href="../assets/sc-vst/capture-cas-4-firefox-vers-live.png"><img src="../assets/sc-vst/capture-cas-4-firefox-vers-live.png" width="1298" height="688" loading="lazy" alt="The relay output feeds Ableton Live inputs 1/2 and Live feeds the SSL interface. Open full size."></a>
+        <figcaption>Follow RELAI-OUT to Live. Renoise still hosts the effect.</figcaption>
+      </figure>
+    </section>
+    <section class="row" id="docs">
+      <h2>Guides in French</h2>
+      <div><p><a href="https://github.com/timox/SC-VST/blob/main/docs/quickstart.md">Three routing examples</a> · <a href="https://github.com/timox/SC-VST/blob/main/docs/guide-direct.md">Direct editor</a></p><p>These guides follow development. Check the <a href="https://github.com/timox/SC-VST/releases/tag/v1.2.4">release notes and SHA256SUMS</a> for version 1.2.4.</p></div>
+    </section>
+  </main>
+  <footer>
+    <section><h2>Routing</h2><p><a href="../timoxvasio/">Set up TimoxVasio</a></p></section>
+    <section><h2>Processing</h2><p><a href="../scmixer/">SCMixer</a> · <a href="../sc-vst/">SC-VST</a></p></section>
+    <section><h2>Contribute</h2><p><a href="https://github.com/timox/SC-VST">Source</a> · <a href="https://github.com/timox/SC-VST/issues">Issues</a> · <a href="../credits/">Credits</a></p></section>
+  </footer>
+</div>
+</body>
+</html>
