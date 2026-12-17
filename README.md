@@ -20,3 +20,7 @@ Check [SCMixer releases](https://github.com/timox/SCMixer/releases/latest) and [
 The original PNGs under `assets/scmixer/` and `assets/sc-vst/` retain the filenames in each project's `docs/images/` directory. See the [SCMixer gallery](https://github.com/timox/SCMixer/blob/main/docs/captures.md), [SC-VST README](https://github.com/timox/SC-VST#readme), [Direct guide](https://github.com/timox/SC-VST/blob/main/docs/guide-direct.md) and [routing examples](https://github.com/timox/SC-VST/blob/main/docs/quickstart.md). Keep screenshot versions distinct from download versions.
 
 Update `credits/index.html` when studying a new project or integrating code. Link to the original source and explain what it taught us, what we adapted or what we ship. Keep the specific release notices in their respective repositories.
+
+## SC-DSP dictionary
+
+The static [dictionary](sc-dsp/) documents [SC-DSP 1.1.0](https://github.com/timox/SC-DSP/blob/6c70f29d7e1fdf198eefd969d07d6607ccb41160/catalog.json). When updating the catalogue, compare each effect ID, expression, parameter order, range, unit and default with that file. Keep the index, credits and version in sync. The [GFX RLPF screenshot](https://github.com/timox/SCMixer/blob/main/docs/images/renoise-decembre/gfx-rlpf.png) illustrates the older clipboard label.
