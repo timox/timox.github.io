@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SCMixer 0.2.14 for Windows · Getting started</title>
-  <meta name="description" content="Route Renoise and Mixxx into SCMixer, build a SuperCollider effects chain and check the Master and Cue outputs.">
+  <title>SCMixer for Windows · Getting started and 0.2.20 preview</title>
+  <meta name="description" content="Route Renoise and Mixxx into SCMixer, then explore the 0.2.20 preview with one map for all lanes and offline WAV rendering.">
   <link rel="icon" href="../assets/icon.svg">
   <link rel="canonical" href="https://timox.github.io/scmixer/">
   <link rel="stylesheet" href="../assets/style.css">
@@ -19,22 +19,68 @@
   <main>
     <section class="lead">
       <div>
-        <p class="label">0.2.14 · Windows x64</p>
+        <p class="label">Public release · 0.2.14 · Windows x64</p>
         <h1>SCMixer</h1>
         <p>Bring Renoise and Mixxx into one console. Give each source its own effects and listen to a cue mix while the audience hears the Master.</p>
         <div class="actions"><a class="download" href="https://github.com/timox/SCMixer/releases/download/v0.2.14/SCMixer-0.2.14-Setup.exe">Download 0.2.14 ↓</a><a href="#docs">Guides &amp; checksums</a></div>
         <p>First <a href="../timoxvasio/">set up TimoxVasio</a> (1.3.5 or later) and test your output. SCMixer includes SuperCollider 3.14.1 and VSTPlugin 0.6.2. If Node.js 22 or later is missing, accept Node.js 24 LTS in Setup and keep <strong>Add to PATH</strong> selected.</p>
         <p class="fine">Upgrading? Back up <code>%LOCALAPPDATA%\SCMixer</code> first.</p>
-        <p><a href="#synthdef">Adapt a SynthDef in SCMixer ↓</a></p>
+        <p><a href="#lanes">Preview the 0.2.20 lane map ↓</a></p>
+        <p><a href="#start">Start with 0.2.14</a> · <a href="#synthdef">Adapt a SynthDef</a></p>
       </div>
       <figure>
         <a href="../assets/scmixer/scmixer-console.png"><img src="../assets/scmixer/scmixer-console.png" width="1920" height="1032" alt="SCMixer console with Renoise feeding the Master and a silent Cue output. Open full size."></a>
         <figcaption>A Renoise loop playing in SCMixer 0.2.13 with TimoxVasio 1.3.12. Open any screenshot to see it at full size.</figcaption>
       </figure>
     </section>
-    <section class="row illustrated">
+    <section class="row illustrated" id="lanes">
       <div>
-        <p class="label">01</p>
+        <p class="label">0.2.20 preview · Windows</p>
+        <h2>One map for the whole session</h2>
+        <p>Follow the four drum inputs into the <strong>Batterie</strong> transit lane, then trace its sends to the outputs. A dashed line marks a muted send. Each lane keeps its own branches inside its frame.</p>
+        <p>In 0.2.20, <strong>Couloirs</strong> replaces the <strong>Traitements</strong> tab and the separate list view. Choose <strong>Tout voir</strong> to fit every input, transit and output lane on screen.</p>
+        <p class="fine">This preview shows features coming after the public 0.2.14 download. <a href="#start">Go to the 0.2.14 walkthrough ↓</a></p>
+      </div>
+      <figure>
+        <a href="../assets/scmixer/scmixer-carte-session.png"><img src="../assets/scmixer/scmixer-carte-session.png" width="1440" height="900" alt="Ten input lanes, the Batterie transit lane and the Master and Cue outputs on one map. Open full size."></a>
+        <figcaption>Demo session · Follow the connections from left to right. <a href="#master-lane">Zoom in on Master ↓</a></figcaption>
+      </figure>
+    </section>
+    <section class="row illustrated" id="master-lane">
+      <div>
+        <p class="label">0.2.20 preview · Navigation</p>
+        <h2>Zoom in on Master</h2>
+        <p>Double-click the frame title or select <strong>Master</strong> in the lane selector. Hold <strong>Ctrl</strong> and scroll to zoom around the pointer. Drag the background to move across the map.</p>
+        <p>Open an effect, adjust it and choose <strong>Retour à la carte</strong> to keep your zoom and position. With selection tracking enabled, <strong>Mesures</strong> follows the source or output you select.</p>
+        <p><a href="https://github.com/timox/SCMixer/blob/a10e541ce5dc8ca812a05d8bd60e9fe191265595/docs/guide-couloirs.md">Read the illustrated lane guide in French ↗</a></p>
+      </div>
+      <figure>
+        <a href="../assets/scmixer/scmixer-carte-master.png"><img src="../assets/scmixer/scmixer-carte-master.png" width="1440" height="900" loading="lazy" alt="Master output lane centred in the same SCMixer demo session. Open full size."></a>
+        <figcaption>Same session, closer view. Changing the zoom leaves the routing intact. <a href="#lanes">See all lanes ↑</a></figcaption>
+      </figure>
+    </section>
+    <section class="row" id="offline">
+      <div>
+        <p class="label">0.2.20 preview · Audio</p>
+        <h2>Render a file offline</h2>
+      </div>
+      <div>
+        <p>If live playback breaks up under load, SCMixer can process a file at the computer’s own pace. Keep the engine running.</p>
+        <ol>
+          <li>Use a WAV, AIFF or FLAC file as a source, or load it into a <strong>Lecteur de fichier</strong> block.</li>
+          <li>Place <strong>Enregistreur de fichier · WAV</strong> after the last effect you want to hear. Put it on a branch to export that branch alone, or after <strong>Somme</strong> to capture the combined signal.</li>
+          <li>In the recorder’s inspector, choose the precision and select <strong>Rendu hors ligne</strong>.</li>
+        </ol>
+        <p>The render includes active VST3 effects along that path. They must be able to open a second instance. With a player block, the render starts there and excludes live input. It stops at the end of the file, cutting off any remaining effect tails.</p>
+        <h3>Try parallel processing</h3>
+        <p>Use <strong>Répartiteur parallèle · copie</strong> to keep one branch dry and compress the other. Blend them at <strong>Somme</strong>. Branch latency is not compensated, so check the blend by ear.</p>
+        <h3>Shape the sound</h3>
+        <p>Place up to eight EQ points directly on the curve. Search for <strong>SC-DSP</strong> in the library or DSP dictionary to explore ten effects shared with <a href="../sc-vst/">SC-VST</a>. Each step keeps its own copy of the formula and settings. <a href="../credits/#sc-dsp">See the original effects</a>.</p>
+      </div>
+    </section>
+    <section class="row illustrated" id="start">
+      <div>
+        <p class="label">0.2.14 walkthrough · 01</p>
         <h2>Follow the loop</h2>
         <p>Select TimoxVasio as the ASIO driver in Renoise. Play a loop quietly. In TimoxVasio, connect Renoise outputs 1/2 to SCMixer inputs 1/2 once both clients appear.</p>
         <p>In <strong>Mixage → + Ajouter une source</strong>, choose inputs 1/2. Check the source and Master meters. Route SCMixer’s Master outputs to your listening pair. If you hear the loop twice, remove the direct Renoise connection to that pair.</p>
