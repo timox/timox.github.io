@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SC-DSP effect dictionary · timox</title>
+  <meta name="description" content="Explore 22 SuperCollider effects by sound, compare parameter ranges and create a local SCMixer variant.">
+  <link rel="icon" href="../assets/icon.svg">
+  <link rel="canonical" href="https://timox.github.io/sc-dsp/">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/guide.css">
+  <link rel="stylesheet" href="../assets/dictionary.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../"><strong>timox<span>/</span></strong><div>audio projects<small>Reliable software for inaudible music.</small></div></a>
+    <nav aria-label="Main navigation"><a href="../">Home</a><a href="../timoxvasio/">TimoxVasio</a><a href="../scmixer/">SCMixer</a><a href="../sc-vst/">SC-VST</a><a href="./" aria-current="page">SC-DSP</a><a href="../credits/">Credits</a></nav>
+  </header>
+  <main>
+    <section class="lead">
+      <div>
+        <p class="label">SuperCollider / SC-DSP 1.1.0</p>
+        <h1>Effect dictionary<span>.</span></h1>
+        <p>Find a sound, check its controls and read the SuperCollider expression behind it. The shared catalogue contains 22 effects. SCMixer and SC-VST each bundle a copy, so the selection depends on your installed version.</p>
+        <div class="actions"><a class="download" href="#index">Browse effects</a><a href="#variants">Make a variant</a><a href="https://github.com/timox/SC-DSP/blob/6c70f29d7e1fdf198eefd969d07d6607ccb41160/catalog.json">Catalogue JSON</a></div>
+      </div>
+      <figure>
+        <a href="../assets/scmixer/gfx-rlpf.png"><img src="../assets/scmixer/gfx-rlpf.png" width="1920" height="1022" alt="SCMixer’s GFX RLPF sheet showing the RLPF.ar arguments, linked controls and code."></a>
+        <figcaption>GFX RLPF in SCMixer. The sheet connects each control to its SuperCollider argument. Open the image to enlarge it.</figcaption>
+      </figure>
+    </section>
+    <section id="index" class="directory">
+      <h2>Find an effect</h2>
+      <div class="groups">
+        <div><h3><a href="#filters">Filters</a> <small>11</small></h3><a href="#gfx.lpf">GFX LPF</a><a href="#gfx.hpf">GFX HPF</a><a href="#gfx.rlpf">GFX RLPF</a><a href="#gfx.rhpf">GFX RHPF</a><a href="#scmixer.band">Band Pass</a><a href="#scmixer.notch">Notch</a><a href="#scmixer.bell">Parametric Bell</a><a href="#scmixer.low">Low Shelf</a><a href="#scmixer.high">High Shelf</a><a href="#scmixer.ladder">Ladder</a><a href="#scmixer.formants">Three Formants</a></div>
+        <div><h3><a href="#dynamics">Dynamics</a> <small>3</small></h3><a href="#sleet.dc">Sleet DC</a><a href="#scmixer.compress">Compressor</a><a href="#scmixer.expand">Expander</a></div>
+        <div><h3><a href="#saturation">Saturation</a> <small>5</small></h3><a href="#gfx.soft">GFX Soft</a><a href="#gfx.tanh">GFX Tanh</a><a href="#sleet.shaper">Sleet Shaper</a><a href="#scmixer.clip">Hard Clip</a><a href="#scmixer.cubic">Cubic Drive</a></div>
+        <div><h3><a href="#modulation">Modulation</a> <small>2</small></h3><a href="#sleet.ring">Sleet Ring</a><a href="#scmixer.tremolo">Tremolo</a></div>
+        <div><h3><a href="#lo-fi">Lo-fi</a> <small>1</small></h3><a href="#sleet.bitcrush">Sleet Bitcrush</a></div>
+      </div>
+    </section>
+    <section class="row">
+      <h2>Try a filter</h2>
+      <div>
+        <p>In <a href="../scmixer/">SCMixer</a>, open <strong>Couloirs → Bibliothèque</strong>. Search for <strong>GFX RLPF</strong> and insert it on a link. In <a href="../sc-vst/">SC-VST</a>, choose <strong>SC-DSP - GFX RLPF</strong> in <strong>Presets</strong>, load it and start SC.</p>
+        <p>Start at low volume. Set <code>levelDb</code> to −6 dB and <code>resQ</code> to 1. Sweep <code>hz</code> from 440 to 2000 Hz, then lower <code>resQ</code> to 0.3. Listen for a peak near the cutoff. Compare with bypass at a similar volume.</p>
+        <p>Keep cutoff below half the sample rate. The GFX filters start with positive gain. Resonance can raise peaks further.</p>
+      </div>
+    </section>
+    <section class="row" id="variants">
+      <h2>Make a variant</h2>
+      <div>
+        <p>In SCMixer builds with local publishing, start the engine and find GFX RLPF in <strong>Dictionnaire DSP</strong>. <strong>Copier le code</strong> (formerly <strong>Copier</strong>) puts text on the clipboard. To edit an independent copy, choose <strong>Code → Créer une variante…</strong>.</p>
+        <p>Name it <strong>RLPF doux</strong>. Keep the original credits in the note. SCMixer calls the incoming signal <code>dry</code> where the catalogue uses <code>input</code>. Try halving the output amplitude with this expression.</p>
+        <pre><code>RLPF.ar(dry, hz, resQ, levelDb.dbamp) * 0.5</code></pre>
+        <p>Choose <strong>Vérifier</strong>, then <strong>Enregistrer</strong>. Find the copy in <strong>Couloirs → Bibliothèque</strong>. The original stays available.</p>
+        <p>To add a personal sheet on this computer, select the saved copy in <strong>Variantes</strong> and choose <strong>Publier dans le dictionnaire local</strong>. Later saves update that sheet. Removing it from the dictionary keeps the library copy.</p>
+        <p>To share an effect with other users, <a href="https://github.com/timox/SC-DSP/blob/main/CONTRIBUTING.md">submit a catalogue pull request</a> with the formula, parameter ranges, sources and licence. Local publication never uploads your code.</p>
+      </div>
+    </section>
+    <section class="row category" id="filters">
+      <h2>Filters</h2>
+      <div>
+        <section id="gfx.lpf" class="effect">
+          <h3>GFX LPF</h3>
+          <p>Soften a bright sound by rolling off frequencies above the cutoff.</p>
+          <dl>
+            <dt><code>hz</code> · Frequency</dt><dd>20 to 20000 Hz · default 440 Hz</dd>
+            <dt><code>levelDb</code> · Output gain</dt><dd>-120 to 12 dB · default 3 dB</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>LPF.ar(input, hz, levelDb.dbamp)</code></pre></details>
+          <div class="fine"><a href="https://github.com/redFrik/GFX/blob/7f7f7cc2660b938cb0cdda4f7f10307035127d19/Modules/GFXLPF1.sc">Source</a> · GPL · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="gfx.hpf" class="effect">
+          <h3>GFX HPF</h3>
+          <p>Remove low rumble while keeping the upper part of the sound.</p>
+          <dl>
+            <dt><code>hz</code> · Frequency</dt><dd>20 to 20000 Hz · default 440 Hz</dd>
+            <dt><code>levelDb</code> · Output gain</dt><dd>-120 to 12 dB · default 3 dB</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>HPF.ar(input, hz, levelDb.dbamp)</code></pre></details>
+          <div class="fine"><a href="https://github.com/redFrik/GFX/blob/7f7f7cc2660b938cb0cdda4f7f10307035127d19/Modules/GFXHPF1.sc">Source</a> · GPL · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="gfx.rlpf" class="effect">
+          <h3>GFX RLPF</h3>
+          <p>Sweep the cutoff down to darken the sound. Lower resQ to emphasise the edge of the passband.</p>
+          <dl>
+            <dt><code>hz</code> · Frequency</dt><dd>20 to 20000 Hz · default 440 Hz</dd>
+            <dt><code>resQ</code> · Inverse Q</dt><dd>0.001 to 1 · default 0.1</dd>
+            <dt><code>levelDb</code> · Output gain</dt><dd>-120 to 12 dB · default 6 dB</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>RLPF.ar(input, hz, resQ, levelDb.dbamp)</code></pre></details>
+          <div class="fine"><a href="https://github.com/redFrik/GFX/blob/7f7f7cc2660b938cb0cdda4f7f10307035127d19/Modules/GFXRLPF.sc">Source</a> · GPL · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="gfx.rhpf" class="effect">
+          <h3>GFX RHPF</h3>
+          <p>Thin out the low end and add a resonant peak at the cutoff. Lower resQ for a stronger peak.</p>
+          <dl>
+            <dt><code>hz</code> · Frequency</dt><dd>20 to 20000 Hz · default 440 Hz</dd>
+            <dt><code>resQ</code> · Inverse Q</dt><dd>0.001 to 1 · default 0.1</dd>
+            <dt><code>levelDb</code> · Output gain</dt><dd>-120 to 12 dB · default 6 dB</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>RHPF.ar(input, hz, resQ, levelDb.dbamp)</code></pre></details>
+          <div class="fine"><a href="https://github.com/redFrik/GFX/blob/7f7f7cc2660b938cb0cdda4f7f10307035127d19/Modules/GFXRHPF.sc">Source</a> · GPL · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.band" class="effect">
+          <h3>Band Pass</h3>
+          <p>Isolate a band around the centre frequency. Reduce widthRq to narrow the band.</p>
+          <dl>
+            <dt><code>hz</code> · Frequency</dt><dd>30 to 16000 Hz · default 1000 Hz</dd>
+            <dt><code>widthRq</code> · Relative bandwidth</dt><dd>0.05 to 2 · default 0.5</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>BPF.ar(input, hz, widthRq)</code></pre></details>
+          <div class="fine"><a href="https://doc.sccode.org/Classes/BPF.html">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.notch" class="effect">
+          <h3>Notch</h3>
+          <p>Cut a narrow interference tone. For mains hum, try 50 or 60 Hz and keep the width small.</p>
+          <dl>
+            <dt><code>hz</code> · Frequency</dt><dd>30 to 16000 Hz · default 50 Hz</dd>
+            <dt><code>octaves</code> · Stopband width</dt><dd>0.02 to 2 oct. · default 0.12 oct.</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>BBandStop.ar(input, hz, octaves)</code></pre></details>
+          <div class="fine"><a href="https://doc.sccode.org/Classes/BBandStop.html">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.bell" class="effect">
+          <h3>Parametric Bell</h3>
+          <p>Boost or cut a region around the centre frequency. Reduce widthRq for a more focused change.</p>
+          <dl>
+            <dt><code>hz</code> · Frequency</dt><dd>30 to 16000 Hz · default 2400 Hz</dd>
+            <dt><code>widthRq</code> · Relative bandwidth</dt><dd>0.05 to 2 · default 0.5</dd>
+            <dt><code>levelDb</code> · Band gain</dt><dd>-18 to 9 dB · default -3 dB</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>BPeakEQ.ar(input, hz, widthRq, levelDb)</code></pre></details>
+          <div class="fine"><a href="https://doc.sccode.org/Classes/BPeakEQ.html">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.low" class="effect">
+          <h3>Low Shelf</h3>
+          <p>Adjust the bass below the transition frequency. Negative gain reduces low-end weight.</p>
+          <dl>
+            <dt><code>hz</code> · Frequency</dt><dd>30 to 16000 Hz · default 150 Hz</dd>
+            <dt><code>levelDb</code> · Band gain</dt><dd>-18 to 9 dB · default -3 dB</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>BLowShelf.ar(input, hz, 1, levelDb)</code></pre></details>
+          <div class="fine"><a href="https://doc.sccode.org/Classes/BLowShelf.html">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.high" class="effect">
+          <h3>High Shelf</h3>
+          <p>Adjust the treble above the transition frequency. Try a small cut to tame hiss.</p>
+          <dl>
+            <dt><code>hz</code> · Frequency</dt><dd>30 to 16000 Hz · default 6000 Hz</dd>
+            <dt><code>levelDb</code> · Band gain</dt><dd>-18 to 9 dB · default -3 dB</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>BHiShelf.ar(input, hz, 1, levelDb)</code></pre></details>
+          <div class="fine"><a href="https://doc.sccode.org/Classes/BHiShelf.html">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.ladder" class="effect">
+          <h3>Ladder</h3>
+          <p>Sweep a resonant low-pass filter. Start with low resonance and watch the peaks as you raise it.</p>
+          <dl>
+            <dt><code>hz</code> · Frequency</dt><dd>30 to 16000 Hz · default 1600 Hz</dd>
+            <dt><code>resonance</code> · Resonance</dt><dd>0 to 3.5 · default 1</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>MoogFF.ar(input, hz, resonance)</code></pre></details>
+          <div class="fine"><a href="https://doc.sccode.org/Classes/MoogFF.html">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.formants" class="effect">
+          <h3>Three Formants</h3>
+          <p>Shape a rich sound into a vowel with three parallel resonances. Move the first two frequencies slowly over sustained noise.</p>
+          <dl>
+            <dt><code>firstHz</code> · First formant</dt><dd>150 to 1100 Hz · default 730 Hz</dd>
+            <dt><code>secondHz</code> · Second formant</dt><dd>600 to 2700 Hz · default 1090 Hz</dd>
+            <dt><code>thirdHz</code> · Third formant</dt><dd>1800 to 4500 Hz · default 2440 Hz</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>(BPF.ar(input, firstHz, 0.14) * 0.5) + (BPF.ar(input, secondHz, 0.1) * 0.3) + (BPF.ar(input, thirdHz, 0.08) * 0.2)</code></pre></details>
+          <div class="fine"><a href="https://github.com/musikinformatik/SuperDirt/blob/650a1d6429245e0d1b4afa3312863394c1520004/synths/core-synths.scd#L212-L225">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+      </div>
+    </section>
+    <section class="row category" id="dynamics">
+      <h2>Dynamics</h2>
+      <div>
+        <section id="sleet.dc" class="effect">
+          <h3>Sleet DC</h3>
+          <p>Remove a constant offset after asymmetric distortion. A coefficient closer to one preserves more bass.</p>
+          <dl>
+            <dt><code>coef</code> · DC filter coefficient</dt><dd>0 to 0.99999 · default 0.995</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>LeakDC.ar(input, coef)</code></pre></details>
+          <div class="fine"><a href="https://github.com/madskjeldgaard/Sleet/blob/a80111a31b993c89542a34d5592b58cc07e14ebe/modules/dynamics.scd">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.compress" class="effect">
+          <h3>Compressor</h3>
+          <p>Reduce level changes above the threshold. With slope 0.5, a 6 dB rise above threshold produces a 3 dB rise once settled.</p>
+          <dl>
+            <dt><code>thresholdDb</code> · Threshold</dt><dd>-72 to 0 dB · default -18 dB</dd>
+            <dt><code>slope</code> · Output slope</dt><dd>0.1 to 1 · default 0.5</dd>
+            <dt><code>attackSec</code> · Attack</dt><dd>0.001 to 0.25 s · default 0.01 s</dd>
+            <dt><code>releaseSec</code> · Release</dt><dd>0.01 to 2 s · default 0.15 s</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>Compander.ar(input, input, thresholdDb.dbamp, 1, slope, attackSec, releaseSec)</code></pre></details>
+          <div class="fine"><a href="https://doc.sccode.org/Classes/Compander.html">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.expand" class="effect">
+          <h3>Expander</h3>
+          <p>Make quiet passages quieter. With slope 2, a 6 dB drop below threshold becomes a 12 dB drop once settled.</p>
+          <dl>
+            <dt><code>thresholdDb</code> · Threshold</dt><dd>-72 to 0 dB · default -42 dB</dd>
+            <dt><code>slope</code> · Output slope</dt><dd>1 to 5 · default 2</dd>
+            <dt><code>attackSec</code> · Attack</dt><dd>0.001 to 0.25 s · default 0.01 s</dd>
+            <dt><code>releaseSec</code> · Release</dt><dd>0.01 to 2 s · default 0.15 s</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>Compander.ar(input, input, thresholdDb.dbamp, slope, 1, attackSec, releaseSec)</code></pre></details>
+          <div class="fine"><a href="https://doc.sccode.org/Classes/Compander.html">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+      </div>
+    </section>
+    <section class="row category" id="saturation">
+      <h2>Saturation</h2>
+      <div>
+        <section id="gfx.soft" class="effect">
+          <h3>GFX Soft</h3>
+          <p>Round off peaks with soft clipping. Increase bias to make the two halves of the waveform less symmetrical.</p>
+          <dl>
+            <dt><code>drive</code> · Drive</dt><dd>1 to 99 · default 5</dd>
+            <dt><code>bias</code> · Bias</dt><dd>0 to 1 · default 0.05</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>((input * drive + bias).softclip * drive.lincurve(1, 99, 1, 0.01, -5))</code></pre></details>
+          <div class="fine"><a href="https://github.com/redFrik/GFX/blob/7f7f7cc2660b938cb0cdda4f7f10307035127d19/Modules/GFXSoft.sc">Source</a> · GPL · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="gfx.tanh" class="effect">
+          <h3>GFX Tanh</h3>
+          <p>Push a sustained tone into smooth saturation. Compare with GFX Soft at the same drive and bias.</p>
+          <dl>
+            <dt><code>drive</code> · Drive</dt><dd>1 to 99 · default 25</dd>
+            <dt><code>bias</code> · Bias</dt><dd>0 to 1 · default 0.05</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>((input * drive + bias).tanh * drive.lincurve(1, 99, 1, 0.01, -5))</code></pre></details>
+          <div class="fine"><a href="https://github.com/redFrik/GFX/blob/7f7f7cc2660b938cb0cdda4f7f10307035127d19/Modules/GFXTanh.sc">Source</a> · GPL · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="sleet.shaper" class="effect">
+          <h3>Sleet Shaper</h3>
+          <p>Bend peaks progressively and filter out DC. Start at zero and bring up shape on a drum loop.</p>
+          <dl>
+            <dt><code>shape</code> · Waveshaping amount</dt><dd>0 to 0.9 · default 0</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>LeakDC.ar(((1 + ((2 * shape) / (1 - shape))) * input) / (1 + (((2 * shape) / (1 - shape)) * input.abs)))</code></pre></details>
+          <div class="fine"><a href="https://github.com/madskjeldgaard/Sleet/blob/a80111a31b993c89542a34d5592b58cc07e14ebe/modules/timbre.scd">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.clip" class="effect">
+          <h3>Hard Clip</h3>
+          <p>Flatten both positive and negative peaks at the same amplitude. Lower the ceiling to hear sharper distortion.</p>
+          <dl>
+            <dt><code>ceiling</code> · Peak amplitude</dt><dd>0.01 to 1 · default 0.5</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>Clip.ar(input, (0 - ceiling), ceiling)</code></pre></details>
+          <div class="fine"><a href="https://doc.sccode.org/Classes/Clip.html">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.cubic" class="effect">
+          <h3>Cubic Drive</h3>
+          <p>Round the peaks with a cubic curve. The output stops growing at two thirds of full scale in either direction.</p>
+          <dl>
+            <dt><code>drive</code> · Drive</dt><dd>1 to 32 × · default 2 ×</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>Clip.ar(input * drive, -1, 1) * (1 - (Clip.ar(input * drive, -1, 1).squared / 3))</code></pre></details>
+          <div class="fine"><a href="https://github.com/grame-cncm/faustlibraries/blob/dbfeb706d05857868601919c4556bc1ee659ae64/misceffects.lib#L75-L119">Source</a> · STK 4.3 · <a href="#index">Effect index</a></div>
+        </section>
+      </div>
+    </section>
+    <section class="row category" id="modulation">
+      <h2>Modulation</h2>
+      <div>
+        <section id="sleet.ring" class="effect">
+          <h3>Sleet Ring</h3>
+          <p>Add shifting sidebands to the original signal. Sweep ringf slowly from pulsation to metallic tones.</p>
+          <dl>
+            <dt><code>ringf</code> · Rate, exponential from 0.001 to 5000 Hz</dt><dd>0 to 1 · default 0.5</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>input.ring1(SinOsc.ar(ringf.linexp(0, 1, 0.001, 5000)))</code></pre></details>
+          <div class="fine"><a href="https://github.com/madskjeldgaard/Sleet/blob/a80111a31b993c89542a34d5592b58cc07e14ebe/modules/timbre.scd">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.tremolo" class="effect">
+          <h3>Tremolo</h3>
+          <p>Pulse the volume without changing pitch. At 4 Hz and half depth, gain cycles between 50% and 100% four times per second.</p>
+          <dl>
+            <dt><code>rateHz</code> · Rate</dt><dd>0.05 to 25 Hz · default 4 Hz</dd>
+            <dt><code>depth</code> · Depth</dt><dd>0 to 1 · default 0.5</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>input * SinOsc.ar(rateHz, 1.57079633, depth * 0.5, 1 - (depth * 0.5))</code></pre></details>
+          <div class="fine"><a href="https://github.com/musikinformatik/SuperDirt/blob/650a1d6429245e0d1b4afa3312863394c1520004/synths/core-synths.scd#L305-L315">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+      </div>
+    </section>
+    <section class="row category" id="lo-fi">
+      <h2>Lo-fi</h2>
+      <div>
+        <section id="sleet.bitcrush" class="effect">
+          <h3>Sleet Bitcrush</h3>
+          <p>Make quiet tails sound grainy. Raising crush reduces amplitude resolution from 16 to 2 bits.</p>
+          <dl>
+            <dt><code>crush</code> · Quantisation amount</dt><dd>0 to 1 · default 0.1</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>input.round(0.5.pow(crush.linlin(0, 1, 16, 2) - 1))</code></pre></details>
+          <div class="fine"><a href="https://github.com/madskjeldgaard/Sleet/blob/a80111a31b993c89542a34d5592b58cc07e14ebe/modules/timbre.scd">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <section><h2>Routing</h2><p><a href="../timoxvasio/">Set up TimoxVasio</a></p></section>
+    <section><h2>Processing</h2><p><a href="../scmixer/">SCMixer</a> · <a href="../sc-vst/">SC-VST</a></p></section>
+    <section><h2>Contribute</h2><p><a href="../credits/#sc-dsp">Credits and licences</a></p></section>
+  </footer>
+</div>
+</body>
+</html>
