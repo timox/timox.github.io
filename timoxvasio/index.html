@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TimoxVasio 1.4.5 for Windows · Setup and routing</title>
+  <title>TimoxVasio 1.5.17 for Windows · Setup and routing</title>
   <meta name="description" content="Download TimoxVasio for Windows x64. Choose ASIO or WASAPI, test your speakers, monitor an input and route a mix to OBS.">
   <link rel="icon" href="../assets/icon.svg">
   <link rel="canonical" href="https://timox.github.io/timoxvasio/">
@@ -23,10 +23,10 @@
         <h1>TimoxVasio<span>.</span></h1>
         <p>Share an audio interface between apps. Connect a synth to SCMixer, send a mix to OBS or listen through your laptop speakers.</p>
         <p class="actions">
-          <a class="download" href="https://github.com/timox/TimoxVasio/releases/download/v1.4.5/TimoxVasio-1.4.5-Setup.exe">Download 1.4.5 ↓</a>
-          <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.4.5">Release notes &amp; SHA256SUMS</a>
+          <a class="download" href="https://github.com/timox/TimoxVasio/releases/download/v1.5.17/TimoxVasio-1.5.17-Setup.exe">Download 1.5.17 ↓</a>
+          <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.5.17">Release notes &amp; SHA256SUMS</a>
         </p>
-        <p class="fine">Setup includes the audio engine, control panel and ASIO driver 1.2.8. Driver registration requires administrator rights.</p>
+        <p class="fine">Setup includes the audio engine, control panel and ASIO driver 1.2.9. Driver registration requires administrator rights.</p>
         <a lang="fr" hreflang="fr" href="https://github.com/timox/TimoxVasio/blob/main/docs/guide-illustre.md">Guide illustré en français ↗</a>
       </div>
       <figure>
@@ -61,12 +61,30 @@
         <p>Each PWAR module acts as both client and server. For two Windows PCs, install PWAR on both, set both engines to 48 kHz and enter the other PC’s IPv4 address on each side. For Linux, use the PWAR relay or RTP L24 with PipeWire.</p>
       </div>
     </section>
+    <section class="row" id="midi">
+      <h2>Which app sends the clock?</h2>
+      <div>
+        <p>Select <strong>Install MIDI routing and clock sync</strong> in Setup. This optional module uses Windows MIDI Services. Open <strong>MIDI ports and groups…</strong>, enable the virtual device, add a named port per sender and restart the MIDI module.</p>
+        <p>Windows can show each group as a separate port. Match its number if the app omits the label. For example, with Traktor on group 2 and Renoise on group 3, connect only Renoise to the TD-3.</p>
+        <ul>
+          <li>Traktor → TimoxVasio Gr 2 → <strong>traktor · Group 2</strong> → monitor only</li>
+          <li>Renoise → TimoxVasio Gr 3 → <strong>renoise · Group 3</strong> → TD-3</li>
+        </ul>
+        <p>Each group has 16 channels. Clock ticks carry neither a channel nor an app name. If both apps send to one group, their clocks mix. Recheck each output after changing groups.</p>
+        <p>Compare <strong>Monitor incoming MIDI…</strong> on the source with <strong>Monitor sent MIDI…</strong> on the destination. The latter shows what Windows accepted. Only the instrument can confirm playback. <a href="https://github.com/timox/TimoxVasio/blob/main/docs/MIDI_PATCHBAY.en.md#groups">MIDI guide and troubleshooting</a></p>
+        <p>If the module stalls, try <strong>Restart MIDI module</strong> first. Save your work before restarting Windows MIDI Services. This interrupts MIDI for every app. A forced stop requires separate confirmation.</p>
+      </div>
+    </section>
+    <section class="row" id="channels">
+      <h2>Use inputs 9–16</h2>
+      <div><p>On the SCMixer block, open <strong>Configure ASIO channels</strong>. Set <strong>Inputs</strong> to 16, keep the desired output count and apply. TimoxVasio remembers the counts for every <code>scsynth.exe</code> instance. Assign those pairs in <a href="../scmixer/#start">SCMixer</a>. Once the host opens them, connect Mixxx outputs 1–2 to inputs 9–10. Reconnect cables after restarting the host.</p></div>
+    </section>
     <section class="row" id="docs">
       <h2>Console &amp; SDK</h2>
       <div>
         <p>Choose <strong>TimoxConsole</strong> in Setup for a guided session. Start the engine, then launch the Start menu shortcut or run this command in PowerShell from the installation directory.</p>
         <pre><code>.\bin\TimoxConsole.exe setup</code></pre>
-        <p>For your own client, select <strong>C++ client SDK</strong> in Setup or download the <a href="https://github.com/timox/TimoxVasio/releases/download/v1.4.5/TimoxVasio-SDK-1.1.0-win-x64.zip">SDK 1.1.0 ZIP</a>. The ZIP includes the console and example code. Install the engine and driver separately.</p>
+        <p>For your own client, select <strong>C++ client SDK</strong> in Setup or download the <a href="https://github.com/timox/TimoxVasio/releases/download/v1.5.17/TimoxVasio-SDK-1.2.0-win-x64.zip">SDK 1.2.0 ZIP</a>. The ZIP includes the console and example code. Install the engine and driver separately.</p>
       </div>
     </section>
   </main>
