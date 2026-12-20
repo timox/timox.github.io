@@ -1,0 +1,20 @@
+main{max-width:980px;margin:50px auto 80px;padding:0 12px;font:18px/1.58 system-ui,sans-serif;--mint:#76e2c3;--dim:#b7c1ce}
+main h1{font:700 clamp(34px,5vw,60px)/1.07 system-ui;letter-spacing:-.045em;max-width:850px;margin:12px 0 24px}
+h2{font:650 clamp(25px,3vw,34px)/1.15 system-ui;letter-spacing:-.03em;margin:0 0 18px}
+main p,li{max-width:76ch}li{margin-bottom:10px}
+.k,legend,label,.row,table,.note,.path{font:15px/1.45 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.k{color:var(--mint);letter-spacing:.08em;text-transform:uppercase}
+section{margin-top:42px;padding-top:32px;border-top:1px solid #474747}
+fieldset{margin:30px 0 0;padding:20px clamp(12px,3vw,32px);border:1px solid #42494f;background:#181b1e;border-radius:12px;min-width:0}
+legend{padding:0 8px;color:var(--dim)}input{position:absolute;opacity:0}
+label{display:inline-block;cursor:pointer;padding:7px 14px;border:1px solid #69737f;border-radius:6px;margin:0 4px 8px 0}
+input:checked+label{background:var(--mint);color:#101820;border-color:transparent;font-weight:bold}
+input:focus-visible+label{outline:2px solid white;outline-offset:3px}
+.plot{display:none;margin-top:18px}
+#b64:checked~.p64,#b128:checked~.p128,#b256:checked~.p256,#b512:checked~.p512{display:block}
+.row{display:grid;grid-template-columns:175px 1fr 90px;align-items:center;margin:15px 0;gap:12px}
+.row b{text-align:right}.track{background:#2c333b}.track i{display:block;height:18px;background:#a4b3c2}.r1 i{background:#83aeff}.r2 i{background:var(--mint)}.r3 i,.r4 i{background:#ffb36b}
+.note{color:var(--dim);font-size:14px}.path{border-left:3px solid var(--mint);background:#191f20;padding:15px 20px;line-height:1.9}
+table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:10px 6px;border-bottom:1px solid #42494f}th:first-child{text-align:left}th{color:var(--dim)}td:last-child{color:var(--mint)}.scroll{overflow:auto}summary{cursor:pointer;color:var(--accent);margin:18px 0}code{overflow-wrap:anywhere}
+@media(max-width:670px){main{font-size:16px;margin-top:28px}.row{grid-template-columns:1fr auto;gap:5px}.track{grid-row:2;grid-column:1/3}.track i{height:12px}label{padding:6px 9px}table{font-size:12px}th,td{padding:9px 3px}header{padding:12px 6px;flex-wrap:wrap}nav{font-size:14px}}
+@media print{.plot{display:block}input,label,nav{display:none}.plot,table{break-inside:avoid}main{--dim:#333;--mint:#124}body,fieldset,.path{background:white;color:black}.track i{print-color-adjust:exact}}
