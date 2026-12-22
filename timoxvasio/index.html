@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TimoxVasio 1.5.17 for Windows · Setup and routing</title>
-  <meta name="description" content="Download TimoxVasio for Windows x64. Choose ASIO or WASAPI, test your speakers, monitor an input and route a mix to OBS.">
+  <title>TimoxVasio 1.16.4 for Windows · Setup and routing</title>
+  <meta name="description" content="Download TimoxVasio for Windows x64. Choose ASIO or WASAPI, test your speakers, check a cable and route a mix to OBS.">
   <link rel="icon" href="../assets/icon.svg">
   <link rel="canonical" href="https://timox.github.io/timoxvasio/">
   <link rel="stylesheet" href="../assets/style.css">
@@ -23,11 +23,13 @@
         <h1>TimoxVasio<span>.</span></h1>
         <p>Share an audio interface between apps. Connect a synth to SCMixer, send a mix to OBS or listen through your laptop speakers.</p>
         <p class="actions">
-          <a class="download" href="https://github.com/timox/TimoxVasio/releases/download/v1.5.17/TimoxVasio-1.5.17-Setup.exe">Download 1.5.17 ↓</a>
-          <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.5.17">Release notes &amp; SHA256SUMS</a>
+          <a class="download" href="https://github.com/timox/TimoxVasio/releases/download/v1.16.4/TimoxVasio-1.16.4-Setup.exe">Download 1.16.4 ↓</a>
+          <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.16.4">Release notes &amp; SHA256SUMS</a>
           <a href="latency/">SSL 12 latency tests</a>
         </p>
         <p class="fine">Setup includes the audio engine, control panel and ASIO driver 1.2.9. Driver registration requires administrator rights.</p>
+        <p class="fine"><strong>Upgrading from 1.5.17?</strong> Close every ASIO application first. The driver is still numbered 1.2.9 but its file has changed. Setup stops if an application keeps the old one open.</p>
+        <p><a href="#new">What changed since 1.5.17 ↓</a></p>
         <a lang="fr" hreflang="fr" href="https://github.com/timox/TimoxVasio/blob/main/docs/guide-illustre.md">Guide illustré en français ↗</a>
       </div>
       <figure>
@@ -62,6 +64,18 @@
         <p>Each PWAR module acts as both client and server. For two Windows PCs, install PWAR on both, set both engines to 48 kHz and enter the other PC’s IPv4 address on each side. For Linux, use the PWAR relay or RTP L24 with PipeWire.</p>
       </div>
     </section>
+    <section class="row" id="signal-quality">
+      <h2>Check a cable</h2>
+      <div>
+        <p>Open <strong>Analysis → Signal quality</strong>. Choose an active, unmuted cable under <strong>Audio route</strong> and click <strong>Run test · 10 s</strong>. Measure each channel of a stereo pair separately.</p>
+        <ul>
+          <li><strong>Current audio</strong> observes what is playing. It reports peaks, full-scale samples and client output misses.</li>
+          <li><strong>Test signal</strong> replaces the audio on that cable for ten seconds. It reports delay, gain change, harmonic distortion and noise.</li>
+        </ul>
+        <p><strong>Turn your speakers and headphones down before using Test signal.</strong> Check that nothing feeds the output back into the source.</p>
+        <p>The measurement leaves out your interface’s converters by default. To include them, connect the output to a line input that is already routed and select it under <strong>Measure at</strong>. <strong>Export report</strong> saves the figures as JSON without any audio. <a href="https://github.com/timox/TimoxVasio/blob/main/docs/FONCTIONS.en.md">Interface guide</a></p>
+      </div>
+    </section>
     <section class="row" id="midi">
       <h2>Which app sends the clock?</h2>
       <div>
@@ -73,6 +87,7 @@
         </ul>
         <p>Each group has 16 channels. Clock ticks carry neither a channel nor an app name. If both apps send to one group, their clocks mix. Recheck each output after changing groups.</p>
         <p>Compare <strong>Monitor incoming MIDI…</strong> on the source with <strong>Monitor sent MIDI…</strong> on the destination. The latter shows what Windows accepted. Only the instrument can confirm playback. <a href="https://github.com/timox/TimoxVasio/blob/main/docs/MIDI_PATCHBAY.en.md#groups">MIDI guide and troubleshooting</a></p>
+        <p>To follow an exchange across several ports, select the streams in <strong>Conversation</strong> in the monitor. Filter the messages, or use <strong>Record CSV…</strong> to keep up to 5 MB of traffic. <strong>Stop MIDI module…</strong> shuts down the optional module on its own.</p>
         <p>If the module stalls, try <strong>Restart MIDI module</strong> first. Save your work before restarting Windows MIDI Services. This interrupts MIDI for every app. A forced stop requires separate confirmation.</p>
       </div>
     </section>
@@ -80,12 +95,24 @@
       <h2>Use inputs 9–16</h2>
       <div><p>On the SCMixer block, open <strong>Configure ASIO channels</strong>. Set <strong>Inputs</strong> to 16, keep the desired output count and apply. TimoxVasio remembers the counts for every <code>scsynth.exe</code> instance. Assign those pairs in <a href="../scmixer/#start">SCMixer</a>. Once the host opens them, connect Mixxx outputs 1–2 to inputs 9–10. Reconnect cables after restarting the host.</p></div>
     </section>
+    <section class="row" id="new">
+      <h2>Since 1.5.17</h2>
+      <div>
+        <ul>
+          <li><a href="#signal-quality">Signal quality</a> measures one cable in ten seconds.</li>
+          <li>The MIDI monitor follows conversations and records them to CSV.</li>
+          <li>The engine wakes audio clients before it updates the meters. It also declares the physical latency of the interface to ASIO applications.</li>
+          <li><strong>Try lower latency (experimental)</strong> is under <strong>ASIO → Advanced</strong>. It is off by default. Leave it off to mix or route between applications.</li>
+        </ul>
+        <p>Version 1.16.4 rebuilds 1.16.3 under a new number. The engine, driver and interface code are identical. <a href="https://github.com/timox/TimoxVasio/blob/main/CHANGELOG.md">Changelog in French</a></p>
+      </div>
+    </section>
     <section class="row" id="docs">
       <h2>Console &amp; SDK</h2>
       <div>
         <p>Choose <strong>TimoxConsole</strong> in Setup for a guided session. Start the engine, then launch the Start menu shortcut or run this command in PowerShell from the installation directory.</p>
         <pre><code>.\bin\TimoxConsole.exe setup</code></pre>
-        <p>For your own client, select <strong>C++ client SDK</strong> in Setup or download the <a href="https://github.com/timox/TimoxVasio/releases/download/v1.5.17/TimoxVasio-SDK-1.2.0-win-x64.zip">SDK 1.2.0 ZIP</a>. The ZIP includes the console and example code. Install the engine and driver separately.</p>
+        <p>For your own client, select <strong>C++ client SDK</strong> in Setup or download the <a href="https://github.com/timox/TimoxVasio/releases/download/v1.16.4/TimoxVasio-SDK-1.3.0-win-x64.zip">SDK 1.3.0 ZIP</a>. The ZIP includes the console and example code. Install the engine and driver separately.</p>
       </div>
     </section>
   </main>
