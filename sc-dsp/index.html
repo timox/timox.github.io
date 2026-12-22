@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SC-DSP effect dictionary · timox</title>
-  <meta name="description" content="Explore 22 SuperCollider effects by sound, compare parameter ranges and create a local SCMixer variant.">
+  <meta name="description" content="Explore 26 SuperCollider effects by sound, compare parameter ranges and create a local SCMixer variant.">
   <link rel="icon" href="../assets/icon.svg">
   <link rel="canonical" href="https://timox.github.io/sc-dsp/">
   <link rel="stylesheet" href="../assets/style.css">
@@ -20,10 +20,10 @@
   <main>
     <section class="lead">
       <div>
-        <p class="label">SuperCollider / SC-DSP 1.1.0</p>
+        <p class="label">SuperCollider / SC-DSP 1.2.0</p>
         <h1>Effect dictionary<span>.</span></h1>
-        <p>Find a sound, check its controls and read the SuperCollider expression behind it. The shared catalogue contains 22 effects. SCMixer and SC-VST each bundle a copy, so the selection depends on your installed version.</p>
-        <div class="actions"><a class="download" href="#index">Browse effects</a><a href="#variants">Make a variant</a><a href="https://github.com/timox/SC-DSP/blob/6c70f29d7e1fdf198eefd969d07d6607ccb41160/catalog.json">Catalogue JSON</a></div>
+        <p>Find a sound, check its controls and read the SuperCollider expression behind it. The shared catalogue contains 26 effects. SCMixer 0.2.28 bundles 22 of them, without the <a href="#dj">DJ group</a>. SC-DSP presets for SC-VST are in development and are not in the public 1.2.4 release.</p>
+        <div class="actions"><a class="download" href="#index">Browse effects</a><a href="#variants">Make a variant</a><a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/catalog.json">Catalogue JSON</a></div>
       </div>
       <figure>
         <a href="../assets/scmixer/gfx-rlpf.png"><img src="../assets/scmixer/gfx-rlpf.png" width="1920" height="1022" alt="SCMixer’s GFX RLPF sheet showing the RLPF.ar arguments, linked controls and code."></a>
@@ -38,12 +38,13 @@
         <div><h3><a href="#saturation">Saturation</a> <small>5</small></h3><a href="#gfx.soft">GFX Soft</a><a href="#gfx.tanh">GFX Tanh</a><a href="#sleet.shaper">Sleet Shaper</a><a href="#scmixer.clip">Hard Clip</a><a href="#scmixer.cubic">Cubic Drive</a></div>
         <div><h3><a href="#modulation">Modulation</a> <small>2</small></h3><a href="#sleet.ring">Sleet Ring</a><a href="#scmixer.tremolo">Tremolo</a></div>
         <div><h3><a href="#lo-fi">Lo-fi</a> <small>1</small></h3><a href="#sleet.bitcrush">Sleet Bitcrush</a></div>
+        <div><h3><a href="#dj">DJ</a> <small>4</small></h3><a href="#scmixer.djeq">DJ EQ 4</a><a href="#scmixer.djvcf">DJ VCF</a><a href="#scmixer.djcross">DJ Crossfader</a><a href="#scmixer.djmonitor">DJ Monitor</a></div>
       </div>
     </section>
     <section class="row">
       <h2>Try a filter</h2>
       <div>
-        <p>In <a href="../scmixer/">SCMixer</a>, open <strong>Couloirs → Bibliothèque</strong>. Search for <strong>GFX RLPF</strong> and insert it on a link. In <a href="../sc-vst/">SC-VST</a>, choose <strong>SC-DSP - GFX RLPF</strong> in <strong>Presets</strong>, load it and start SC.</p>
+        <p>In <a href="../scmixer/">SCMixer</a>, open <strong>Couloirs → Bibliothèque</strong>. Search for <strong>GFX RLPF</strong> and insert it on a link. In a development build of <a href="../sc-vst/">SC-VST</a>, choose <strong>SC-DSP - GFX RLPF</strong> in <strong>Presets</strong>, load it and start SC.</p>
         <p>Start at low volume. Set <code>levelDb</code> to −6 dB and <code>resQ</code> to 1. Sweep <code>hz</code> from 440 to 2000 Hz, then lower <code>resQ</code> to 0.3. Listen for a peak near the cutoff. Compare with bypass at a similar volume.</p>
         <p>Keep cutoff below half the sample rate. The GFX filters start with positive gain. Resonance can raise peaks further.</p>
       </div>
@@ -303,6 +304,60 @@
           </dl>
           <details><summary>SuperCollider expression</summary><pre><code>input.round(0.5.pow(crush.linlin(0, 1, 16, 2) - 1))</code></pre></details>
           <div class="fine"><a href="https://github.com/madskjeldgaard/Sleet/blob/a80111a31b993c89542a34d5592b58cc07e14ebe/modules/timbre.scd">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+      </div>
+    </section>
+    <section class="row category" id="dj">
+      <h2>DJ</h2>
+      <div>
+        <p class="fine">New in 1.2.0. These digital approximations follow controls described in the Allen &amp; Heath Xone:92 manual. They have not been compared with the hardware. <a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/DJ.md">Method and limits in French</a></p>
+        <section id="scmixer.djeq" class="effect">
+          <h3>DJ EQ 4</h3>
+          <p>Shape a deck in four bands, up to +6 dB each. The last 6 dB of travel on the bass and air bands fades into a 12 dB per octave cut.</p>
+          <dl>
+            <dt><code>bassDb</code> · Bass, 250 Hz</dt><dd>-30 to 6 dB · default 0 dB</dd>
+            <dt><code>bodyDb</code> · Low mid, 350 Hz</dt><dd>-30 to 6 dB · default 0 dB</dd>
+            <dt><code>presenceDb</code> · High mid, 2 kHz</dt><dd>-30 to 6 dB · default 0 dB</dd>
+            <dt><code>airDb</code> · Air, 2.5 kHz</dt><dd>-30 to 6 dB · default 0 dB</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>((BHiShelf.ar(BPeakEQ.ar(BPeakEQ.ar(((BLowShelf.ar(input, 250, 1, bassDb.max(-24)) * ((bassDb + 30) / 6).clip(0, 1)) + (HPF.ar(input, 250) * (1 - ((bassDb + 30) / 6).clip(0, 1)))), 350, bodyDb.linlin(-30, 6, 1.6, 0.6), bodyDb), 2000, presenceDb.linlin(-30, 6, 1.6, 0.6), presenceDb), 2500, 1, airDb.max(-24)) * ((airDb + 30) / 6).clip(0, 1)) + (LPF.ar(BPeakEQ.ar(BPeakEQ.ar(((BLowShelf.ar(input, 250, 1, bassDb.max(-24)) * ((bassDb + 30) / 6).clip(0, 1)) + (HPF.ar(input, 250) * (1 - ((bassDb + 30) / 6).clip(0, 1)))), 350, bodyDb.linlin(-30, 6, 1.6, 0.6), bodyDb), 2000, presenceDb.linlin(-30, 6, 1.6, 0.6), presenceDb), 2500) * (1 - ((airDb + 30) / 6).clip(0, 1))))</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/DJ.md#eq">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.djvcf" class="effect">
+          <h3>DJ VCF</h3>
+          <p>Blend low-pass, band-pass and high-pass outputs around one frequency, then sweep it with a sine LFO. With all three mixes at 1 the input returns unchanged. At 0 the output is silent. Resonance can raise peaks.</p>
+          <dl>
+            <dt><code>centerHz</code> · Centre frequency</dt><dd>30 to 10000 Hz · default 1000 Hz</dd>
+            <dt><code>filterQ</code> · Resonance, Q</dt><dd>0.5 to 6 · default 0.707</dd>
+            <dt><code>lowMix</code> · Low-pass mix</dt><dd>0 to 1 · default 1</dd>
+            <dt><code>bandMix</code> · Band-pass mix</dt><dd>0 to 1 · default 0</dd>
+            <dt><code>highMix</code> · High-pass mix</dt><dd>0 to 1 · default 0</dd>
+            <dt><code>cycleHz</code> · LFO rate</dt><dd>0.05 to 10 Hz · default 1 Hz</dd>
+            <dt><code>sweepOct</code> · LFO depth each way</dt><dd>0 to 4 oct · default 0 oct</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>(input * bandMix) + (BLowPass.ar(input, (centerHz * (2.pow(SinOsc.ar(cycleHz, 0, sweepOct)))).clip(30, 10000), filterQ.reciprocal, (lowMix - bandMix))) + (BHiPass.ar(input, (centerHz * (2.pow(SinOsc.ar(cycleHz, 0, sweepOct)))).clip(30, 10000), filterQ.reciprocal, (highMix - bandMix)))</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/DJ.md#vcf">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.djcross" class="effect">
+          <h3>DJ Crossfader</h3>
+          <p>Set the gain of one side of a crossfade. Insert it on both branches and give them the same crossPos. The smooth curve puts each side at −4 dB in the centre.</p>
+          <dl>
+            <dt><code>crossPos</code> · Position, X at 0 and Y at 1</dt><dd>0 to 1 · default 0</dd>
+            <dt><code>sideX</code> · Side, 1 for X and 0 for Y</dt><dd>0 to 1 · default 1</dd>
+            <dt><code>sharpness</code> · Curve, 0 smooth and 1 fast</dt><dd>0 to 1 · default 0</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>input * ((crossPos - sideX.round(1)).abs.pow((1 - (sharpness * 0.95)) * 0.66438562))</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/DJ.md#cross">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.djmonitor" class="effect">
+          <h3>DJ Monitor</h3>
+          <p>Fade headphones between Cue and Master. Insert one copy on each branch before they are summed and share the same listenMix. The host handles the pre-fader feed and routing.</p>
+          <dl>
+            <dt><code>listenMix</code> · Balance, Cue at 0 and Master at 1</dt><dd>0 to 1 · default 0</dd>
+            <dt><code>cueSide</code> · Branch, 1 for Cue and 0 for Master</dt><dd>0 to 1 · default 1</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>input * (listenMix - cueSide.round(1)).abs</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/DJ.md#monitor">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
         </section>
       </div>
     </section>
