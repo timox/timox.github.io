@@ -43,4 +43,12 @@ i,.dial{border-radius:50%;background:linear-gradient(90deg,transparent 45%,#e0f6
 <li>Copie le JSON dans le champ <code>model</code> du workflow Windows. Le ZIP public contient aussi le modèle. Extrais toute l’archive avant de lancer le programme.</li></ol>
 <p>La capture ci-dessous provient du test Windows du modèle initial avec les quatre VCF actifs. Les choix faits dans la simulation ci-dessus restent dans cette page. La barre horizontale de la console donne accès aux sorties.</p>
 <figure><img src="../../assets/scmixer/mixxx-vcf-build3.png" alt="Fenêtre Qt avec quatre platines, filtres à 1 000 Hz et configuration des ports."><figcaption>Test sans périphérique à 48 kHz. Sélectionne le pilote, vérifie les ports puis teste une seule paire à faible niveau.</figcaption></figure>
+<section id="mesures">
+<h2>Mesures Windows · rendu hors ligne</h2>
+<h3>60 secondes de signal en 43,77 s pour le module et 3,80 s pour scsynth</h3>
+<p>Sur ce banc, le module instrumenté prend environ 11,5 fois plus de temps que le moteur SuperCollider seul. Les temps CPU médians sont respectivement de 43,77 s et 3,78 s. Garder la création de modules au stade expérimental permet de vérifier chaque modèle avant de l’utiliser en direct.</p>
+<p>Le test utilise huit entrées de bruit déterministe à 48 kHz, des blocs de 64 échantillons, quatre DJ EQ 4 neutres et quatre DJ VCF actifs. Les départs Cue restent muets. Les durées incluent le démarrage et les fichiers. Après un passage de chauffe, cinq passages alternent l’ordre des programmes sous Windows Server 2022.</p>
+<p>Sur le dernier rendu, après la première seconde de fondu, l’écart maximal entre les sorties est de 1,49 × 10<sup>−8</sup> en amplitude normalisée. L’EXE initialise Qt et calcule les sondes. La référence exécute les SynthDefs SCMixer dans scsynth 3.14.1 sans interface ni télémétrie. Ce test ne permet pas de déduire la charge de SCMixer complet ou la latence ASIO.</p>
+<p><a href="mesures.json">Mesures brutes</a> · <a href="https://github.com/timox/SCMixer/actions/runs/51430328470">Exécution Windows</a> · <a href="https://github.com/timox/SCMixer/tree/044f3ac/experiments/qt-faust/portable">Code du banc</a></p>
+</section>
 <a href="https://github.com/timox/SCMixer/blob/main/docs/preparer-une-maquette-portable.md">Guide complet et limites</a> · <a href="../">Retour à SCMixer</a></section></main></html>
