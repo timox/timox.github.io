@@ -86,6 +86,7 @@
           <li>Renoise → TimoxVasio Gr 3 → <strong>renoise · Group 3</strong> → TD-3</li>
         </ul>
         <p>Each group has 16 channels. Clock ticks carry neither a channel nor an app name. If both apps send to one group, their clocks mix. Recheck each output after changing groups.</p>
+        <p><strong>MIDI map on the development branch.</strong> Use <strong>Auto-arrange</strong> to separate devices that both send and receive. Circuit lines from the same output share their first segment. Trace each branch to its destination before checking the monitor. <a href="https://github.com/timox/TimoxVasio/pull/141">MIDI routing changes</a></p>
         <p>Compare <strong>Monitor incoming MIDI…</strong> on the source with <strong>Monitor sent MIDI…</strong> on the destination. The latter shows what Windows accepted. Only the instrument can confirm playback. <a href="https://github.com/timox/TimoxVasio/blob/main/docs/MIDI_PATCHBAY.en.md#groups">MIDI guide and troubleshooting</a></p>
         <p>To follow an exchange across several ports, select the streams in <strong>Conversation</strong> in the monitor. Filter the messages, or use <strong>Record CSV…</strong> to keep up to 5 MB of traffic. <strong>Stop MIDI module…</strong> shuts down the optional module on its own.</p>
         <p>If the module stalls, try <strong>Restart MIDI module</strong> first. Save your work before restarting Windows MIDI Services. This interrupts MIDI for every app. A forced stop requires separate confirmation.</p>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SC-DSP effect dictionary · timox</title>
-  <meta name="description" content="Explore 26 SuperCollider effects by sound, compare parameter ranges and create a local SCMixer variant.">
+  <meta name="description" content="Explore 36 SuperCollider effects by sound, compare parameter ranges and create a local SCMixer variant.">
   <link rel="icon" href="../assets/icon.svg">
   <link rel="canonical" href="https://timox.github.io/sc-dsp/">
   <link rel="stylesheet" href="../assets/style.css">
@@ -20,10 +20,10 @@
   <main>
     <section class="lead">
       <div>
-        <p class="label">SuperCollider / SC-DSP 1.2.0</p>
+        <p class="label">SuperCollider / SC-DSP 1.3.0</p>
         <h1>Effect dictionary<span>.</span></h1>
-        <p>Find a sound, check its controls and read the SuperCollider expression behind it. The shared catalogue contains 26 effects. SCMixer 0.2.28 bundles 22 of them, without the <a href="#dj">DJ group</a>. SC-DSP presets for SC-VST are in development and are not in the public 1.2.4 release.</p>
-        <div class="actions"><a class="download" href="#index">Browse effects</a><a href="#variants">Make a variant</a><a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/catalog.json">Catalogue JSON</a></div>
+        <p>Find a sound, check its controls and read the SuperCollider expression behind it. The shared catalogue contains 36 effects. SCMixer’s development branch includes all 36. Windows release 0.2.28 includes the first 22, before the DJ group and the ten additions in 1.3.0. SC-DSP presets for SC-VST are in development and are not in the public 1.2.4 release.</p>
+        <div class="actions"><a class="download" href="#index">Browse effects</a><a href="#variants">Make a variant</a><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/catalog.json">Catalogue JSON</a></div>
       </div>
       <figure>
         <a href="../assets/scmixer/gfx-rlpf.png"><img src="../assets/scmixer/gfx-rlpf.png" width="1920" height="1022" alt="SCMixer’s GFX RLPF sheet showing the RLPF.ar arguments, linked controls and code."></a>
@@ -33,11 +33,12 @@
     <section id="index" class="directory">
       <h2>Find an effect</h2>
       <div class="groups">
-        <div><h3><a href="#filters">Filters</a> <small>11</small></h3><a href="#gfx.lpf">GFX LPF</a><a href="#gfx.hpf">GFX HPF</a><a href="#gfx.rlpf">GFX RLPF</a><a href="#gfx.rhpf">GFX RHPF</a><a href="#scmixer.band">Band Pass</a><a href="#scmixer.notch">Notch</a><a href="#scmixer.bell">Parametric Bell</a><a href="#scmixer.low">Low Shelf</a><a href="#scmixer.high">High Shelf</a><a href="#scmixer.ladder">Ladder</a><a href="#scmixer.formants">Three Formants</a></div>
-        <div><h3><a href="#dynamics">Dynamics</a> <small>3</small></h3><a href="#sleet.dc">Sleet DC</a><a href="#scmixer.compress">Compressor</a><a href="#scmixer.expand">Expander</a></div>
+        <div><h3><a href="#filters">Filters</a> <small>12</small></h3><a href="#gfx.lpf">GFX LPF</a><a href="#gfx.hpf">GFX HPF</a><a href="#gfx.rlpf">GFX RLPF</a><a href="#gfx.rhpf">GFX RHPF</a><a href="#scmixer.band">Band Pass</a><a href="#scmixer.notch">Notch</a><a href="#scmixer.bell">Parametric Bell</a><a href="#scmixer.low">Low Shelf</a><a href="#scmixer.high">High Shelf</a><a href="#scmixer.ladder">Ladder</a><a href="#scmixer.formants">Three Formants</a><a href="#scmixer.resonz">Resonz</a></div>
+        <div><h3><a href="#dynamics">Dynamics</a> <small>5</small></h3><a href="#sleet.dc">Sleet DC</a><a href="#scmixer.compress">Compressor</a><a href="#scmixer.expand">Expander</a><a href="#scmixer.gate">Gate</a><a href="#scmixer.deesser">De-esser</a></div>
         <div><h3><a href="#saturation">Saturation</a> <small>5</small></h3><a href="#gfx.soft">GFX Soft</a><a href="#gfx.tanh">GFX Tanh</a><a href="#sleet.shaper">Sleet Shaper</a><a href="#scmixer.clip">Hard Clip</a><a href="#scmixer.cubic">Cubic Drive</a></div>
-        <div><h3><a href="#modulation">Modulation</a> <small>2</small></h3><a href="#sleet.ring">Sleet Ring</a><a href="#scmixer.tremolo">Tremolo</a></div>
+        <div><h3><a href="#modulation">Modulation</a> <small>6</small></h3><a href="#sleet.ring">Sleet Ring</a><a href="#scmixer.tremolo">Tremolo</a><a href="#scmixer.chorus">Chorus</a><a href="#scmixer.phaser">Phaser</a><a href="#scmixer.autopan">Auto Pan</a><a href="#scmixer.freqshift">Frequency Shifter</a></div>
         <div><h3><a href="#lo-fi">Lo-fi</a> <small>1</small></h3><a href="#sleet.bitcrush">Sleet Bitcrush</a></div>
+        <div><h3><a href="#space">Space</a> <small>3</small></h3><a href="#scmixer.delay">Delay</a><a href="#scmixer.reverb">Reverb</a><a href="#scmixer.width">Stereo Width</a></div>
         <div><h3><a href="#dj">DJ</a> <small>4</small></h3><a href="#scmixer.djeq">DJ EQ 4</a><a href="#scmixer.djvcf">DJ VCF</a><a href="#scmixer.djcross">DJ Crossfader</a><a href="#scmixer.djmonitor">DJ Monitor</a></div>
       </div>
     </section>
@@ -48,6 +49,10 @@
         <p>Start at low volume. Set <code>levelDb</code> to −6 dB and <code>resQ</code> to 1. Sweep <code>hz</code> from 440 to 2000 Hz, then lower <code>resQ</code> to 0.3. Listen for a peak near the cutoff. Compare with bypass at a similar volume.</p>
         <p>Keep cutoff below half the sample rate. The GFX filters start with positive gain. Resonance can raise peaks further.</p>
       </div>
+    </section>
+    <section class="row" id="mix3">
+      <h2>Audition Mix 3</h2>
+      <div><p>Compare five stereo Faust EQs with independent high-pass and low-pass filters. Download <a href="https://github.com/timox/SC-DSP/raw/a044d4805764e4e33ad0a3001c6af19fca29488e/Mix3/Ecoute.html">Ecoute.html</a> and open it locally at low volume. These <a href="https://github.com/timox/SC-DSP/tree/main/Mix3">five profiles</a> are separate from the 36 SuperCollider effects.</p></div>
     </section>
     <section class="row" id="variants">
       <h2>Make a variant</h2>
@@ -177,6 +182,17 @@
           <details><summary>SuperCollider expression</summary><pre><code>(BPF.ar(input, firstHz, 0.14) * 0.5) + (BPF.ar(input, secondHz, 0.1) * 0.3) + (BPF.ar(input, thirdHz, 0.08) * 0.2)</code></pre></details>
           <div class="fine"><a href="https://github.com/musikinformatik/SuperDirt/blob/650a1d6429245e0d1b4afa3312863394c1520004/synths/core-synths.scd#L212-L225">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
         </section>
+        <section id="scmixer.resonz" class="effect">
+          <h3>Resonz</h3>
+          <p>Isolate a narrow band. Keep the centre below half the sample rate and watch the overall level as you narrow it.</p>
+          <dl>
+            <dt><code>hz</code></dt><dd>20 to 20000 Hz · default 1000 Hz</dd>
+            <dt><code>bwr</code></dt><dd>0.01 to 2 · default 0.1</dd>
+            <dt><code>levelDb</code></dt><dd>-120 to 24 dB · default 0 dB</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>Resonz.ar(input, hz, bwr) * levelDb.dbamp</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/EFFETS.md#resonz">Technical notes (FR)</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
       </div>
     </section>
     <section class="row category" id="dynamics">
@@ -214,6 +230,31 @@
           </dl>
           <details><summary>SuperCollider expression</summary><pre><code>Compander.ar(input, input, thresholdDb.dbamp, slope, 1, attackSec, releaseSec)</code></pre></details>
           <div class="fine"><a href="https://doc.sccode.org/Classes/Compander.html">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.gate" class="effect">
+          <h3>Gate</h3>
+          <p>Reduce quiet passages below a peak threshold. Set the floor for the amount of attenuation.</p>
+          <dl>
+            <dt><code>thresholdDb</code></dt><dd>-90 to 0 dB · default -50 dB</dd>
+            <dt><code>floorDb</code></dt><dd>-120 to 0 dB · default -80 dB</dd>
+            <dt><code>attackSec</code></dt><dd>0.0005 to 0.1 s · default 0.002 s</dd>
+            <dt><code>releaseSec</code></dt><dd>0.01 to 2 s · default 0.15 s</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>input * (floorDb.dbamp + ((1 - floorDb.dbamp) * LagUD.ar((Amplitude.ar(input, 0.001, 0.1) - thresholdDb.dbamp).sign.max(0), attackSec, releaseSec)))</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/EFFETS.md#gate">Technical notes (FR)</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.deesser" class="effect">
+          <h3>De-esser</h3>
+          <p>Compress the whole band above the crossover. Lower the threshold until consonants soften.</p>
+          <dl>
+            <dt><code>splitHz</code></dt><dd>2000 to 12000 Hz · default 6000 Hz</dd>
+            <dt><code>thresholdDb</code></dt><dd>-60 to 0 dB · default -30 dB</dd>
+            <dt><code>ratio</code></dt><dd>1 to 20 · default 4</dd>
+            <dt><code>attackSec</code></dt><dd>0.0005 to 0.05 s · default 0.002 s</dd>
+            <dt><code>releaseSec</code></dt><dd>0.01 to 0.5 s · default 0.08 s</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>LPF.ar(LPF.ar(input, splitHz), splitHz) + Compander.ar(HPF.ar(HPF.ar(input, splitHz), splitHz), HPF.ar(HPF.ar(input, splitHz), splitHz), thresholdDb.dbamp, 1, ratio.reciprocal, attackSec, releaseSec)</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/EFFETS.md#de-esser">Technical notes (FR)</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
         </section>
       </div>
     </section>
@@ -291,6 +332,51 @@
           <details><summary>SuperCollider expression</summary><pre><code>input * SinOsc.ar(rateHz, 1.57079633, depth * 0.5, 1 - (depth * 0.5))</code></pre></details>
           <div class="fine"><a href="https://github.com/musikinformatik/SuperDirt/blob/650a1d6429245e0d1b4afa3312863394c1520004/synths/core-synths.scd#L305-L315">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
         </section>
+        <section id="scmixer.chorus" class="effect">
+          <h3>Chorus</h3>
+          <p>Blend in one moving delay per channel. The stereo modulation runs in opposite phases.</p>
+          <dl>
+            <dt><code>baseMs</code></dt><dd>5 to 30 ms · default 15 ms</dd>
+            <dt><code>depthMs</code></dt><dd>0 to 5 ms · default 2 ms</dd>
+            <dt><code>rateHz</code></dt><dd>0.05 to 5 Hz · default 0.8 Hz</dd>
+            <dt><code>mix</code></dt><dd>0 to 1 · default 0.5</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>(input * (1 - mix)) + (DelayC.ar(input, 0.05, (baseMs + SinOsc.ar(rateHz, 0.series(1, input.asArray.size - 1) * (6.28318531 / input.asArray.size), depthMs)) * 0.001) * mix)</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/EFFETS.md#chorus">Technical notes (FR)</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.phaser" class="effect">
+          <h3>Phaser</h3>
+          <p>Sweep three second-order all-pass filters against the dry signal to create moving notches.</p>
+          <dl>
+            <dt><code>centerHz</code></dt><dd>30 to 15000 Hz · default 800 Hz</dd>
+            <dt><code>depthOct</code></dt><dd>0 to 4 oct · default 2 oct</dd>
+            <dt><code>rateHz</code></dt><dd>0.02 to 5 Hz · default 0.3 Hz</dd>
+            <dt><code>widthRq</code></dt><dd>0.1 to 2 · default 1</dd>
+            <dt><code>mix</code></dt><dd>0 to 1 · default 0.5</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>(input * (1 - mix)) + (BAllPass.ar(BAllPass.ar(BAllPass.ar(input, (centerHz * 2.pow(SinOsc.ar(rateHz, 0, depthOct))).clip(30, 15000), widthRq), (centerHz * 2.pow(SinOsc.ar(rateHz, 0, depthOct))).clip(30, 15000), widthRq), (centerHz * 2.pow(SinOsc.ar(rateHz, 0, depthOct))).clip(30, 15000), widthRq) * mix)</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/EFFETS.md#phaser">Technical notes (FR)</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.autopan" class="effect">
+          <h3>Auto Pan</h3>
+          <p>Move a signal between left and right. On a mono channel the effect becomes tremolo.</p>
+          <dl>
+            <dt><code>rateHz</code></dt><dd>0.05 to 10 Hz · default 0.5 Hz</dd>
+            <dt><code>depth</code></dt><dd>0 to 1 · default 0.8</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>input * SinOsc.ar(rateHz, (0.series(1, input.asArray.size - 1) * (6.28318531 / input.asArray.size)) + 1.57079633, depth * 0.5, 1 - (depth * 0.5))</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/EFFETS.md#auto-pan">Technical notes (FR)</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.freqshift" class="effect">
+          <h3>Frequency Shifter</h3>
+          <p>Shift every frequency by the same number of hertz. Harmonic intervals change.</p>
+          <dl>
+            <dt><code>shiftHz</code></dt><dd>-2000 to 2000 Hz · default 0 Hz</dd>
+            <dt><code>mix</code></dt><dd>0 to 1 · default 1</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>(input * (1 - mix)) + (FreqShift.ar(input, shiftHz) * mix)</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/EFFETS.md#frequency-shifter">Technical notes (FR)</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
       </div>
     </section>
     <section class="row category" id="lo-fi">
@@ -307,10 +393,46 @@
         </section>
       </div>
     </section>
+    <section class="row category" id="space">
+      <h2>Space</h2>
+      <div>
+        <section id="scmixer.delay" class="effect">
+          <h3>Delay</h3>
+          <p>Build a repeating echo on each channel. Raise feedback slowly to keep peaks under control.</p>
+          <dl>
+            <dt><code>delaySec</code></dt><dd>0.001 to 2 s · default 0.25 s</dd>
+            <dt><code>feedback</code></dt><dd>0 to 0.95 · default 0.4</dd>
+            <dt><code>mix</code></dt><dd>0 to 1 · default 0.3</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>(input * (1 - mix)) + (CombL.ar(input, 2, delaySec, (delaySec * -6.90775528) / feedback.max(0.000001).log) * mix)</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/EFFETS.md#delay">Technical notes (FR)</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.reverb" class="effect">
+          <h3>Reverb</h3>
+          <p>Add a FreeVerb tail to each channel. Identical channels stay identical.</p>
+          <dl>
+            <dt><code>mix</code></dt><dd>0 to 1 · default 0.33</dd>
+            <dt><code>room</code></dt><dd>0 to 1 · default 0.5</dd>
+            <dt><code>damp</code></dt><dd>0 to 1 · default 0.5</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>FreeVerb.ar(input, mix, room, damp)</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/EFFETS.md#reverb">Technical notes (FR)</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+        <section id="scmixer.width" class="effect">
+          <h3>Stereo Width</h3>
+          <p>Set width to zero to hear the channel average or one to restore the original. Check peaks above one. Mono stays unchanged.</p>
+          <dl>
+            <dt><code>width</code></dt><dd>0 to 2 · default 1</dd>
+          </dl>
+          <details><summary>SuperCollider expression</summary><pre><code>input.asArray.mean + ((input - input.asArray.mean) * width)</code></pre></details>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/EFFETS.md#stereo-width">Technical notes (FR)</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+        </section>
+      </div>
+    </section>
     <section class="row category" id="dj">
       <h2>DJ</h2>
       <div>
-        <p class="fine">New in 1.2.0. These digital approximations follow controls described in the Allen &amp; Heath Xone:92 manual. They have not been compared with the hardware. <a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/DJ.md">Method and limits in French</a></p>
+        <p class="fine">New in 1.2.0. These digital approximations follow controls described in the Allen &amp; Heath Xone:92 manual. They have not been compared with the hardware. <a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/DJ.md">Method and limits in French</a></p>
         <section id="scmixer.djeq" class="effect">
           <h3>DJ EQ 4</h3>
           <p>Shape a deck in four bands, up to +6 dB each. The last 6 dB of travel on the bass and air bands fades into a 12 dB per octave cut.</p>
@@ -321,7 +443,7 @@
             <dt><code>airDb</code> · Air, 2.5 kHz</dt><dd>-30 to 6 dB · default 0 dB</dd>
           </dl>
           <details><summary>SuperCollider expression</summary><pre><code>((BHiShelf.ar(BPeakEQ.ar(BPeakEQ.ar(((BLowShelf.ar(input, 250, 1, bassDb.max(-24)) * ((bassDb + 30) / 6).clip(0, 1)) + (HPF.ar(input, 250) * (1 - ((bassDb + 30) / 6).clip(0, 1)))), 350, bodyDb.linlin(-30, 6, 1.6, 0.6), bodyDb), 2000, presenceDb.linlin(-30, 6, 1.6, 0.6), presenceDb), 2500, 1, airDb.max(-24)) * ((airDb + 30) / 6).clip(0, 1)) + (LPF.ar(BPeakEQ.ar(BPeakEQ.ar(((BLowShelf.ar(input, 250, 1, bassDb.max(-24)) * ((bassDb + 30) / 6).clip(0, 1)) + (HPF.ar(input, 250) * (1 - ((bassDb + 30) / 6).clip(0, 1)))), 350, bodyDb.linlin(-30, 6, 1.6, 0.6), bodyDb), 2000, presenceDb.linlin(-30, 6, 1.6, 0.6), presenceDb), 2500) * (1 - ((airDb + 30) / 6).clip(0, 1))))</code></pre></details>
-          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/DJ.md#eq">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/DJ.md#eq">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
         </section>
         <section id="scmixer.djvcf" class="effect">
           <h3>DJ VCF</h3>
@@ -336,7 +458,7 @@
             <dt><code>sweepOct</code> · LFO depth each way</dt><dd>0 to 4 oct · default 0 oct</dd>
           </dl>
           <details><summary>SuperCollider expression</summary><pre><code>(input * bandMix) + (BLowPass.ar(input, (centerHz * (2.pow(SinOsc.ar(cycleHz, 0, sweepOct)))).clip(30, 10000), filterQ.reciprocal, (lowMix - bandMix))) + (BHiPass.ar(input, (centerHz * (2.pow(SinOsc.ar(cycleHz, 0, sweepOct)))).clip(30, 10000), filterQ.reciprocal, (highMix - bandMix)))</code></pre></details>
-          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/DJ.md#vcf">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/DJ.md#vcf">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
         </section>
         <section id="scmixer.djcross" class="effect">
           <h3>DJ Crossfader</h3>
@@ -347,7 +469,7 @@
             <dt><code>sharpness</code> · Curve, 0 smooth and 1 fast</dt><dd>0 to 1 · default 0</dd>
           </dl>
           <details><summary>SuperCollider expression</summary><pre><code>input * ((crossPos - sideX.round(1)).abs.pow((1 - (sharpness * 0.95)) * 0.66438562))</code></pre></details>
-          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/DJ.md#cross">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/DJ.md#cross">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
         </section>
         <section id="scmixer.djmonitor" class="effect">
           <h3>DJ Monitor</h3>
@@ -357,7 +479,7 @@
             <dt><code>cueSide</code> · Branch, 1 for Cue and 0 for Master</dt><dd>0 to 1 · default 1</dd>
           </dl>
           <details><summary>SuperCollider expression</summary><pre><code>input * (listenMix - cueSide.round(1)).abs</code></pre></details>
-          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/DJ.md#monitor">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
+          <div class="fine"><a href="https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/DJ.md#monitor">Source</a> · GPL-3.0 · <a href="#index">Effect index</a></div>
         </section>
       </div>
     </section>
