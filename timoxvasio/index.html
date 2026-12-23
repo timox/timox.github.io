@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TimoxVasio 1.16.4 for Windows · Setup and routing</title>
+  <title>TimoxVasio 1.16.5 for Windows · Setup and routing</title>
   <meta name="description" content="Download TimoxVasio for Windows x64. Choose ASIO or WASAPI, test your speakers, check a cable and route a mix to OBS.">
   <link rel="icon" href="../assets/icon.svg">
   <link rel="canonical" href="https://timox.github.io/timoxvasio/">
@@ -19,16 +19,17 @@
   <main>
     <section class="lead">
       <div>
-        <p class="label">Windows 10 / 11 · x64</p>
+        <p class="label">Windows 10 / 11 · x64 · Build 1.16.5</p>
         <h1>TimoxVasio<span>.</span></h1>
         <p>Share an audio interface between apps. Connect a synth to SCMixer, send a mix to OBS or listen through your laptop speakers.</p>
-        <p class="actions">
-          <a class="download" href="https://github.com/timox/TimoxVasio/releases/download/v1.16.4/TimoxVasio-1.16.4-Setup.exe">Download 1.16.4 ↓</a>
-          <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.16.4">Release notes &amp; SHA256SUMS</a>
+        <p class="actions" id="downloads">
+          <a class="download" href="https://github.com/timox/TimoxVasio/actions/runs/51431120862/artifacts/17705300327">Get build 1.16.5 ↓</a>
+          <a href="https://github.com/timox/TimoxVasio/blob/main/docs/RELEASE_NOTES_v1.16.5.md">1.16.5 notes (FR)</a>
           <a href="latency/">SSL 12 latency tests</a>
         </p>
-        <p class="fine">Setup includes the audio engine, control panel and ASIO driver 1.2.9. Driver registration requires administrator rights.</p>
-        <p class="fine"><strong>Upgrading from 1.5.17?</strong> Close every ASIO application first. The driver is still numbered 1.2.9 but its file has changed. Setup stops if an application keeps the old one open.</p>
+        <p class="fine">The <a href="https://github.com/timox/TimoxVasio/actions/runs/51431120862">Windows build</a> is a temporary GitHub Actions archive. Sign in to GitHub to download it. Extract the ZIP and check <code>TimoxVasio-1.16.5-Setup.exe</code> against <code>SHA256SUMS.txt</code>. The binaries are unsigned. This build has not been tested with a physical ASIO interface.</p>
+        <p class="fine">Setup includes engine and control panel 1.16.5 and ASIO driver 1.2.10. Driver registration requires administrator rights. Restart your audio applications after installation. An open app can still be using driver 1.2.9.</p>
+        <p class="fine"><strong>Public release</strong> · <a href="https://github.com/timox/TimoxVasio/releases/download/v1.16.4/TimoxVasio-1.16.4-Setup.exe">Download 1.16.4 with driver 1.2.9</a> · <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.16.4">Notes and checksums</a></p>
         <p><a href="#new">What changed since 1.5.17 ↓</a></p>
         <a lang="fr" hreflang="fr" href="https://github.com/timox/TimoxVasio/blob/main/docs/guide-illustre.md">Guide illustré en français ↗</a>
       </div>
@@ -86,7 +87,7 @@
           <li>Renoise → TimoxVasio Gr 3 → <strong>renoise · Group 3</strong> → TD-3</li>
         </ul>
         <p>Each group has 16 channels. Clock ticks carry neither a channel nor an app name. If both apps send to one group, their clocks mix. Recheck each output after changing groups.</p>
-        <p><strong>MIDI map on the development branch.</strong> Use <strong>Auto-arrange</strong> to separate devices that both send and receive. Circuit lines from the same output share their first segment. Trace each branch to its destination before checking the monitor. <a href="https://github.com/timox/TimoxVasio/pull/141">MIDI routing changes</a></p>
+        <p><strong>MIDI map in 1.16.5.</strong> Use <strong>Auto-arrange</strong> to separate devices that both send and receive. Circuit lines from the same output share their first segment. Trace each branch to its destination before checking the monitor. <a href="https://github.com/timox/TimoxVasio/pull/141">MIDI routing changes</a></p>
         <p>Compare <strong>Monitor incoming MIDI…</strong> on the source with <strong>Monitor sent MIDI…</strong> on the destination. The latter shows what Windows accepted. Only the instrument can confirm playback. <a href="https://github.com/timox/TimoxVasio/blob/main/docs/MIDI_PATCHBAY.en.md#groups">MIDI guide and troubleshooting</a></p>
         <p>To follow an exchange across several ports, select the streams in <strong>Conversation</strong> in the monitor. Filter the messages, or use <strong>Record CSV…</strong> to keep up to 5 MB of traffic. <strong>Stop MIDI module…</strong> shuts down the optional module on its own.</p>
         <p>If the module stalls, try <strong>Restart MIDI module</strong> first. Save your work before restarting Windows MIDI Services. This interrupts MIDI for every app. A forced stop requires separate confirmation.</p>
@@ -105,7 +106,7 @@
           <li>The engine wakes audio clients before it updates the meters. It also declares the physical latency of the interface to ASIO applications.</li>
           <li><strong>Try lower latency (experimental)</strong> is under <strong>ASIO → Advanced</strong>. It is off by default. Leave it off to mix or route between applications.</li>
         </ul>
-        <p>Version 1.16.4 rebuilds 1.16.3 under a new number. The engine, driver and interface code are identical. <a href="https://github.com/timox/TimoxVasio/blob/main/CHANGELOG.md">Changelog in French</a></p>
+        <p>In 1.16.5, typing a negative route gain applies it only when you confirm the value. Level and LUFS calculations run outside the audio callback. The ASIO driver waits for the engine to signal sample rate and buffer changes. The API adds <code>virtualSoundCard.changed</code>. <a href="https://github.com/timox/TimoxVasio/blob/main/CHANGELOG.md">Changelog in French</a></p>
       </div>
     </section>
     <section class="row" id="docs">
@@ -113,7 +114,7 @@
       <div>
         <p>Choose <strong>TimoxConsole</strong> in Setup for a guided session. Start the engine, then launch the Start menu shortcut or run this command in PowerShell from the installation directory.</p>
         <pre><code>.\bin\TimoxConsole.exe setup</code></pre>
-        <p>For your own client, select <strong>C++ client SDK</strong> in Setup or download the <a href="https://github.com/timox/TimoxVasio/releases/download/v1.16.4/TimoxVasio-SDK-1.3.0-win-x64.zip">SDK 1.3.0 ZIP</a>. The ZIP includes the console and example code. Install the engine and driver separately.</p>
+        <p>For your own client, select <strong>C++ client SDK</strong> in Setup or extract the SDK 1.3.0 ZIP from the <a href="#downloads">1.16.5 archive</a>. The ZIP includes the console and example code. Install the engine and driver separately.</p>
       </div>
     </section>
   </main>

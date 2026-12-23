@@ -9,7 +9,7 @@ Before publishing: confirm permission to reuse assets/dj.webp (derived from the 
 
 ## TimoxVasio release updates
 
-The homepage and `timoxvasio/index.html` refer to the latest public Windows release. Check the [release assets](https://github.com/timox/TimoxVasio/releases/latest) and `release-manifest.json` before updating both pages. The setup, ASIO driver and SDK have independent version numbers.
+The homepage and `timoxvasio/index.html` distinguish the latest verified Windows build from the latest public release. Replace temporary Actions links with versioned release assets once published. Check the [release assets](https://github.com/timox/TimoxVasio/releases/latest) and `release-manifest.json` before updating both pages. The setup, ASIO driver and SDK have independent version numbers.
 
 The [setup assistant screenshot](https://github.com/timox/TimoxVasio/blob/v1.4.4/docs/images/timoxvasio-assistant-demarrage.png) comes from the TimoxVasio illustrated guide. Keep the caption aligned with the version shown in the screenshot.
 
