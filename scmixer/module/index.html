@@ -44,11 +44,18 @@ i,.dial{border-radius:50%;background:linear-gradient(90deg,transparent 45%,#e0f6
 <p>La capture ci-dessous provient du test Windows du modèle initial avec les quatre VCF actifs. Les choix faits dans la simulation ci-dessus restent dans cette page. La barre horizontale de la console donne accès aux sorties.</p>
 <figure><img src="../../assets/scmixer/mixxx-vcf-build3.png" alt="Fenêtre Qt avec quatre platines, filtres à 1 000 Hz et configuration des ports."><figcaption>Test sans périphérique à 48 kHz. Sélectionne le pilote, vérifie les ports puis teste une seule paire à faible niveau.</figcaption></figure>
 <section id="mesures">
-<h2>Mesures Windows · rendu hors ligne</h2>
+<h2>Windows · quatre VCF actifs · sans Qt ni sondes</h2>
+<h3>Le coût des égaliseurs à réglages neutres</h3>
+<p>Pour 12 secondes de signal, le moteur portable en version FMA prend <b>9,71 s</b> et scsynth <b>1,01 s</b> sur la même machine. Le rapport des durées médianes est de 9,6. Les quatre platines utilisent chacune un DJ EQ 4 neutre et un DJ VCF passe-bas à 1 kHz. Tous les départs Cue sont muets.</p>
+<p>En retirant les deux égaliseurs de sortie des deux moteurs, la durée passe à <b>4,09 s</b> pour le portable et <b>0,62 s</b> pour scsynth. Cette variante sert à isoler leur coût. Le module distribué garde ses égaliseurs.</p>
+<p>Un profilage séparé attribue environ 57,9 % du temps de calcul du graphe portable aux égaliseurs de Master et Cue, 31,4 % aux quatre DJ EQ et 8,2 % aux quatre DJ VCF. Les égaliseurs travaillent encore à gain neutre. La <a href="https://github.com/vanderaalle/faustcollision/blob/df1fc95e8ffc453b85e6a56276a56f494c8bd22e/translator/faust/sc.lib#L2648-L2677">traduction des filtres</a> utilise des paires de flottants pour conserver la précision, ce qui ajoute des opérations.</p>
+<p>Les deux moteurs lisent le même WAV à huit canaux, à 48 kHz par blocs de 64, et écrivent quatre voies en virgule flottante. Cinq passages alternés suivent une chauffe. Les temps incluent le lancement et les fichiers. L’écart absolu maximal du graphe complet après une seconde de fondu est de 1,49 × 10<sup>−8</sup>. Le banc hors ligne ne mesure ni les délais par bloc ni les interruptions ASIO.</p>
+<p><a href="headless.json">Mesures sans interface</a> · <a href="https://github.com/timox/SCMixer/actions/runs/51434775320">Banc Windows FMA</a> · <a href="https://github.com/timox/SCMixer/tree/25f0546/experiments/qt-faust/portable">Sources</a></p>
+<details><summary>Premier essai avec Qt et sondes · conditions différentes</summary>
 <h3>60 secondes de signal en 43,77 s pour le module et 3,80 s pour scsynth</h3>
 <p>Sur ce banc, le module instrumenté prend environ 11,5 fois plus de temps que le moteur SuperCollider seul. Les temps CPU médians sont respectivement de 43,77 s et 3,78 s. Garder la création de modules au stade expérimental permet de vérifier chaque modèle avant de l’utiliser en direct.</p>
 <p>Le test utilise huit entrées de bruit déterministe à 48 kHz, des blocs de 64 échantillons, quatre DJ EQ 4 neutres et quatre DJ VCF actifs. Les départs Cue restent muets. Les durées incluent le démarrage et les fichiers. Après un passage de chauffe, cinq passages alternent l’ordre des programmes sous Windows Server 2022.</p>
 <p>Sur le dernier rendu, après la première seconde de fondu, l’écart maximal entre les sorties est de 1,49 × 10<sup>−8</sup> en amplitude normalisée. L’EXE initialise Qt et calcule les sondes. La référence exécute les SynthDefs SCMixer dans scsynth 3.14.1 sans interface ni télémétrie. Ce test ne permet pas de déduire la charge de SCMixer complet ou la latence ASIO.</p>
 <p><a href="mesures.json">Mesures brutes</a> · <a href="https://github.com/timox/SCMixer/actions/runs/51430328470">Exécution Windows</a> · <a href="https://github.com/timox/SCMixer/tree/044f3ac/experiments/qt-faust/portable">Code du banc</a></p>
-</section>
+</details></section>
 <a href="https://github.com/timox/SCMixer/blob/main/docs/preparer-une-maquette-portable.md">Guide complet et limites</a> · <a href="../">Retour à SCMixer</a></section></main></html>
