@@ -45,6 +45,15 @@ i,.dial{border-radius:50%;background:linear-gradient(90deg,transparent 45%,#e0f6
 <figure><img src="../../assets/scmixer/mixxx-vcf-build3.png" alt="Fenêtre Qt avec quatre platines, filtres à 1 000 Hz et configuration des ports."><figcaption>Test sans périphérique à 48 kHz. Sélectionne le pilote, vérifie les ports puis teste une seule paire à faible niveau.</figcaption></figure>
 <section id="mesures">
 <h2>Windows · quatre VCF actifs · sans Qt ni sondes</h2>
+<h3>Égaliseurs en double précision native</h3>
+<p>Avec les quatre DJ VCF et les EQ de Master et Cue actifs, le module FMA rend 12 secondes de signal en <b>1,125 s</b>. Le moteur de SCMixer, scsynth, prend <b>1,007 s</b> sur la même machine. Le module reste 12 % plus lent sur ce test à réglages fixes. Les sorties sont identiques après la première seconde de fondu.</p>
+<p>Le programme conserve la mémoire de chaque filtre à gain neutre. Il calcule les coefficients et les états des biquads reconnus en double précision native. Pour l’EQ de sortie, il recalcule les commandes une fois par bloc de 64 échantillons.</p>
+<h3>Que se passe-t-il quand on tourne les boutons ?</h3>
+<p>Le test balaie la fréquence et la résonance des quatre filtres, change les gains des quatre bandes DJ puis active et déplace un point d’égalisation du Master. Une correction de la rampe de gain de MulAdd réduit l’écart crête avec scsynth de 0,0121 à <b>0,000000248</b> en amplitude normalisée, soit −132,1 dBFS. Sur le seul balayage des VCF, aucun écart n’a été mesuré en FMA.</p>
+<p>Sur un même poste Windows, ces 12 secondes de mouvements prennent <b>0,881 s en FMA</b>, 2,383 s en x64 générique et 0,819 s dans scsynth. La barre de titre indique la variante choisie. Le programme utilise automatiquement FMA si le processeur accepte FMA et AVX.</p>
+<p>Les deux bancs utilisent des machines différentes. Chaque comparaison garde le même WAV à huit voies, à 48 kHz, et prend la médiane de cinq passages après chauffe. Le temps inclut le démarrage et les fichiers. Ce test hors ligne ne mesure ni les délais du pilote ni les décrochages en direct.</p>
+<p><a href="native.json">Mesures brutes</a> · <a href="rapport.md">Rapport détaillé</a> · <a href="https://github.com/timox/SCMixer/actions/runs/51453224736">Banc FMA</a> · <a href="https://github.com/timox/SCMixer/actions/runs/51453362120">Options de compilation</a></p>
+<details><summary>Ancienne génération avant optimisation des biquads</summary>
 <h3>Le coût des égaliseurs à réglages neutres</h3>
 <p>Pour 12 secondes de signal, le moteur portable en version FMA prend <b>9,71 s</b> et scsynth <b>1,01 s</b> sur la même machine. Le rapport des durées médianes est de 9,6. Les quatre platines utilisent chacune un DJ EQ 4 neutre et un DJ VCF passe-bas à 1 kHz. Tous les départs Cue sont muets.</p>
 <p>En retirant les deux égaliseurs de sortie des deux moteurs, la durée passe à <b>4,09 s</b> pour le portable et <b>0,62 s</b> pour scsynth. Cette variante sert à isoler leur coût. Le module distribué garde ses égaliseurs.</p>
@@ -54,6 +63,7 @@ i,.dial{border-radius:50%;background:linear-gradient(90deg,transparent 45%,#e0f6
 <h3>Variante x64 générique · débit insuffisant sur le banc</h3>
 <p>Sur un second banc Windows, sans Qt ni sondes, le programme générique a mis <b>114,32 s pour rendre 20 s</b> contre 1,31 s pour scsynth sur cette même machine. Il ne tient donc pas le temps réel dans cet essai. Sans les deux EQ de sortie, les durées sont de 36,80 s et 0,79 s. Les quatre DJ VCF restent actifs. L’écart maximal entre moteurs sur le graphe complet atteint 7,73 × 10<sup>−6</sup>.</p>
 <p>Les deux tests Windows ont des durées et des machines différentes. Compare les moteurs au sein de chaque essai. Vérifie la variante indiquée dans le titre de la console avant une utilisation en direct. <a href="generic.json">Mesures x64</a> · <a href="https://github.com/timox/SCMixer/actions/runs/51434063672">Exécution Windows x64</a></p>
+</details>
 <details><summary>Premier essai avec Qt et sondes · conditions différentes</summary>
 <h3>60 secondes de signal en 43,77 s pour le module et 3,80 s pour scsynth</h3>
 <p>Sur ce banc, le module instrumenté prend environ 11,5 fois plus de temps que le moteur SuperCollider seul. Les temps CPU médians sont respectivement de 43,77 s et 3,78 s. Garder la création de modules au stade expérimental permet de vérifier chaque modèle avant de l’utiliser en direct.</p>
