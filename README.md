@@ -25,4 +25,4 @@ Update `credits/index.html` when studying a new project or integrating code. Lin
 
 ## SC-DSP dictionary
 
-The static [dictionary](sc-dsp/) documents [SC-DSP 1.2.0](https://github.com/timox/SC-DSP/blob/6b90f2d451ba05dc8447a29c63b2f8fdec7ae1e1/catalog.json). When updating the catalogue, compare each effect ID, expression, parameter order, range, unit and default with that file. Keep the index, credits and version in sync. The [GFX RLPF screenshot](https://github.com/timox/SCMixer/blob/main/docs/images/renoise-decembre/gfx-rlpf.png) illustrates the older clipboard label.
+The static [dictionary](sc-dsp/) documents [SC-DSP 1.3.0](https://github.com/timox/SC-DSP/blob/a044d4805764e4e33ad0a3001c6af19fca29488e/catalog.json). When updating the catalogue, compare each effect ID, expression, parameter order, range, unit and default with that file. Keep the index, credits and version in sync. The [GFX RLPF screenshot](https://github.com/timox/SCMixer/blob/main/docs/images/renoise-decembre/gfx-rlpf.png) illustrates the older clipboard label.

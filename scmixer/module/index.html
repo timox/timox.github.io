@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../assets/icon.svg"><title>Du couloir au module autonome · SCMixer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1419;color:#eef6fa;font:16px/1.5 system-ui,sans-serif;--a:#82d8dd;--s:#354653}
+main{width:min(1160px,94%);margin:auto;padding:24px 0 56px}nav,header,.top,.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+a,b{color:var(--a)}a{text-underline-offset:4px}nav{border-bottom:1px solid var(--s);padding-bottom:18px}nav span,.tag,small,h2{font:600 12px/1.6 monospace;letter-spacing:.08em;text-transform:uppercase}nav span{color:#ffd283}
+h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:28px 0 0;line-height:1.15}p{color:#b4c5d0;margin:10px 0 24px}h2{color:var(--a);margin:0 0 15px}
+.box{border:1px solid #465966;border-radius:12px;overflow:hidden;background:#192229}
+.top,.foot{padding:14px 20px;background:#1f2c35}.top span{color:#bcd3de;font:14px monospace}
+.edit{display:grid;grid-template-columns:255px 1fr}aside{padding:22px;border-right:1px solid var(--s)}
+label{display:flex;align-items:center;gap:10px;cursor:pointer;padding:9px 0}input{width:18px;height:18px;margin:0;accent-color:var(--a)}
+aside p{font-size:14px}hr{border:0;border-top:1px solid var(--s);margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr) 1.1fr;gap:10px;padding:24px 18px;background:radial-gradient(#253844 1px,transparent 1px) 0 0/14px 14px,#10171d}
+.strip,.out{background:#1b252e;border:1px solid #39505b;border-top:3px solid var(--a);border-radius:7px;padding:14px 9px;text-align:center;font-size:14px}
+small{display:block;color:#9eb4c3;margin:4px 0 16px}
+.eq,.freq,.gain,.res,.bar{background:#121c22;border-radius:5px;margin:8px 0;padding:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.mini{display:flex;justify-content:space-evenly;margin:10px auto 4px}
+i,.dial{border-radius:50%;background:linear-gradient(90deg,transparent 45%,#e0f6ff 45% 55%,transparent 55%) top center/100% 31% no-repeat,#243542;border:2px solid #587380;width:19px;height:19px}
+.dial{width:56px;height:56px;margin:6px auto 9px;transform:rotate(-32deg);border:4px solid #3a515e;border-left-color:var(--a);border-top-color:var(--a);box-shadow:inset 0 0 0 4px #121c22}
+.out{border-color:#538575;flex:1;display:grid;place-content:center}.outs{display:flex;flex-direction:column;gap:12px}.out:last-child{border:1px dashed #ca8782;color:#ffaba4}.out small{margin-bottom:5px}
+.foot{font-size:14px}.foot a{background:var(--a);color:#10202a;padding:9px 14px;text-decoration:none;font-weight:650;border-radius:6px}
+.box:has(#f:not(:checked)) .freq,.box:has(#q:not(:checked)) .res,.box:has(#g:not(:checked)) .gain,.box:has(#v:not(:checked)) .bar,.box:has(#f:checked) .ff,.box:has(#q:checked) .fq,.box:has(#g:checked) .fg,.box:has(#v:checked) .fv{display:none}
+#build{margin-top:42px}img{width:min(100%,1028px);display:block;margin:auto;border:1px solid var(--s)}figcaption{color:#a7bac8;margin:14px 0}figure{margin:0}li{margin:8px 0}
+@media(max-width:950px){.edit{grid-template-columns:1fr}aside{border:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}aside h2,aside p{grid-column:1/-1;margin:0}hr{display:none}}
+@media(max-width:690px){.grid{grid-template-columns:1fr 1fr;padding:12px}.outs{grid-column:1/-1;flex-direction:row}aside{padding:16px}label{font-size:14px}.top span{font-size:12px}}
+</style>
+<main><nav><a href="../">← SCMixer</a><span>Maquette interactive · expérimental</span></nav>
+<h1>Quatre platines, une console autonome</h1>
+<p>Choisis les commandes à garder sur scène. Décoche un réglage pour le figer sur les quatre platines. Cette simulation ne produit aucun son.</p>
+<section class="box"><div class="top"><strong>Mixxx &nbsp; / &nbsp; Modifier la maquette</strong><span>4 entrées stéréo &nbsp; → &nbsp; Master + Cue</span></div>
+<div class="edit"><aside><h2>01 &nbsp; Commandes visibles</h2>
+<label><input id="f" type="checkbox" checked>Fréquence</label><label><input id="q" type="checkbox" checked>Résonance</label><label><input id="g" type="checkbox" checked>Gain d’entrée</label><label><input id="v" type="checkbox">Volume du Mix</label>
+<hr><h2>02 &nbsp; Notice · valeurs fixes</h2>
+<p>DJ VCF actif<br><span class="ff">Fréquence 1 000 Hz<br></span><span class="fq">Q 0,707<br></span><span class="fg">Gain 0 dB<br></span><span class="fv">Volume 0 dB<br></span></p>
+<p>Chaque couloir de source donne une tranche. Quatre branches réunies dans un seul couloir partageraient le même Mix.</p></aside>
+<div class="grid"><div class="strip"><strong>Platine 1</strong><small>IN 1–2</small><div class="eq">DJ EQ 4<div class="mini"><i></i><i></i><i></i><i></i></div></div><b>DJ VCF</b><div class="freq"><div class="dial"></div>1 000 Hz</div><div class="res">Q &nbsp; 0,707</div><div class="gain">Gain &nbsp; 0 dB</div><div class="bar">Mix &nbsp; 0 dB</div></div><div class="strip"><strong>Platine 2</strong><small>IN 3–4</small><div class="eq">DJ EQ 4<div class="mini"><i></i><i></i><i></i><i></i></div></div><b>DJ VCF</b><div class="freq"><div class="dial"></div>1 000 Hz</div><div class="res">Q &nbsp; 0,707</div><div class="gain">Gain &nbsp; 0 dB</div><div class="bar">Mix &nbsp; 0 dB</div></div><div class="strip"><strong>Platine 3</strong><small>IN 5–6</small><div class="eq">DJ EQ 4<div class="mini"><i></i><i></i><i></i><i></i></div></div><b>DJ VCF</b><div class="freq"><div class="dial"></div>1 000 Hz</div><div class="res">Q &nbsp; 0,707</div><div class="gain">Gain &nbsp; 0 dB</div><div class="bar">Mix &nbsp; 0 dB</div></div><div class="strip"><strong>Platine 4</strong><small>IN 7–8</small><div class="eq">DJ EQ 4<div class="mini"><i></i><i></i><i></i><i></i></div></div><b>DJ VCF</b><div class="freq"><div class="dial"></div>1 000 Hz</div><div class="res">Q &nbsp; 0,707</div><div class="gain">Gain &nbsp; 0 dB</div><div class="bar">Mix &nbsp; 0 dB</div></div><div class="outs"><div class="out"><strong>Master</strong><small>OUT 1–2</small>4 départs</div><div class="out"><strong>Cue</strong><small>OUT 3–4</small>Départs muets</div></div></div></div>
+<div class="foot"><span>03 &nbsp; Enregistrer la maquette → JSON → GitHub Actions</span><a href="#build">Voir le module compilé ↓</a></div></section>
+<section id="build"><h2>Windows x64 &nbsp; / &nbsp; 2.0.0-build.3</h2>
+<h3>Du modèle à l’exécutable</h3>
+<ol><li>Dans SCMixer en développement, règle les quatre filtres puis choisis <b>Session → Enregistrer comme modèle</b>.</li>
+<li>Ouvre <b>Préparer la maquette… → Modifier la maquette…</b>. Choisis les briques, les onglets et les constantes. Applique et enregistre.</li>
+<li>Copie le JSON dans le champ <code>model</code> du workflow Windows. Le ZIP public contient aussi le modèle. Extrais toute l’archive avant de lancer le programme.</li></ol>
+<p>La capture ci-dessous provient du test Windows du modèle initial avec les quatre VCF actifs. Les choix faits dans la simulation ci-dessus restent dans cette page. La barre horizontale de la console donne accès aux sorties.</p>
+<figure><img src="../../assets/scmixer/mixxx-vcf-build3.png" alt="Fenêtre Qt avec quatre platines, filtres à 1 000 Hz et configuration des ports."><figcaption>Test sans périphérique à 48 kHz. Sélectionne le pilote, vérifie les ports puis teste une seule paire à faible niveau.</figcaption></figure>
+<a href="https://github.com/timox/SCMixer/blob/main/docs/preparer-une-maquette-portable.md">Guide complet et limites</a> · <a href="../">Retour à SCMixer</a></section></main></html>

@@ -27,7 +27,7 @@
         <p>First <a href="../timoxvasio/">set up TimoxVasio</a> (1.3.5 or later) and test your output. SCMixer includes SuperCollider 3.14.1 and VSTPlugin 0.6.2. If Node.js 22 or later is missing, accept Node.js 24 LTS in Setup and keep <strong>Add to PATH</strong> selected.</p>
         <p class="fine">Already running a newer build? Keep it. Upgrading? Back up <code>%LOCALAPPDATA%\SCMixer</code> first.</p>
         <p><a href="#lanes">Explore the lane map ↓</a></p>
-        <p><a href="#start">First session</a> · <a href="#offline">Render through Master</a> · <a href="#preview">Trace a pair</a> · <a href="#tempo">Tempo &amp; MIDI</a> · <a href="#synthdef">Adapt a SynthDef</a> · <a href="#next">In development</a></p>
+        <p><a href="#start">First session</a> · <a href="#offline">Render through Master</a> · <a href="#preview">Trace a pair</a> · <a href="#tempo">Tempo &amp; MIDI</a> · <a href="#synthdef">Adapt a SynthDef</a> · <a href="#next">In development</a> · <a href="#module">Experimental standalone modules</a></p>
       </div>
       <figure>
         <a href="../assets/scmixer/scmixer-console.png"><img src="../assets/scmixer/scmixer-console.png" width="1920" height="1032" alt="SCMixer console with Renoise feeding the Master and a silent Cue output. Open full size."></a>
@@ -192,13 +192,28 @@
         <p><strong>These features are on the main branch. They are not in the public 0.2.28 download.</strong></p>
         <h3>Use your interface without TimoxVasio</h3>
         <p>Choose <strong>ASIO direct</strong> or <strong>WASAPI direct</strong>, in shared or exclusive mode, to open one audio interface from SCMixer. You still need TimoxVasio to route audio between applications. <a href="https://github.com/timox/SCMixer/blob/main/docs/asio-direct.md">Audio modes in French</a></p>
+        <h3>Trace four pairs in one lane</h3>
+        <p>Choose <strong>Tout voir</strong> for an overview and switch between <strong>Compactes</strong> and <strong>Complètes</strong> for detail. Use the + on a link to insert a processor. <strong>Afficher les contournés</strong> reveals hidden processors without changing the sound. A bypassed processor reappears when it becomes active.</p>
+        <p>For example, split inputs 9–16 into four stereo branches. Follow each meter through DJ EQ 4 and DJ VCF to the sum. All four branches share the Mix that follows it. If the headphones are silent, check both the Cue send and the Cue output mute.</p>
+        <figure><a href="../assets/scmixer/branches.svg"><img src="../assets/scmixer/branches.svg" width="1000" height="420" alt="Four pairs on inputs 9–16 pass through separate EQs and filters and sum into one Mix before Master and Cue."></a><figcaption>One multichannel source. The dashed line marks a muted send. Open the diagram to zoom in.</figcaption></figure>
         <h3>Mix four Mixxx decks</h3>
-        <p>A starting template sets up four stereo inputs with a DJ EQ and filter on each deck. Four <a href="../sc-dsp/#scmixer.djeq">DJ effects</a> join the library. <a href="https://github.com/timox/SCMixer/blob/main/engine/README.md#mixage-externe-sur-quatre-platines">Four-deck guide in French</a></p>
+        <p>A starting template sets up four stereo inputs with a DJ EQ and filter on each deck. The development branch bundles all <a href="../sc-dsp/">36 effects in SC-DSP 1.3.0</a>, including four DJ processors. <a href="https://github.com/timox/SCMixer/blob/main/engine/README.md#mixage-externe-sur-quatre-platines">Four-deck guide in French</a></p>
         <h3>Compare two points in the chain</h3>
         <p>Record probe readings, compare two probes or two takes and read a signal quality report. <a href="https://github.com/timox/SCMixer/blob/main/docs/guide-couloirs.md#comparer-deux-sondes">Probe guide in French</a></p>
-        <h3>Build a standalone mixer</h3>
-        <p>Export a supported session as JSON and compile it with GitHub Actions. The resulting Windows program has a fixed layout of four stereo inputs, Master and Cue. It runs without SuperCollider and does not host VST3 plug-ins. <a href="https://github.com/timox/SCMixer/blob/main/docs/preparer-une-maquette-portable.md">Portable guide in French</a></p>
       </div>
+    </section>
+    <section class="row illustrated" id="module">
+      <div>
+        <p class="label">Experimental · development branch</p>
+        <h2>Build a standalone Windows module</h2>
+        <p>Each source lane becomes one strip. Use four separate lanes for independent decks. Turn on DJ VCF on each one before saving the model. In this example all four low-pass filters start at 1 kHz with Q set to 0.707.</p>
+        <p>In <strong>Session</strong>, choose <strong>Enregistrer comme modèle → Préparer la maquette… → Modifier la maquette…</strong>. Choose knobs, faders, meters and tabs. Uncheck a control to lock its value. The Notice lists those constants.</p>
+        <p>Save the layout and paste the compact JSON into <code>model</code> in the Windows workflow. A public build shares the model and sources. Extract the entire ZIP. The unsigned application runs without SuperCollider. VST3, file playback and solo are unsupported. Test at low volume before live use.</p>
+        <p><a href="module/">Try the interactive mock-up (FR)</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/preparer-une-maquette-portable.md">Build guide (FR)</a></p>
+      </div>
+      <figure><a href="module/"><img src="../assets/scmixer/mixxx-vcf-build3.png" width="1028" height="749" alt="Four deck strips with active DJ VCF filters, stereo ports 1–8 and separate Master and Cue outputs."></a>
+        <figcaption>Actual Windows test window, Mixxx 4 VCF build 3. Scroll sideways in the app to reach Master and Cue. No hardware was connected.</figcaption>
+      </figure>
     </section>
     <section class="row" id="docs">
       <h2>Guides in French</h2>
