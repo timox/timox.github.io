@@ -1,0 +1,73 @@
+name: Site and signed APT repository
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [linux-release]
+
+permissions:
+  contents: read
+concurrency:
+  group: timox-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Stage static site
+        run: |
+          mkdir _site
+          git archive HEAD -- . ':!.github' ':!scripts' ':!README.md' | tar -x -C _site
+      - name: Check signing configuration
+        id: key
+        env:
+          CONFIGURED: ${{ secrets.APT_GPG_PRIVATE_KEY != '' }}
+        run: |
+          echo "ready=$CONFIGURED" >> "$GITHUB_OUTPUT"
+          if [[ "$CONFIGURED" != true ]]; then
+            echo "::warning::APT_GPG_PRIVATE_KEY missing. Only the initial static site can be deployed."
+            code=$(curl -sS -o /dev/null -w '%{http_code}' https://timox.github.io/apt/history.json)
+            [[ "$code" == 404 ]] || exit 1
+          fi
+      - name: Collect stable releases and generate indexes
+        if: steps.key.outputs.ready == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apt-utils gnupg
+          python3 scripts/apt/build.py _site/apt
+      - name: Sign and verify each suite
+        if: steps.key.outputs.ready == 'true'
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
+        run: bash scripts/apt/sign.sh _site/apt
+      - name: Check APT trust and installability
+        if: steps.key.outputs.ready == 'true'
+        run: |
+          for image in debian:12 debian:13 ubuntu:24.04 ubuntu:26.04; do
+            docker run --rm -v "$PWD/_site/apt:/repo:ro" -i "$image" bash -s < scripts/apt/check.sh
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

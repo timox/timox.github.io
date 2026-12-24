@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux packages · timox</title>
+<link rel="canonical" href="https://timox.github.io/apt/">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/home.css">
+<style>
+main{max-width:70rem;margin:4vw auto;overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,6vw,5rem);letter-spacing:-.06em;line-height:1;margin:.3em 0}
+main section{border-top:1px solid var(--line);margin:2rem 0}
+pre{overflow:auto;background:#181818;padding:1rem;font:14px/1.6 monospace}
+summary{cursor:pointer;padding:1rem 0;text-decoration:underline}
+</style>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="../"><strong>timox<span>/</span></strong><div>audio projects</div></a>
+<nav aria-label="Main navigation"><a href="../">Home</a><a href="../timoxvasio/">TimoxVasio</a><a href="../scmixer/">SCMixer</a><a href="./" aria-current="page">Linux</a><a href="../credits/">Credits</a></nav></header>
+<main>
+<p>DEBIAN / UBUNTU · AMD64</p>
+<h1>Linux packages</h1>
+<p>Use APT to install the TimoxVasio client SDK and PWAR audio relay on Debian 12 or 13 and Ubuntu 24.04 or 26.04. SCMixer targets Debian 13 and Ubuntu 26.04 with PipeWire.</p>
+<section><h2>Available versions</h2>
+<div>Waiting for the first signed index.</div>
+<p>Only run the steps below when your package and distribution appear above. Debian 12 uses bookworm, Debian 13 trixie, Ubuntu 24.04 noble and Ubuntu 26.04 resolute.</p></section>
+<section><h2>01 / Verify the signing key</h2>
+<p>Check the <a href="timox.asc">public key</a> against this fingerprint before adding the repository.</p>
+<strong>2A74 54C0 D608 170D A2D7 E170 B0B1 84F2 EA2B 8F60</strong>
+<pre tabindex="0"><code>sudo apt install curl gnupg ca-certificates
+curl -fsSLo timox.asc https://timox.github.io/apt/timox.asc
+gpg --show-keys --fingerprint timox.asc</code></pre></section>
+<section><h2>02 / Add the repository</h2>
+<pre tabindex="0"><code>sudo install -d -m 0755 /etc/apt/keyrings
+sudo install -m 0644 timox.asc /etc/apt/keyrings/timox.asc
+. /etc/os-release
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/timox.asc,2A7454C0D608170DA2D7E170B0B184F2EA2B8F60] https://timox.github.io/apt $VERSION_CODENAME main" | sudo tee /etc/apt/sources.list.d/timox.list
+sudo apt update</code></pre></section>
+<section><h2>03 / Choose a package</h2>
+<p>Run the command for the tool you need. Future releases arrive through <code>sudo apt upgrade</code>.</p>
+<pre tabindex="0"><code>sudo apt install timoxvasio-sdk
+sudo apt install timox-pwar
+sudo apt install scmixer</code></pre>
+<details><summary>Remove the repository</summary>
+<p>This keeps installed applications on your system.</p>
+<pre tabindex="0"><code>sudo rm /etc/apt/sources.list.d/timox.list /etc/apt/keyrings/timox.asc
+sudo apt update</code></pre></details></section>
+</main></div></body></html>
