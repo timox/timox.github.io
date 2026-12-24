@@ -1,12 +1,14 @@
 """Build the unsigned tree in a clean Pages staging directory."""
 import hashlib
 import json
+import os
+import time
 import re
 import subprocess as sp
 import sys
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 SUITES = ('bookworm', 'trixie', 'noble', 'resolute')
 SOURCES = {
@@ -22,8 +24,21 @@ SOURCES = {
 
 
 def fetch(url):
-    with urlopen(url, timeout=90) as response:
-        return response.read()
+    request = Request(url)
+    if url.startswith('https://api.github.com/repos/timox/'):
+        if token := os.getenv('GH_TOKEN'):
+            request.add_unredirected_header('Authorization', f'Bearer {token}')
+        if '/contents/' in url:
+            request.add_header('Accept', 'application/vnd.github.raw+json')
+    for attempt in range(4):
+        try:
+            with urlopen(request, timeout=90) as response:
+                return response.read()
+        except HTTPError as error:
+            if attempt == 3 or error.code not in (429, 500, 502, 503, 504):
+                raise
+            delay = error.headers.get('Retry-After', '')
+            time.sleep(min(int(delay), 90) if delay.isdigit() else 5 * 2**attempt)
 
 
 def releases(repo, state):
@@ -72,13 +87,13 @@ def candidates(repo, checksum, rules, stable, revision):
                 yield filename, url, matches[0].lower(), name, suites, ''
 
     # Fetch a single snapshot, even if a draft changes during the build.
-    base = f'https://raw.githubusercontent.com/timox/{repo}/{revision}'
-    for filename, digest in json.loads(fetch(base + '/manifest.json')):
+    base = f'https://api.github.com/repos/timox/{repo}/contents'
+    for filename, digest in json.loads(fetch(f'{base}/manifest.json?ref={revision}')):
         if not re.fullmatch('[a-f0-9]{64}', digest):
             raise ValueError('Invalid draft digest')
         for pattern, name, suites in rules:
             if re.fullmatch(pattern, filename, re.ASCII):
-                yield filename, f'{base}/{digest}.deb', digest, name, suites, '-unstable'
+                yield filename, f'{base}/{digest}.deb?ref={revision}', digest, name, suites, '-unstable'
                 break
         else:
             raise ValueError(f'Unknown draft package for {repo}: {filename}')

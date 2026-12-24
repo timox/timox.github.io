@@ -18,6 +18,8 @@ jobs:
           persist-credentials: false
       - name: Compare release assets and draft revisions with deployed inputs
         id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cd scripts/apt
           python3 - <<'PY'

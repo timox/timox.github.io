@@ -39,6 +39,8 @@ jobs:
             [[ "$code" == 404 ]] || exit 1
           fi
       - name: Collect stable releases and draft packages and generate indexes
+        env:
+          GH_TOKEN: ${{ github.token }}
         if: steps.key.outputs.ready == 'true'
         run: |
           sudo apt-get update
