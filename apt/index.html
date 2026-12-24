@@ -12,6 +12,7 @@ main{max-width:70rem;margin:4vw auto;overflow-wrap:anywhere}
 h1{font-size:clamp(2rem,6vw,5rem);letter-spacing:-.06em;line-height:1;margin:.3em 0}
 main section{border-top:1px solid var(--line);margin:2rem 0}
 pre{overflow:auto;background:#181818;padding:1rem;font:14px/1.6 monospace}
+main li{margin:.65em 0}
 summary{cursor:pointer;padding:1rem 0;text-decoration:underline}
 </style>
 </head>
@@ -22,14 +23,15 @@ summary{cursor:pointer;padding:1rem 0;text-decoration:underline}
 <p>DEBIAN / UBUNTU · AMD64</p>
 <h1>Linux packages</h1>
 <p>Use APT to install the TimoxVasio client SDK and PWAR audio relay on Debian 12 or 13 and Ubuntu 24.04 or 26.04. SCMixer targets Debian 13 and Ubuntu 26.04 with PipeWire.</p>
-<section><h2>Stable · published releases</h2>
-<div>Waiting for the first signed index.</div>
+<p><a href="pool/">All .deb files and SHA256</a> · <a href="dists/">Signed indexes</a> · <a href="#install">Set up APT</a></p>
+<section id="stable"><h2>Stable · published releases</h2>
+<div><!-- stable -->See the <a href="https://timox.github.io/apt/#stable">live stable package list</a>.<!-- /stable --></div>
 </section>
 <section id="unstable"><h2>Unstable · draft builds</h2>
-<p>These packages are public previews. They may change or disappear before release. Enable this channel only on systems where you want to test new builds.</p>
-<div>Waiting for the first unstable index.</div>
+<p>These packages are public previews. A draft can be older than the stable release. Check the version before installing. Enable this channel only on systems where you want to test new builds.</p>
+<div><!-- unstable -->See the <a href="https://timox.github.io/apt/#unstable">live unstable package list</a>.<!-- /unstable --></div>
 <p>Only run the steps below when your package and distribution appear above. Debian 12 uses bookworm, Debian 13 trixie, Ubuntu 24.04 noble and Ubuntu 26.04 resolute.</p></section>
-<section><h2>01 / Verify the signing key</h2>
+<section id="install"><h2>01 / Verify the signing key</h2>
 <p>Check the <a href="timox.asc">public key</a> against this fingerprint before adding the repository.</p>
 <strong>2A74 54C0 D608 170D A2D7 E170 B0B1 84F2 EA2B 8F60</strong>
 <pre tabindex="0"><code>sudo apt install curl gnupg ca-certificates

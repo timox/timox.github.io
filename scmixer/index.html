@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SCMixer for Windows · Getting started and offline rendering</title>
+  <title>SCMixer for Windows and Linux · Getting started and offline rendering</title>
   <meta name="description" content="Route Renoise and Mixxx into SCMixer, then follow the signal on the lane map and check tempo and render a WAV through Master.">
   <link rel="icon" href="../assets/icon.svg">
   <link rel="canonical" href="https://timox.github.io/scmixer/">
@@ -19,15 +19,16 @@
   <main>
     <section class="lead">
       <div>
-        <p class="label">Public release · 0.2.28 · Windows x64</p>
+        <p class="label">0.2.44 · Windows x64 and Linux amd64</p>
         <h1>SCMixer</h1>
         <p>Bring Renoise and Mixxx into one console. Give each source its own effects and listen to a cue mix while the audience hears the Master.</p>
-        <div class="actions"><a class="download" href="https://github.com/timox/SCMixer/releases/download/v0.2.28-windows/SCMixer-0.2.28-Windows-Setup.exe">Download 0.2.28 ↓</a><a href="#docs">Guides &amp; checksums</a></div>
+        <div class="actions"><a class="download" href="https://github.com/timox/SCMixer/releases/download/v0.2.44-windows-linux/SCMixer-0.2.44-Windows-Setup.exe">Windows 0.2.44 ↓</a><a href="../apt/">Linux via APT</a><a href="#docs">Guides &amp; checksums</a></div>
         <p>Use <strong>Couloirs</strong> to trace a stereo pair, send MIDI Clock or render one file through Master. If SCMixer needs more inputs while waiting for TimoxVasio, it restarts its audio server. <a href="../timoxvasio/#channels">Open inputs 9–16</a>.</p>
-        <p>First <a href="../timoxvasio/">set up TimoxVasio</a> (1.3.5 or later) and test your output. SCMixer includes SuperCollider 3.14.1 and VSTPlugin 0.6.2. If Node.js 22 or later is missing, accept Node.js 24 LTS in Setup and keep <strong>Add to PATH</strong> selected.</p>
+        <p><strong>Linux</strong> · For Debian 13 or Ubuntu 26.04, add the <a href="../apt/">stable repository</a> and run <code>sudo apt install scmixer</code>. Start <code>scmixer</code> as your desktop user in a PipeWire session. The Linux build is experimental. <a href="https://github.com/timox/SCMixer/blob/main/installer/linux/README.md">Linux requirements</a></p>
+        <p><strong>Windows</strong> · For routing between applications, <a href="../timoxvasio/">set up TimoxVasio</a> (1.3.5 or later) and test your output. SCMixer includes SuperCollider 3.14.1 and VSTPlugin 0.6.2. If Node.js 22 or later is missing, accept Node.js 24 LTS in Setup and keep <strong>Add to PATH</strong> selected.</p>
         <p class="fine">Already running a newer build? Keep it. Upgrading? Back up <code>%LOCALAPPDATA%\SCMixer</code> first.</p>
         <p><a href="#lanes">Explore the lane map ↓</a></p>
-        <p><a href="#start">First session</a> · <a href="#offline">Render through Master</a> · <a href="#preview">Trace a pair</a> · <a href="#tempo">Tempo &amp; MIDI</a> · <a href="#synthdef">Adapt a SynthDef</a> · <a href="#next">In development</a> · <a href="#module">Experimental standalone modules</a></p>
+        <p><a href="#start">First session</a> · <a href="#offline">Render through Master</a> · <a href="#preview">Trace a pair</a> · <a href="#tempo">Tempo &amp; MIDI</a> · <a href="#synthdef">Adapt a SynthDef</a> · <a href="#next">New in 0.2.44</a> · <a href="#module">Experimental standalone modules</a></p>
       </div>
       <figure>
         <a href="../assets/scmixer/scmixer-console.png"><img src="../assets/scmixer/scmixer-console.png" width="1920" height="1032" alt="SCMixer console with Renoise feeding the Master and a silent Cue output. Open full size."></a>
@@ -187,9 +188,9 @@
       </div>
     </section>
     <section class="row" id="next">
-      <h2>In development</h2>
+      <h2>New in 0.2.44</h2>
       <div>
-        <p><strong>These features are on the main branch. They are not in the public 0.2.28 download.</strong></p>
+        <p><strong>The following controls are included in 0.2.44. The screenshots above show earlier versions.</strong></p>
         <h3>Use your interface without TimoxVasio</h3>
         <p>Choose <strong>ASIO direct</strong> or <strong>WASAPI direct</strong>, in shared or exclusive mode, to open one audio interface from SCMixer. You still need TimoxVasio to route audio between applications. <a href="https://github.com/timox/SCMixer/blob/main/docs/asio-direct.md">Audio modes in French</a></p>
         <h3>Trace four pairs in one lane</h3>
@@ -197,14 +198,14 @@
         <p>For example, split inputs 9–16 into four stereo branches. Follow each meter through DJ EQ 4 and DJ VCF to the sum. All four branches share the Mix that follows it. If the headphones are silent, check both the Cue send and the Cue output mute.</p>
         <figure><a href="../assets/scmixer/branches.svg"><img src="../assets/scmixer/branches.svg" width="1000" height="420" alt="Four pairs on inputs 9–16 pass through separate EQs and filters and sum into one Mix before Master and Cue."></a><figcaption>One multichannel source. The dashed line marks a muted send. Open the diagram to zoom in.</figcaption></figure>
         <h3>Mix four Mixxx decks</h3>
-        <p>A starting template sets up four stereo inputs with a DJ EQ and filter on each deck. The development branch bundles all <a href="../sc-dsp/">36 effects in SC-DSP 1.3.0</a>, including four DJ processors. <a href="https://github.com/timox/SCMixer/blob/main/engine/README.md#mixage-externe-sur-quatre-platines">Four-deck guide in French</a></p>
+        <p>A starting template sets up four stereo inputs with a DJ EQ and filter on each deck. SCMixer bundles all <a href="../sc-dsp/">41 effects in SC-DSP 1.4.1</a>, including four DJ processors and <a href="../sc-dsp/#mix3">five Mix 3 EQs</a>. <a href="https://github.com/timox/SCMixer/blob/main/engine/README.md#mixage-externe-sur-quatre-platines">Four-deck guide in French</a></p>
         <h3>Compare two points in the chain</h3>
         <p>Record probe readings, compare two probes or two takes and read a signal quality report. <a href="https://github.com/timox/SCMixer/blob/main/docs/guide-couloirs.md#comparer-deux-sondes">Probe guide in French</a></p>
       </div>
     </section>
     <section class="row illustrated" id="module">
       <div>
-        <p class="label">Experimental · development branch</p>
+        <p class="label">Experimental · 0.2.44</p>
         <h2>Build a standalone Windows module</h2>
         <p>Each source lane becomes one strip. Use four separate lanes for independent decks. Turn on DJ VCF on each one before saving the model. In this example all four low-pass filters start at 1 kHz with Q set to 0.707.</p>
         <p>In <strong>Session</strong>, choose <strong>Enregistrer comme modèle → Préparer la maquette… → Modifier la maquette…</strong>. Choose knobs, faders, meters and tabs. Uncheck a control to lock its value. The Notice lists those constants.</p>
@@ -218,7 +219,7 @@
     </section>
     <section class="row" id="docs">
       <h2>Guides in French</h2>
-      <div><p><a href="https://github.com/timox/SCMixer/blob/main/docs/guide-demarrage.md">First session</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/renoise-timoxvasio-scmixer.md">Renoise</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/mixxx-timoxvasio-scmixer.md">Mixxx</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/mixxx-renoise-scmixer.md">Both apps</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/captures.md">Session gallery</a></p><p>Check the <a href="https://github.com/timox/SCMixer/releases/tag/v0.2.28-windows">release notes and SHA256SUMS.txt</a> for version 0.2.28.</p></div>
+      <div><p><a href="https://github.com/timox/SCMixer/blob/main/docs/guide-demarrage.md">First session</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/renoise-timoxvasio-scmixer.md">Renoise</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/mixxx-timoxvasio-scmixer.md">Mixxx</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/mixxx-renoise-scmixer.md">Both apps</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/captures.md">Session gallery</a></p><p>Check the <a href="https://github.com/timox/SCMixer/releases/tag/v0.2.44-windows-linux">release notes and SHA256SUMS.txt</a> for Windows 0.2.44. On Linux, use <code>SHA256SUMS</code> from the same release.</p></div>
     </section>
   </main>
   <footer>

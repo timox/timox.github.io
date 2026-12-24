@@ -1,5 +1,6 @@
 """Build the unsigned tree in a clean Pages staging directory."""
 import hashlib
+from html import escape
 import json
 import os
 import time
@@ -134,6 +135,8 @@ def build(root):
 
     keep = set()
     rows = {'': [], '-unstable': []}
+    platforms = {'bookworm': 'Debian 12', 'trixie': 'Debian 13',
+                 'noble': 'Ubuntu 24.04', 'resolute': 'Ubuntu 26.04'}
     for suite, groups in packages.items():
         binary = root / 'dists' / suite / 'main' / 'binary-amd64'
         binary.mkdir(parents=True)
@@ -145,7 +148,11 @@ def build(root):
                     i = next((i for i, old in enumerate(ordered)
                               if sp.call(['dpkg', '--compare-versions', v, 'gt', old]) == 0), len(ordered))
                     ordered.insert(i, v)
-                rows['-unstable' if suite.endswith('-unstable') else ''].append(f'<li>{suite} · {name} {ordered[0]}</li>')
+                platform = platforms[suite.removesuffix('-unstable')]
+                href = versions[ordered[0]].relative_to(root).as_posix()
+                rows['-unstable' if suite.endswith('-unstable') else ''].append(
+                    f'<li>{platform} · <a href="{escape(href)}" download>{escape(name)} '
+                    f'{escape(ordered[0])} (.deb)</a></li>')
                 for version in ordered[:3]:
                     path = versions[version]
                     keep.add(path)
@@ -168,10 +175,13 @@ def build(root):
             raise ValueError('All previously published stable packages disappeared')
     (root / 'history.json').write_text(json.dumps(history, sort_keys=True))
     page = root / 'index.html'
-    for suffix, placeholder in [('', 'Waiting for the first signed index.'),
-                                ('-unstable', 'Waiting for the first unstable index.')]:
+    html = page.read_text()
+    for suffix, channel in [('', 'stable'), ('-unstable', 'unstable')]:
+        start = html.index(f'<!-- {channel} -->')
+        end = html.index(f'<!-- /{channel} -->', start)
         listing = '<ul>' + ''.join(rows[suffix]) + '</ul>' if rows[suffix] else 'No packages available.'
-        page.write_text(page.read_text().replace(placeholder, listing))
+        html = html[:start] + listing + html[end:]
+    page.write_text(html)
 
 
 if __name__ == '__main__':
