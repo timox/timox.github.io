@@ -38,7 +38,7 @@ jobs:
             code=$(curl -sS -o /dev/null -w '%{http_code}' https://timox.github.io/apt/history.json)
             [[ "$code" == 404 ]] || exit 1
           fi
-      - name: Collect stable releases and generate indexes
+      - name: Collect stable releases and draft packages and generate indexes
         if: steps.key.outputs.ready == 'true'
         run: |
           sudo apt-get update

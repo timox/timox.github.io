@@ -61,3 +61,20 @@ Publish stable GitHub Releases with SHA256SUMS (SCMixer) or SHA256SUMS.txt (Timo
 See scripts/apt/build.py for accepted filenames and suites. Reusing an indexed
 version with different bytes fails the build. Three versions per package and suite
 are retained. Keep old releases available. Check the deployed /apt/ page after a run.
+
+### Public unstable channel
+
+The apt-drafts.yml workflows in TimoxVasio and SCMixer use each repository's
+own GITHUB_TOKEN to read drafts. Every matching Linux package is public as
+soon as it is exported, even if the GitHub release stays private. Its bytes
+remain in the apt-drafts branch history after removal. Never attach confidential
+packages to a draft. The export only copies allowlisted .deb files and hashes.
+Increment the Debian version for every rebuild that changes the bytes.
+
+Export runs after the main release workflow, manually, and every six hours at
+05:47, 11:47, 17:47 and 23:47 UTC. To synchronize immediately, run the source
+export first and then the site workflow. The site reads the branch by commit
+SHA and verifies each digest, package name and architecture before signing.
+The four suites ending in -unstable have separate indexes and package paths.
+Publishing a stable release moves its packages to stable after both refreshes.
+SCMixer 0.2.43 Linux is a Debian 13 build only.
