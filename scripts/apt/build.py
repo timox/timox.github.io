@@ -12,6 +12,7 @@ SUITES = ('bookworm', 'trixie', 'noble', 'resolute')
 SOURCES = {
     'TimoxVasio': ('SHA256SUMS.txt', [
         (r'timox-pwar_[\w.+~-]+_amd64[.]deb', 'timox-pwar', SUITES),
+        (r'timoxvasio-pwar_[a-zA-Z0-9_.+~-]+_amd64[.]deb', 'timoxvasio-pwar', SUITES),
         (r'timoxvasio-sdk_[\w.+~-]+_amd64[.]deb', 'timoxvasio-sdk', SUITES)]),
     'SCMixer': ('SHA256SUMS', [
         (r'SCMixer-[\d.]+-debian13-amd64[.]deb', 'scmixer', ('trixie',)),
