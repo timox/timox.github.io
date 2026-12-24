@@ -45,6 +45,13 @@ i,.dial{border-radius:50%;background:linear-gradient(90deg,transparent 45%,#e0f6
 <figure><img src="../../assets/scmixer/mixxx-vcf-build3.png" alt="Fenêtre Qt avec quatre platines, filtres à 1 000 Hz et configuration des ports."><figcaption>Test sans périphérique à 48 kHz. Sélectionne le pilote, vérifie les ports puis teste une seule paire à faible niveau.</figcaption></figure>
 <section id="mesures">
 <h2>Windows · quatre VCF actifs · sans Qt ni sondes</h2>
+<h3>Quatre DJ EQ et quatre filtres en mouvement</h3>
+<p>Chaque platine utilise huit biquads au lieu de quatorze. Le DJ EQ partage les calculs identiques entre deux branches du même canal. Le compilateur prépare aussi l’ordre de traitement des petits graphes et retire les copies dont le routage n’a pas besoin.</p>
+<p>Pour 12 secondes de signal avec les réglages en mouvement, le module FMA passe de 0,875 s à 0,802 s après optimisation des DJ EQ, puis à <b>0,787 s</b> avec le graphe spécialisé. Sur le même poste Windows, scsynth prend 1,011 s.</p>
+<p>La version expérimentale <code>--avx2</code> traite huit échantillons à la fois sur les entrées et le mélange des inserts à gain stable. Elle prend 0,780 s dans le même test. Le lancement normal sélectionne FMA lorsque le processeur le permet. La barre de titre confirme la variante chargée. L’option <code>--generic</code> force la version x64.</p>
+<p>Les fichiers audio restent identiques octet pour octet à ceux du module de départ à chaque étape sur ce banc. Le banc fait varier les quatre VCF, les quatre bandes DJ EQ et les égaliseurs du Master. L’écart maximal du graphe spécialisé en FMA avec scsynth atteint -132,1 dBFS après le fondu initial. Chaque durée est la médiane de cinq passages après chauffe, à 48 kHz par blocs de 64 échantillons. Le calcul hors ligne inclut le démarrage et les fichiers. Il ne mesure pas les délais du pilote.</p>
+<p><a href="decks.json">Mesures brutes</a> · <a href="decks.md">Rapport par étape</a> · <a href="https://github.com/timox/SCMixer/actions/runs/51475610846">Comparaison Windows</a></p>
+<details><summary>Version précédente avec égaliseurs de sortie stéréo</summary>
 <h3>Huit bandes de sortie traitées en stéréo</h3>
 <p>Le module traite désormais les canaux gauche et droit en parallèle. Chaque filtre conserve son historique, même lorsqu’une bande est désactivée. Les quatre DJ VCF et les égaliseurs de Master et Cue restent actifs pendant la comparaison.</p>
 <p>Pour 12 secondes de signal à réglages fixes, la version FMA prend <b>0,875 s</b>, contre 1,121 s avant optimisation et 0,984 s pour scsynth. Avec les réglages en mouvement, elle prend <b>0,877 s</b>, contre 1,121 s avant optimisation et 1,020 s pour scsynth.</p>
@@ -53,6 +60,7 @@ i,.dial{border-radius:50%;background:linear-gradient(90deg,transparent 45%,#e0f6
 <p>Le test balaie la fréquence et la résonance des quatre filtres, change les gains des quatre bandes DJ puis active et déplace un point d’égalisation du Master. En FMA, les fichiers audio sont identiques avant et après optimisation. En x64 générique, les fichiers diffèrent pendant les mouvements mais le pic d’erreur reste le même. L’écart maximal entre le module FMA et scsynth atteint -132,1 dBFS après la première seconde de fondu.</p>
 <p>Les programmes tournent à tour de rôle sur la même machine Windows. Le banc utilise un WAV à huit voies, à 48 kHz, et prend la médiane de cinq passages après chauffe. Le temps inclut le démarrage et les fichiers. Ce test hors ligne ne mesure ni les délais du pilote ni les décrochages en direct.</p>
 <p><a href="stereo.json">Mesures brutes</a> · <a href="stereo.md">Rapport détaillé</a> · <a href="https://github.com/timox/SCMixer/actions/runs/51470203333">Comparaison Windows</a></p>
+</details>
 <details><summary>Version précédente avec biquads natifs et calcul séparé des canaux</summary>
 <h3>Égaliseurs en double précision native</h3>
 <p>Avec les quatre DJ VCF et les EQ de Master et Cue actifs, le module FMA rend 12 secondes de signal en <b>1,125 s</b>. Le moteur de SCMixer, scsynth, prend <b>1,007 s</b> sur la même machine. Le module reste 12 % plus lent sur ce test à réglages fixes. Les sorties sont identiques après la première seconde de fondu.</p>
