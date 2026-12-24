@@ -26,20 +26,38 @@ def fetch(url):
         return response.read()
 
 
-def releases(repo):
+def releases(repo, state):
     page = 1
     while True:
         batch = json.loads(fetch(f'https://api.github.com/repos/timox/{repo}/releases?per_page=100&page={page}'))
         for release in batch:
             if release['published_at'] and not release['draft'] and not release['prerelease']:
+                checksum, rules = SOURCES[repo]
+                assets = release['assets']
+                if not any(re.fullmatch(pattern, a['name'], re.ASCII) for a in assets for pattern, _, _ in rules):
+                    continue
+                for asset in assets:
+                    if asset['name'] == checksum or asset['name'].endswith('.deb'):
+                        state.append([repo, release['id'], asset['id'], asset['updated_at'], asset.get('digest')])
                 yield {a['name']: a['browser_download_url'] for a in release['assets']}
         if len(batch) < 100:
             return
         page += 1
 
 
-def candidates(repo, checksum, rules):
-    for assets in releases(repo):
+def snapshot():
+    state = []
+    inputs = {}
+    for repo in SOURCES:
+        stable = list(releases(repo, state))
+        revision = json.loads(fetch(f'https://api.github.com/repos/timox/{repo}/git/ref/heads/apt-drafts'))['object']['sha']
+        state.append([repo, 0, revision])
+        inputs[repo] = (stable, revision)
+    return inputs, hashlib.sha256(json.dumps(sorted(state)).encode()).hexdigest()
+
+
+def candidates(repo, checksum, rules, stable, revision):
+    for assets in stable:
         sums = None
         for filename, url in assets.items():
             for pattern, name, suites in rules:
@@ -54,7 +72,6 @@ def candidates(repo, checksum, rules):
                 yield filename, url, matches[0].lower(), name, suites, ''
 
     # Fetch a single snapshot, even if a draft changes during the build.
-    revision = json.loads(fetch(f'https://api.github.com/repos/timox/{repo}/git/ref/heads/apt-drafts'))['object']['sha']
     base = f'https://raw.githubusercontent.com/timox/{repo}/{revision}'
     for filename, digest in json.loads(fetch(base + '/manifest.json')):
         if not re.fullmatch('[a-f0-9]{64}', digest):
@@ -74,9 +91,11 @@ def build(root):
         if error.code != 404:
             raise
         history = {}
+    inputs, fingerprint = snapshot()
+    (root / 'inputs.sha256').write_text(fingerprint + '\n')
     packages = {suite + suffix: {} for suffix in ('', '-unstable') for suite in SUITES}
     for repo, (checksum, rules) in SOURCES.items():
-        for filename, url, digest, name, suites, suffix in candidates(repo, checksum, rules):
+        for filename, url, digest, name, suites, suffix in candidates(repo, checksum, rules, *inputs[repo]):
             path = root / 'pool' / ('unstable' if suffix else 'main') / name / filename
             path.parent.mkdir(parents=True, exist_ok=True)
             data = fetch(url)

@@ -1,0 +1,41 @@
+name: Check Linux package changes
+on:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency: apt-watch
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare release assets and draft revisions with deployed inputs
+        id: check
+        run: |
+          cd scripts/apt
+          python3 - <<'PY'
+          import os
+          from build import fetch, snapshot, HTTPError
+          _, current = snapshot()
+          try:
+              live = fetch('https://timox.github.io/apt/inputs.sha256').decode().strip()
+          except HTTPError as error:
+              if error.code != 404:
+                  raise
+              live = ''
+          print('Live:', live, 'Current:', current)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('changed=' + str(current != live).lower(), file=out)
+          PY
+      - name: Trigger signed build on main
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run apt-repository.yml --ref main

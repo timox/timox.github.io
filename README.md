@@ -71,9 +71,22 @@ remain in the apt-drafts branch history after removal. Never attach confidential
 packages to a draft. The export only copies allowlisted .deb files and hashes.
 Increment the Debian version for every rebuild that changes the bytes.
 
-Export runs after the main release workflow, manually, and every six hours at
-05:47, 11:47, 17:47 and 23:47 UTC. To synchronize immediately, run the source
-export first and then the site workflow. The site reads the branch by commit
+Draft export runs when the project's release workflow finishes, on GitHub
+release publication or changes, and on manual dispatch. The source workflows
+also check every five minutes because GitHub Actions emits no created event
+for drafts saved in the web UI. The site checks public release assets and
+exported branch revisions every five minutes. It triggers a signed build only
+if the inputs differ from /apt/inputs.sha256. GitHub may delay scheduled jobs.
+A full six-hour rebuild remains enabled.
+
+For direct dispatch after export, configure APT_DISPATCH_TOKEN in both
+source repositories. Use a fine-grained GitHub token limited to
+timox/timox.github.io with Actions read and write. The default GITHUB_TOKEN
+cannot dispatch workflows in another repository. If the optional secret is
+absent the site watcher still runs. For manual synchronization run apt-drafts.yml
+in the source project, then apt-watch.yml in this repository.
+
+The site reads the branch by commit
 SHA and verifies each digest, package name and architecture before signing.
 The four suites ending in -unstable have separate indexes and package paths.
 Publishing a stable release moves its packages to stable after both refreshes.
