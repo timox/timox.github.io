@@ -41,3 +41,4 @@ main { overflow-wrap: anywhere; }
   .ack { padding-inline: 0; }
   .row.illustrated { grid-template-columns: minmax(0, 1fr); }
 }
+.row.diagram { grid-template-columns: minmax(0, 1fr); }

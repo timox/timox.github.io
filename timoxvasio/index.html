@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TimoxVasio for Windows · Setup and routing</title>
-  <meta name="description" content="Download TimoxVasio for Windows x64. Choose ASIO or WASAPI, test your speakers, check a cable and route a mix to OBS.">
+  <meta name="description" content="Share an interface between ASIO applications, route individual ASIO and WASAPI channels on Windows and send audio to PipeWire on Linux.">
   <link rel="icon" href="../assets/icon.svg">
   <link rel="canonical" href="https://timox.github.io/timoxvasio/">
   <link rel="stylesheet" href="../assets/style.css">
@@ -21,22 +21,98 @@
       <div>
         <p class="label">Windows 10 / 11 · x64 · Public release 1.16.4</p>
         <h1>TimoxVasio<span>.</span></h1>
-        <p>Share an audio interface between apps. Connect a synth to SCMixer, send a mix to OBS or listen through your laptop speakers.</p>
+        <p>TimoxVasio is free and open-source software for audio virtualization and routing on Windows.</p>
+        <p>Its virtual ASIO driver lets several applications share one interface and exchange audio in real time. Route individual ASIO and WASAPI channels in the same graph with <a href="latency/">little added latency</a>.</p>
+        <p>Automate routes through the API or send audio over the network to PipeWire on Linux.</p>
         <p class="actions" id="downloads">
           <a class="download" href="https://github.com/timox/TimoxVasio/releases/download/v1.16.4/TimoxVasio-1.16.4-Setup.exe">Windows 1.16.4 ↓</a>
           <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.16.4">Notes and checksums</a>
-          <a href="../apt/#unstable">Linux packages</a>
+          <a href="../apt/#unstable">Linux · PWAR and SDK (unstable)</a>
           <a href="latency/">SSL 12 latency tests</a>
         </p>
-        <p class="fine">Setup 1.16.4 includes ASIO driver 1.2.9. Close audio apps before installation. Driver registration requires administrator rights. Restart the apps afterwards.</p>
         <p class="fine"><a href="#remote">Preview 1.17.2</a> adds browser control and a single log view. The notes below for 1.16.5 and later describe preview builds.</p>
-        <p><a href="#new">What changed since 1.5.17 ↓</a></p>
+        <p><a href="#usage">Routing diagrams</a> · <a href="#install">Install</a> · <a href="#limits">Known limitations</a> · <a href="#docs">API and SDK</a> · <a href="#new">Changes</a></p>
         <a lang="fr" hreflang="fr" href="https://github.com/timox/TimoxVasio/blob/main/docs/guide-illustre.md">Guide illustré en français ↗</a>
+        <p class="fine">README · <a href="https://github.com/timox/TimoxVasio/blob/main/README.en.md">English</a> · <a lang="fr" hreflang="fr" href="https://github.com/timox/TimoxVasio/blob/main/README.md">Français</a></p>
+      </div>
+      <figure>
+        <a href="../assets/timoxvasio-routing.png"><img src="../assets/timoxvasio-routing.png" width="1729" height="1043" alt="TimoxVasio routing graph with SCMixer’s SuperCollider server, scsynth.exe."></a>
+        <figcaption>In Routing, look for <code>scsynth.exe</code> to find the audio inputs and outputs used by <a href="../scmixer/">SCMixer</a>.</figcaption>
+      </figure>
+    </section>
+    <section class="row" id="features">
+      <h2>Key features</h2>
+      <div>
+        <ul>
+          <li>Share an ASIO interface, bridge ASIO and WASAPI, or capture audio from a single application.</li>
+          <li>Mix channels independently and <a href="#signal-quality">measure a connection</a>.</li>
+          <li><a href="#midi">Route MIDI and clock messages</a> between applications and hardware.</li>
+          <li>Send audio to another PC with <a href="#routing">PWAR</a> and control routes with the <a href="#docs">API and C++ SDK</a>.</li>
+          <li><a href="#remote">Control the engine from a browser</a> in 1.17 development builds.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="row diagram" id="usage">
+      <h2>Examples of audio routing between applications</h2>
+      <figure>
+        <a href="../assets/timoxvasio-exemple-complet-en.svg"><img src="../assets/timoxvasio-exemple-complet-en.svg" width="1640" height="1510" alt="Firefox, Renoise and Mixxx feed three tracks in Ableton Live. SCMixer mixes the tracks for the sound card and the PWAR relay sends the mix to PipeWire on Linux. Mixxx sends MIDI clock to Renoise and a synth."></a>
+        <figcaption><a href="../assets/timoxvasio-exemple-complet-en.svg">Open full size</a> · <a href="https://github.com/timox/TimoxVasio/blob/main/docs/FONCTIONS.en.md">All features</a></figcaption>
+      </figure>
+    </section>
+    <section class="row illustrated" id="routing">
+      <div>
+        <h2>Audio channel routing</h2>
+        <p>Windows applications usually use separate ASIO and WASAPI paths. Inspired by PipeWire on Linux, TimoxVasio brings both into one graph.</p>
+        <p>The virtual ASIO driver receives audio from ASIO clients. The engine routes and mixes channels and manages the devices. The optional virtual sound card adds TimoxVasio speakers and a microphone to Windows.</p>
+        <p>The optional <a href="https://github.com/timox/TimoxVasio/blob/main/docs/FONCTIONS.en.md#with-pipewire-on-linux">PWAR module</a> (alpha) carries audio between Windows PCs or from Windows to PipeWire on Linux.</p>
+        <p>The control panel, TimoxConsole, API and SDK tell the engine which connections to make.</p>
+      </div>
+      <figure>
+        <a href="../assets/timoxvasio-circulation-en.svg"><img src="../assets/timoxvasio-circulation-en.svg" width="1260" height="790" loading="lazy" alt="ASIO and WASAPI paths through the Windows engine to local devices and a network connection to PipeWire."></a>
+        <figcaption><a href="https://github.com/timox/TimoxVasio/blob/main/docs/ARCHITECTURE.en.md">Engine architecture</a> · <a href="https://github.com/timox/TimoxVasio/blob/main/docs/ASIO_WASAPI_GUIDE.en.md">ASIO and WASAPI guide</a></figcaption>
+      </figure>
+    </section>
+    <section class="row" id="motivations">
+      <h2>Why TimoxVasio?</h2>
+      <div>
+        <p>The original goal was to send Mixxx and Renoise to SuperCollider on separate channels on Windows. JACK was unstable on the author’s setup, ReaRoute required Reaper to stay open and the VB-Audio tools lacked a routing API. TimoxVasio lets both applications select the same ASIO driver while software controls their routes independently.</p>
+      </div>
+    </section>
+    <section class="row" id="related">
+      <h2>Related projects</h2>
+      <div>
+        <p><a href="../scmixer/#lanes">SCMixer</a> receives the separate inputs and processes them with SuperCollider. To process a track inside a VST3 host, use <a href="../sc-vst/">Timox SC FX Direct</a>. Choose TimoxVasio SC FX to connect the insert to other applications. Both plug-ins need a separate SuperCollider 3.14.1 x64 installation.</p>
+      </div>
+    </section>
+    <section class="row illustrated" id="install">
+      <div>
+        <h2>Install on Windows</h2>
+        <p>Use Windows 10 or 11 x64 and 64-bit ASIO applications. <a href="#downloads">Download the installer</a> and choose your output in the assistant on first launch.</p>
+        <p class="fine">Setup 1.16.4 includes ASIO driver 1.2.9. Close audio apps before installation. Driver registration requires administrator rights. Restart the apps afterwards.</p>
       </div>
       <figure>
         <a href="../assets/setup-assistant.png"><img src="../assets/setup-assistant.png" width="1920" height="1032" alt="Setup assistant showing the Windows output option and a list of installed ASIO drivers. Open full size."></a>
         <figcaption>Setup assistant in 1.3.12. Your driver list will depend on the PC.</figcaption>
       </figure>
+    </section>
+    <section class="row" id="limits">
+      <h2>Known limitations</h2>
+      <div>
+        <ul>
+          <li>Listening requires a physical output. The main output sets one sample rate and buffer size for the graph. ASIO clients must match.</li>
+          <li>Reapply the profile after restarting an application.</li>
+          <li>Hardware tests cover the SSL 12 with Ableton Live, Renoise and Mixxx. See the <a href="latency/">48 kHz measurements</a>.</li>
+          <li>The binaries are unsigned. Windows SmartScreen may display a warning.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="row" id="docs">
+      <h2>API, console and SDK</h2>
+      <div>
+        <p>Choose <strong>TimoxConsole</strong> in Setup for a guided session. Start the engine, then launch the Start menu shortcut or run this command in PowerShell from the installation directory.</p>
+        <pre><code>.\bin\TimoxConsole.exe setup</code></pre>
+        <p>See the <a href="https://github.com/timox/TimoxVasio/blob/main/docs/API_QUICKSTART.en.md">routing API</a> to automate connections. For your own client, select <strong>C++ client SDK</strong> in Setup or extract the SDK 1.3.0 ZIP from the <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.16.4">1.16.4 release</a>. The ZIP includes the console and example code. Install the engine and driver separately.</p>
+      </div>
     </section>
     <section class="row">
       <h2>Choose your output</h2>
@@ -53,6 +129,10 @@
           <p>Check the two connections and the device volume. If you reconnected a Windows device, select <strong>Refresh Windows endpoints</strong> and repeat the sound test. For ASIO driver checks, open <strong>Audio setup → Diagnostic</strong>.</p>
         </details>
       </div>
+    </section>
+    <section class="row" id="channels">
+      <h2>Use inputs 9–16</h2>
+      <div><p>On the SCMixer block, open <strong>Configure ASIO channels</strong>. Set <strong>Inputs</strong> to 16, keep the desired output count and apply. TimoxVasio remembers the counts for every <code>scsynth.exe</code> instance. Assign those pairs in <a href="../scmixer/#start">SCMixer</a>. Once the host opens them, connect Mixxx outputs 1–2 to inputs 9–10. Reconnect cables after restarting the host.</p></div>
     </section>
     <section class="row">
       <h2>Route your audio</h2>
@@ -93,10 +173,6 @@
         <p>If the module stalls, try <strong>Restart MIDI module</strong> first. Save your work before restarting Windows MIDI Services. This interrupts MIDI for every app. A forced stop requires separate confirmation.</p>
       </div>
     </section>
-    <section class="row" id="channels">
-      <h2>Use inputs 9–16</h2>
-      <div><p>On the SCMixer block, open <strong>Configure ASIO channels</strong>. Set <strong>Inputs</strong> to 16, keep the desired output count and apply. TimoxVasio remembers the counts for every <code>scsynth.exe</code> instance. Assign those pairs in <a href="../scmixer/#start">SCMixer</a>. Once the host opens them, connect Mixxx outputs 1–2 to inputs 9–10. Reconnect cables after restarting the host.</p></div>
-    </section>
     <section class="row" id="new">
       <h2>Since 1.5.17</h2>
       <div>
@@ -107,14 +183,6 @@
           <li><strong>Try lower latency (experimental)</strong> is under <strong>ASIO → Advanced</strong>. It is off by default. Leave it off to mix or route between applications.</li>
         </ul>
         <p>In 1.16.5, typing a negative route gain applies it only when you confirm the value. Level and LUFS calculations run outside the audio callback. The ASIO driver waits for the engine to signal sample rate and buffer changes. The API adds <code>virtualSoundCard.changed</code>. <a href="https://github.com/timox/TimoxVasio/blob/main/CHANGELOG.md">Changelog in French</a></p>
-      </div>
-    </section>
-    <section class="row" id="docs">
-      <h2>Console &amp; SDK</h2>
-      <div>
-        <p>Choose <strong>TimoxConsole</strong> in Setup for a guided session. Start the engine, then launch the Start menu shortcut or run this command in PowerShell from the installation directory.</p>
-        <pre><code>.\bin\TimoxConsole.exe setup</code></pre>
-        <p>For your own client, select <strong>C++ client SDK</strong> in Setup or extract the SDK 1.3.0 ZIP from the <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.16.4">1.16.4 release</a>. The ZIP includes the console and example code. Install the engine and driver separately.</p>
       </div>
     </section>
     <section class="row" id="remote">
