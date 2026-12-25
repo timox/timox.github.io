@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://timox.github.io/timoxvasio/">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/audience.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -27,7 +28,7 @@
         <p class="actions" id="downloads">
           <a class="download" href="https://github.com/timox/TimoxVasio/releases/download/v1.16.4/TimoxVasio-1.16.4-Setup.exe">Windows 1.16.4 ↓</a>
           <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.16.4">Notes and checksums</a>
-          <a href="../apt/#unstable">Linux · PWAR and SDK (unstable)</a>
+          <a href="../apt/#unstable" data-audience="timoxvasio_apt_guide">Linux · PWAR and SDK (unstable)</a>
           <a href="latency/">SSL 12 latency tests</a>
         </p>
         <p class="fine"><a href="#remote">Preview 1.17.2</a> adds browser control and a single log view. The notes below for 1.16.5 and later describe preview builds.</p>
@@ -193,7 +194,7 @@
         <p>On a trusted network, enable <strong>Audio setup → Remote access</strong>. Scan the QR code and enter the connection code. The PC must approve edits and only one remote device can edit at a time. Filter Logs by component or text to check who changed a route.</p>
         <p>Access is off by default. The page uses unencrypted HTTP. Turn it off when you finish. <a href="https://github.com/timox/TimoxVasio/blob/main/docs/FONCTIONS.en.md#remote-access">Remote access guide</a></p>
         <h3>Connect a Linux machine</h3>
-        <p>Enable <a href="../apt/#unstable">APT unstable</a> on Debian 12 or 13 or Ubuntu 24.04 or 26.04 (amd64). The engine and ASIO driver stay on Windows.</p>
+        <p>Enable <a href="../apt/#unstable" data-audience="timoxvasio_apt_guide">APT unstable</a> on Debian 12 or 13 or Ubuntu 24.04 or 26.04 (amd64). The engine and ASIO driver stay on Windows.</p>
         <p>For sound, install <code>timoxvasio-pwar</code> and <a href="https://github.com/timox/TimoxVasio/blob/main/docs/FONCTIONS.en.md#with-pipewire-on-linux">route the stream to PipeWire</a>. For control, install <code>timoxvasio-sdk</code> and <a href="https://github.com/timox/TimoxVasio/blob/main/sdk/client/README.md#linux">connect TimoxConsole over SSH</a>. The SDK alone carries no audio.</p>
       </div>
     </section>

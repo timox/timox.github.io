@@ -1,0 +1,83 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "../..");
+const original = fs.readFileSync(path.join(root, "assets/audience.js"), "utf8");
+const configured = original.replace('endpoint: "", website: ""',
+  'endpoint: "https://stats.example.test/api/send", website: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"');
+function run({ code = configured, host = "timox.github.io", pathname = "/timoxvasio/index.html",
+  consent = null, navigator = {}, referrer = "https://forum.renoise.com/t/test?secret=abc#x" } = {}) {
+  const calls = [], handlers = {}, storage = new Map(), nodes = [];
+  if (consent) storage.set("timox-audience-consent", consent);
+  const el = tag => ({ tag, style: {}, events: {}, setAttribute() {}, append() {},
+    addEventListener(name, callback) { this.events[name] = callback; } });
+  const doc = { referrer, documentElement: {lang:"en"}, body: {append() {}},
+    createElement(tag) { const node = el(tag); nodes.push(node); return node; },
+    createTextNode(value) { return value; },
+    addEventListener(name, callback) { handlers[name] = callback; } };
+  vm.runInNewContext(code, { URL, location: { hostname: host, pathname, origin: "https://" + host,
+    search:"?secret", hash:"#secret" }, navigator, window: {}, document: doc,
+    sessionStorage: {getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v)},
+    fetch(url, req) { calls.push({url, req, data:JSON.parse(req.body)}); return Promise.resolve(); } });
+  const click = (href, audience, opts = {}) => {
+    const type = opts.type || "click";
+    handlers[type]?.({ type, isTrusted: true, button: type === "auxclick" ? 1 : 0,
+      target: {closest: () => ({href, dataset:{audience}})}, ...opts });
+  };
+  return { calls, handlers, storage, nodes, click, toggle: () => nodes.find(x => x.tag === "button").events.click() };
+}
+test("default, previews, invalid URLs and privacy signals are silent", () => {
+  for (const opts of [{code: original},{host:"localhost"},{navigator:{globalPrivacyControl:true}},
+    {navigator:{doNotTrack:"1"}},{pathname:"/unlisted.html"},
+    {code:configured.replace("https://stats", "http://stats")}]) {
+    const r=run({...opts, consent:"yes"}); assert.equal(r.calls.length,0); assert.equal(r.nodes.length,0);
+  }
+});
+test("explicit opt-in, minimized payload and revocation", () => {
+  const r=run(); assert.equal(r.calls.length,0);
+  r.click("https://github.com/timox/TimoxVasio/releases/download/v1/setup.exe");
+  assert.equal(r.calls.length,0); r.toggle();
+  assert.equal(r.storage.get("timox-audience-consent"),"yes");
+  assert.deepEqual(r.calls[0].data,{type:"event",payload:{
+    website:"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",hostname:"timox.github.io",
+    url:"/timoxvasio/",referrer:"https://forum.renoise.com"}});
+  assert.equal(r.calls[0].req.credentials,"omit"); assert.equal(r.calls[0].req.referrerPolicy,"no-referrer");
+  assert.equal(r.calls[0].req.keepalive,true);
+  r.toggle(); r.click("https://github.com/timox/TimoxVasio/releases/download/v1/setup.exe");
+  assert.equal(r.calls.length,1); assert.equal(r.storage.get("timox-audience-consent"),"no");
+  r.toggle(); assert.equal(r.calls.length,1);
+});
+test("direct downloads, release navigation, APT intent and ignored links", () => {
+  const r=run({consent:"yes"});
+  r.click("https://github.com/timox/TimoxVasio/releases/download/v1/setup.exe");
+  r.click("https://github.com/timox/SCMixer/releases/download/v2/package.deb",null,{type:"auxclick"});
+  r.click("https://github.com/timox/SCMixer/releases/tag/v2");
+  r.click("https://github.com/timox/TimoxVasio/releases");
+  r.click("https://timox.github.io/apt/#unstable","timoxvasio_apt_guide");
+  r.click("https://timox.github.io/apt/","scmixer_apt_guide");
+  r.click("https://github.com/timox/SC-VST/releases/download/v2/setup.exe");
+  r.click("https://github.com/timox/SCMixer/releases/download/v2/SHA256SUMS.txt");
+  r.click("https://evil.example/apt/","scmixer_apt_guide");
+  r.click("https://github.com/timox/SCMixer/releases",{},{isTrusted:false});
+  r.click("https://github.com/timox/SCMixer/releases",{},{defaultPrevented:true});
+  assert.deepEqual(r.calls.slice(1).map(x=>x.data.payload.name),
+    ["timoxvasio_download","scmixer_download","scmixer_releases","timoxvasio_releases","timoxvasio_apt_guide","scmixer_apt_guide"]);
+});
+test("unknown referrer is not transmitted", () => {
+  const r=run({consent:"yes",referrer:"https://private.example/user?id=secret"});
+  assert.equal(r.calls[0].data.payload.referrer,"");
+});
+test("all existing HTML pages reference local probe exactly once; privacy page is untracked", () => {
+  const pages=["index.html","apt/index.html","credits/index.html","sc-dsp/index.html","sc-vst/index.html",
+    "scmixer/index.html","scmixer/module/index.html","timoxvasio/index.html","timoxvasio/latency/index.html",
+    "timoxvasio/latency/fr.html","updates/index.html"];
+  for (const page of pages) {
+    const html=fs.readFileSync(path.join(root,page),"utf8");
+    const matches=[...html.matchAll(/<script defer src="([^"]*audience\.js)"><\/script>/g)];
+    assert.equal(matches.length,1,page);
+    assert.equal(path.resolve(root,path.dirname(page),matches[0][1]),path.join(root,"assets/audience.js"),page);
+  }
+  assert.ok(!fs.readFileSync(path.join(root,"privacy/index.html"),"utf8").includes("audience.js"));
+});

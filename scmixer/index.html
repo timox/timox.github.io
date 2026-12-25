@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://timox.github.io/scmixer/">
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="../assets/guide.css">
+<script defer src="../assets/audience.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -24,7 +25,7 @@
         <p>SCMixer is a modular graphical environment for designing, routing and processing audio with SuperCollider.</p>
         <p>Build signal chains without writing SuperCollider code. Each processing unit (<em>SynthDef</em>) has a graphical interface and documentation. Inspect the DSP formula, adjust its parameters or create a reusable variant.</p>
         <p>The experimental design workspace turns a chain into a standalone Windows application with its own interface.</p>
-        <div class="actions"><a class="download" href="https://github.com/timox/SCMixer/releases/download/v0.2.44-windows-linux/SCMixer-0.2.44-Windows-Setup.exe">Windows 0.2.44 ↓</a><a href="../apt/">Linux via APT</a><a href="#docs">Guides &amp; checksums</a></div>
+        <div class="actions"><a class="download" href="https://github.com/timox/SCMixer/releases/download/v0.2.44-windows-linux/SCMixer-0.2.44-Windows-Setup.exe">Windows 0.2.44 ↓</a><a href="../apt/" data-audience="scmixer_apt_guide">Linux via APT</a><a href="#docs">Guides &amp; checksums</a></div>
         <p><a href="#lanes">Lanes view</a> · <a href="#module">Design workspace</a> · <a href="#dictionary">SC-DSP</a> · <a href="#install">Installation</a> · <a href="#start">First session</a></p>
         <p class="fine">README · <a href="https://github.com/timox/SCMixer/blob/main/README.en.md">English</a> · <a lang="fr" hreflang="fr" href="https://github.com/timox/SCMixer/blob/main/README.md">Français</a></p>
       </div>
@@ -113,7 +114,7 @@
     <section class="row" id="install">
       <h2>Installation</h2>
       <div>
-        <p><strong>Linux</strong> · For Debian 13 or Ubuntu 26.04, add the <a href="../apt/">stable repository</a> and run <code>sudo apt update</code> followed by <code>sudo apt install scmixer</code>. Start <code>scmixer</code> as your desktop user in a PipeWire session. The Linux build is experimental. <a href="https://github.com/timox/SCMixer/blob/main/installer/linux/README.md">Linux requirements</a></p>
+        <p><strong>Linux</strong> · For Debian 13 or Ubuntu 26.04, add the <a href="../apt/" data-audience="scmixer_apt_guide">stable repository</a> and run <code>sudo apt update</code> followed by <code>sudo apt install scmixer</code>. Start <code>scmixer</code> as your desktop user in a PipeWire session. The Linux build is experimental. <a href="https://github.com/timox/SCMixer/blob/main/installer/linux/README.md">Linux requirements</a></p>
         <p><strong>Windows</strong> · For routing between applications, <a href="../timoxvasio/">set up TimoxVasio</a> (1.3.5 or later) and test your output. SCMixer includes SuperCollider 3.14.1 and VSTPlugin 0.6.2. If Node.js 22 or later is missing, accept Node.js 24 LTS in Setup and keep <strong>Add to PATH</strong> selected.</p>
         <p class="fine">Already running a newer build? Keep it. Upgrading? Back up <code>%LOCALAPPDATA%\SCMixer</code> first. SCMixer deletes <a href="https://github.com/timox/SCMixer/blob/main/engine/README.md#données">obsolete session and preset formats</a> when it reads them.</p>
       </div>

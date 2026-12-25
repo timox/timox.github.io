@@ -1,5 +1,5 @@
 # timox / audio projects
-Static English site. No JavaScript, external fonts or build step.
+Static English site. No external fonts or build step. An optional local audience probe is disabled by default; navigation and downloads do not require JavaScript.
 
 Preview: `python3 -m http.server 8000` from this directory.
 
@@ -91,3 +91,7 @@ SHA and verifies each digest, package name and architecture before signing.
 The four suites ending in -unstable have separate indexes and package paths.
 Publishing a stable release moves its packages to stable after both refreshes.
 SCMixer 0.2.43 Linux is a Debian 13 build only.
+
+## Optional audience measurement
+
+See [scripts/audience/README.md](scripts/audience/README.md) for the comparison, activation checklist and event definitions. No collector is configured by default.
