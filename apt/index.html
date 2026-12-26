@@ -23,7 +23,7 @@ summary{cursor:pointer;padding:1rem 0;text-decoration:underline}
 <main>
 <p>DEBIAN / UBUNTU · AMD64</p>
 <h1>Linux packages</h1>
-<p>Use APT to install the TimoxVasio client SDK and PWAR audio relay on Debian 12 or 13 and Ubuntu 24.04 or 26.04. SCMixer targets Debian 13 and Ubuntu 26.04 with PipeWire.</p>
+<p>Use APT to install the TimoxVasio client SDK, PWAR audio relay and the Timox SC VST3 effects on Debian 12 or 13 and Ubuntu 24.04 or 26.04. SCMixer targets Debian 13 and Ubuntu 26.04 with PipeWire.</p>
 <p><a href="pool/">All .deb files and SHA256</a> · <a href="dists/">Signed indexes</a> · <a href="#install">Set up APT</a></p>
 <section id="stable"><h2>Stable · published releases</h2>
 <div><!-- stable -->See the <a href="https://timox.github.io/apt/#stable">live stable package list</a>.<!-- /stable --></div>
@@ -55,6 +55,9 @@ sudo apt update</code></pre></section>
 <pre tabindex="0"><code>sudo apt install timoxvasio-sdk
 sudo apt install timoxvasio-pwar
 sudo apt install scmixer</code></pre>
+<p>For the VST3 previews, enable unstable first. Probe hosts a stereo effect and plays the difference between its output and latency-aligned input. Analyzer sends measurements to SC FX Direct across tracks.</p>
+<pre tabindex="0"><code>sudo apt install timox-sc-probe timox-sc-analyzer timox-sc-fx-direct</code></pre>
+<p>Rescan <code>/usr/lib/vst3</code> in your host. The editors use X11 or XWayland. The <a href="https://github.com/timox/SC-VST">SC-VST repository</a> provides source code and build instructions.</p>
 <details><summary>Disable unstable</summary>
 <p>This stops draft updates. Installed versions stay in place until you change them or a newer stable version appears.</p>
 <pre tabindex="0"><code>sudo rm -f /etc/apt/sources.list.d/timox-unstable.list

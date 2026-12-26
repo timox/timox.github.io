@@ -17,6 +17,9 @@ SOURCES = {
         (r'timox-pwar_[\w.+~-]+_amd64[.]deb', 'timox-pwar', SUITES),
         (r'timoxvasio-pwar_[a-zA-Z0-9_.+~-]+_amd64[.]deb', 'timoxvasio-pwar', SUITES),
         (r'timoxvasio-sdk_[\w.+~-]+_amd64[.]deb', 'timoxvasio-sdk', SUITES)]),
+    'SC-VST': ('SHA256SUMS.txt', [
+        (rf'{name}_[0-9][0-9a-zA-Z.+~-]*_amd64[.]deb', name, SUITES)
+        for name in ('timox-sc-probe', 'timox-sc-analyzer', 'timox-sc-fx-direct')]),
     'SCMixer': ('SHA256SUMS', [
         (r'SCMixer-0[.]2[.]43-Linux-amd64[.]deb', 'scmixer', ('trixie',)),
         (r'SCMixer-[\d.]+-debian13-amd64[.]deb', 'scmixer', ('trixie',)),
