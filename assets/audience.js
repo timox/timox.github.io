@@ -1,4 +1,4 @@
-/* Optional site-only audience measurement. Requires visitor opt-in. */
+/* Optional site-only audience measurement. Enabled by default unless the visitor opts out. */
 (() => {
   "use strict";
   const config = Object.freeze({ endpoint: "https://gateway.umami.is/api/send", website: "7f725552-5c91-4edb-9fb2-fd576abdaffe" });
@@ -31,14 +31,19 @@
       referrer = "https://" + source.hostname;
   } catch { /* direct or unavailable */ }
 
-  // This storage is a consent preference only (no visitor ID or analytics history).
+  // Persist only an objection, never an analytics identifier.
   const key = "timox-audience-consent";
-  let allowed = false;
-  try { allowed = sessionStorage.getItem(key) === "yes"; } catch { /* fail closed */ }
+  function enabled() {
+    try {
+      return !blocked() && localStorage.getItem(key) !== "no" &&
+        sessionStorage.getItem(key) !== "no";
+    } catch { return false; }
+  }
+  let allowed = enabled();
   let viewed = false;
 
   function send(name) {
-    if (!allowed || blocked()) return;
+    if (!allowed || !enabled()) return;
     const payload = { website: config.website, hostname: "timox.github.io", url: page, referrer };
     if (name) payload.name = name;
     // Do not attach full URLs, cookies, identifiers, screen or language.
@@ -83,15 +88,15 @@
   document.addEventListener("click", onClick);
   document.addEventListener("auxclick", onClick);
 
-  // Explicit opt-in; option remains accessible on every instrumented page.
+  // Opt-out; option remains accessible on every instrumented page.
   const fr = document.documentElement.lang === "fr";
   const panel = document.createElement("section");
   panel.setAttribute("aria-label", fr ? "Mesure d’audience" : "Audience measurement");
   panel.style.cssText = "padding:1rem;margin:1rem auto;max-width:70rem;font:inherit";
   const info = document.createElement("p");
   info.textContent = fr ?
-    "Mesure facultative de l’audience et des clics via Umami. Sans cookies ; IP et navigateur traités par le collecteur. Le choix vaut pour cet onglet." :
-    "Optional page and download-click statistics via Umami. No cookies; IP and browser are processed by the collector. Your choice applies to this tab.";
+    "Umami mesure par défaut les pages vues et certains clics, sans cookies. Umami reçoit votre adresse IP et les informations du navigateur. Vous pouvez désactiver la mesure dans ce navigateur." :
+    "Umami counts page views and selected clicks by default without cookies. It receives your IP address and browser details. You can disable analytics in this browser.";
   const notice = document.createElement("a");
   notice.href = "/privacy/";
   notice.textContent = fr ? "Confidentialité" : "Privacy details";
@@ -99,16 +104,35 @@
   button.type = "button";
   function label() {
     button.textContent = allowed ? (fr ? "Désactiver la mesure" : "Disable analytics") :
-      (fr ? "Autoriser la mesure" : "Allow analytics");
+      (fr ? "Autoriser la mesure" : "Enable analytics");
     button.setAttribute("aria-pressed", String(allowed));
   }
   button.addEventListener("click", () => {
-    allowed = !allowed && !blocked();
-    try { sessionStorage.setItem(key, allowed ? "yes" : "no"); } catch { /* current page only */ }
+    const enable = !allowed;
+    allowed = false;
+    try {
+      if (enable) {
+        localStorage.removeItem(key);
+        sessionStorage.removeItem(key);
+      } else {
+        localStorage.setItem(key, "no");
+      }
+      allowed = enabled();
+    } catch {
+      try { sessionStorage.setItem(key, "no"); } catch { /* current page only */ }
+      info.textContent = fr ? "Mesure désactivée. Impossible de mémoriser le choix dans ce navigateur." :
+        "Analytics disabled. Could not save your choice in this browser.";
+    }
     label();
     pageview();
   });
   label();
+  function refresh() {
+    allowed = enabled();
+    label();
+  }
+  window.addEventListener("storage", refresh);
+  window.addEventListener("pageshow", refresh);
   panel.append(info, notice, document.createTextNode(" "), button);
   document.body.append(panel);
   pageview();

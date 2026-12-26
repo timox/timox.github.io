@@ -21,8 +21,8 @@ The endpoint and public website ID supplied by the maintainer are configured in 
 
 1. Choose and approve a collector (free plan or already-hosted instance); check current terms, data location, access, retention, server logs and data-processing arrangements. No automatic upgrade.
 2. The public website UUID and HTTPS /api/send endpoint are configured in assets/audience.js. The Cloud endpoint documented by Umami is https://gateway.umami.is/api/send. For self-hosted, use the approved instance. Do not add tokens.
-3. Confirm the selected account data region (Settings → Account), plan/retention and the site controller's privacy contact; complete privacy/index.html before deployment. See https://docs.umami.is/docs/cloud/faq and https://umami.is/privacy-faq. The probe currently requires explicit opt-in, not presumed CNIL exemption. Do not disable opt-in without a documented legal assessment.
-4. Verify cross-origin POST access, successful ingestion and country/OS/referrer in the selected collector. Check consent, withdrawal and DNT/GPC, and inspect payloads in browser devtools. No live collector was used for this PR; tests intercept requests locally.
+3. Confirm the selected account data region (Settings → Account), plan/retention and the site controller's privacy contact; complete privacy/index.html before deployment. See https://docs.umami.is/docs/cloud/faq and https://umami.is/privacy-faq. Before deploying default-on measurement, document the legitimate interest assessment and verify applicable consent exemptions for the configured Cloud service. Cookie-free requests alone do not establish an exemption.
+4. Verify cross-origin POST access, successful ingestion and country/OS/referrer in the selected collector. Check automatic measurement, opt-out and DNT/GPC, and inspect payloads in browser devtools. No live collector was used for this PR; tests intercept requests locally.
 5. To disable, empty either configuration field; no third-party requests then occur. Downloads are always normal links.
 
 ## Event semantics
@@ -33,9 +33,9 @@ The endpoint and public website ID supplied by the maintainer are configured in 
 - timoxvasio_apt_guide / scmixer_apt_guide: explicitly marked project-specific Linux guide links, not package installations.
 - Referrer: origin only for a small allowlist (GitHub, Renoise, SuperCollider, common search/community sites); others and direct visits are unclassified.
 - Umami receives ordinary IP and User-Agent through HTTP even with credentials omitted. It may derive pseudonymous sessions and approximate geography. Do not treat statistics as anonymous simply because there are no cookies.
-- Consent preference only in sessionStorage for the tab; no user tracking ID stored by the script. Requests already sent cannot be recalled.
+- Opt-out only in localStorage, with existing sessionStorage refusals respected; no user tracking ID stored by the script. Requests already sent cannot be recalled.
 
-Clicks and page views are lower bounds (opt-in, blockers, navigation and delivery failures, context menu downloads), not unique users, successful downloads or installs. GitHub releases accessed directly and APT requests are invisible. No attempt is made to identify individual users or reliably classify bots. No download is blocked or delayed for statistics. Generated APT browse pages are not instrumented.
+Clicks and page views are lower bounds (opt-outs, blockers, navigation and delivery failures, context menu downloads), not unique users, successful downloads or installs. GitHub releases accessed directly and APT requests are invisible. No attempt is made to identify individual users or reliably classify bots. No download is blocked or delayed for statistics. Generated APT browse pages are not instrumented.
 
 ## Test
 
