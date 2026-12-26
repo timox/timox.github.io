@@ -36,6 +36,12 @@ article p { margin: 0 0 16px; font-size: clamp(14px,1.05vw,17px); line-height: 1
 .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 12px; align-self: end; padding-top: 6px; font-size: clamp(13px,1.1vw,17px); text-transform: uppercase; }
 .links a { white-space: nowrap; }
 .links a+a:before { content: "/"; display: inline-block; margin-right: 12px; color: var(--muted); }
+.ecosystem { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: clamp(16px,3vw,48px); align-items: start; border-top: 1px solid var(--line); padding: clamp(18px,2.4vw,36px) 0; }
+.ecosystem h2 { font-size: clamp(23px,2.4vw,39px); line-height: 1.05; letter-spacing: -.04em; margin: 0 0 12px; }
+.ecosystem p { margin: 0; color: var(--muted); }
+.ecosystem figure { margin: 0; }
+.ecosystem img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .ecosystem { grid-template-columns: minmax(0,1fr); } }
 footer { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 1fr auto; align-items: start; gap: 8px 20px; padding: 12px 0 16px; font-size: 12px; color: var(--muted); }
 footer h2 { font-size: 14px; color: var(--fg); margin: 0 0 3px; }
 footer p { margin: 0; }

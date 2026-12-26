@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>December 2026 · timox audio updates</title>
-<meta name="description" content="SCMixer 0.2.44 for Windows and PipeWire, five new Mix 3 EQs, Linux packages and TimoxVasio previews.">
+<meta name="description" content="TimoxVasio 1.17.2, SCMixer 0.2.49 and SC-VST 1.2.7 for Windows, five Mix 3 EQs and Linux packages.">
 <link rel="canonical" href="https://timox.github.io/updates/">
 <link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/home.css">
 <style>
@@ -14,21 +14,21 @@ h2,p{margin:0 0 1em}h2{font-size:1.4rem}small{color:var(--muted);display:block;f
 </head>
 <body><div class="wrap"><header><a class="brand" href="../"><strong>timox<span>/</span></strong><div>audio projects</div></a>
 <nav aria-label="Main navigation"><a href="../">Home</a><a href="../timoxvasio/">TimoxVasio</a><a href="../scmixer/">SCMixer</a><a href="../sc-vst/">SC-VST</a><a href="../sc-dsp/">SC-DSP</a><a href="../apt/">Linux</a><a href="./" aria-current="page">Updates</a></nav></header>
-<main><p>24 DEC 2026 / AUDIO PROJECTS</p><h1>What’s new</h1>
-<section><h2>SCMixer 0.2.44<small>Published · Windows &amp; Linux</small></h2>
+<main><p>26 DEC 2026 / AUDIO PROJECTS</p><h1>What’s new</h1>
+<section><h2>SCMixer<small>Windows 0.2.49 · Linux 0.2.44</small></h2>
 <div><p>Mix four decks with individual EQ and filter controls. Trace each stereo pair in the <a href="../scmixer/#lanes">Lanes view</a> and compare two probes to locate a level change. On Windows, choose direct ASIO or WASAPI for a single interface, or TimoxVasio for routing between apps.</p>
-<p>The experimental PipeWire build runs on Debian 13 and Ubuntu 26.04, amd64. Use stable APT for these packages. The experimental standalone editor can turn a saved session into a standalone Windows application. The <a href="../scmixer/#editor">0.2.45 editor in development</a> adds a detachable control surface and builds from the editor.</p>
-<p><a href="../scmixer/#next">Four-deck setup</a> · <a href="../apt/#stable" data-audience="scmixer_apt_guide">APT packages</a> · <a href="../scmixer/module/">Standalone editor (FR)</a> · <a href="https://github.com/timox/SCMixer/releases/tag/v0.2.44-windows-linux">Downloads and changes</a></p></div></section>
-<section><h2>TimoxVasio<small>Public 1.16.4 · Preview 1.17.2</small></h2>
-<div><p>For a regular Windows installation, use 1.16.4 with driver 1.2.9. The 1.17.2 test build uses driver 1.2.10. It combines log views, records who changed a setting and lets one approved device edit routes from a browser on a trusted network.</p>
-<p>On Linux, use the SDK 1.4.0 to control the PC over SSH or PWAR 0.1.0~alpha.3 to receive audio in PipeWire. Both packages are in APT unstable.</p>
-<p><a href="../timoxvasio/#downloads">Windows setup</a> · <a href="../timoxvasio/#usage">Routing diagrams</a> · <a href="../timoxvasio/#remote">Remote access</a> · <a href="../apt/#unstable" data-audience="timoxvasio_apt_guide">Linux previews</a></p></div></section>
+<p>The experimental PipeWire build runs on Debian 13 and Ubuntu 26.04, amd64. Use stable APT for these packages. The experimental standalone editor can turn a saved session into a standalone Windows application. On Windows, <a href="../scmixer/#new">0.2.49</a> adds a detachable control surface, tables, X/Y surfaces, MIDI and OSC control, audio file playback and builds started from the editor.</p>
+<p><a href="../scmixer/#next">Four-deck setup</a> · <a href="../apt/#stable" data-audience="scmixer_apt_guide">APT packages</a> · <a href="../scmixer/module/">Standalone editor (FR)</a> · <a href="https://github.com/timox/SCMixer/releases/tag/v0.2.49-windows">Downloads and changes</a></p></div></section>
+<section><h2>TimoxVasio<small>Public 1.17.2</small></h2>
+<div><p>Version 1.17.2 uses driver 1.2.10. It combines log views, records who changed a setting and lets one approved device edit routes from a browser on a trusted network. A separate Clock view shows MIDI clock sources and receivers, and MIDI devices follow Ableton Link Start and Stop.</p>
+<p>On Linux, use the SDK 1.4.0 to control the PC over SSH or PWAR 0.1.0~alpha.3 to receive audio in PipeWire. Both packages are in stable APT.</p>
+<p><a href="../timoxvasio/#downloads">Windows setup</a> · <a href="../timoxvasio/#usage">Routing diagrams</a> · <a href="../timoxvasio/#remote">Remote access</a> · <a href="../apt/#stable" data-audience="timoxvasio_apt_guide">Linux packages</a> · <a href="../#ecosystem">Ecosystem diagram</a></p></div></section>
 <section><h2>SC-DSP 1.4.1<small>41 effects</small></h2>
 <div><p>Five new Mix 3 profiles bring the total to 41. Compare the two Orbit models to hear how different crossover frequencies change the same three controls. Gain, cutoff and bypass changes use 12 ms smoothing.</p>
 <p><a href="../sc-dsp/#mix3">Compare Mix 3 profiles</a> · <a href="../sc-dsp/#index">All effects</a></p></div></section>
-<section><h2>SC-VST<small>Public 1.2.4 · Development 1.2.7</small></h2>
-<div><p>Use Direct to process one track, or the TimoxVasio edition to connect applications. The 1.2.7 development builds add the shared presets and check relay port names even while audio is idle.</p>
-<p><a href="../sc-vst/">Choose a VST3 edition</a> · <a href="../sc-vst/#preview">Development notes</a></p></div></section>
+<section><h2>SC-VST<small>Public 1.2.7</small></h2>
+<div><p>Use Direct to process one track, or the TimoxVasio edition to connect applications. Version 1.2.7 adds the 41 shared SC-DSP presets and checks relay port names even while audio is idle.</p>
+<p><a href="../sc-vst/">Choose a VST3 edition</a> · <a href="../sc-vst/#preview">Changes in 1.2.7</a></p></div></section>
 <section><h2>Mixxx tools<small>Controller and playlists</small></h2>
 <div><p>The Xone K3 mapping puts decks 1–4 in physical order on MIDI channel 1. Its guide covers cue points, loop length, key and volume. For Auto DJ, DynaMix plans a set around duration and energy, then exports playlists and cues to Mixxx.</p>
 <p><a href="https://github.com/timox/k3#readme">K3 mapping and guide (FR)</a> · <a href="https://github.com/timox/dynamix#readme">DynaMix project</a></p></div></section>
