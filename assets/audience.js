@@ -41,6 +41,9 @@
   }
   let allowed = enabled();
   let viewed = false;
+  // Browsers under WebDriver control declare it; many bots hide it.
+  const automated = navigator.webdriver === true;
+  let interacted = false;
 
   function send(name) {
     if (!allowed || !enabled()) return;
@@ -55,7 +58,10 @@
     } catch { /* download/navigation must never depend on analytics */ }
   }
   function pageview() {
-    if (!viewed && allowed && !blocked()) { viewed = true; send(); }
+    if (viewed || !allowed || blocked()) return;
+    viewed = true;
+    send();
+    if (automated) send("automated");
   }
 
   function classify(link) {
@@ -127,6 +133,18 @@
     pageview();
   });
   label();
+
+  // One fixed event per page load, without input details. Input on the opt-out
+  // panel itself does not count.
+  function onInteraction(event) {
+    if (interacted || automated || !viewed || !allowed || !event.isTrusted ||
+        panel.contains(event.target)) return;
+    interacted = true;
+    send("interaction");
+  }
+  for (const type of ["pointerdown", "keydown", "wheel"])
+    document.addEventListener(type, onInteraction, { passive: true });
+
   function refresh() {
     allowed = enabled();
     label();

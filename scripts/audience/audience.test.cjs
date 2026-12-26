@@ -16,7 +16,7 @@ function run({ code = configured, host = "timox.github.io", pathname = "/timoxva
   const session = new Map();
   if (optOut) storage.set("timox-audience-consent", "no");
   if (consent) session.set("timox-audience-consent", consent);
-  const el = tag => ({ tag, style: {}, events: {}, setAttribute() {}, append() {},
+  const el = tag => ({ tag, style: {}, events: {}, setAttribute() {}, append() {}, contains(node) { return node === this || nodes.includes(node); },
     addEventListener(name, callback) { this.events[name] = callback; } });
   const doc = { referrer, documentElement: {lang:"en"}, body: {append() {}},
     createElement(tag) { const node = el(tag); nodes.push(node); return node; },
@@ -32,7 +32,8 @@ function run({ code = configured, host = "timox.github.io", pathname = "/timoxva
     handlers[type]?.({ type, isTrusted: true, button: type === "auxclick" ? 1 : 0,
       target: {closest: () => ({href, dataset:{audience}})}, ...opts });
   };
-  return { calls, handlers, storage, nodes, click, toggle: () => nodes.find(x => x.tag === "button").events.click() };
+  const input = (type, opts = {}) => handlers[type]?.({ type, isTrusted: true, target: {}, ...opts });
+  return { input, calls, handlers, storage, nodes, click, toggle: () => nodes.find(x => x.tag === "button").events.click() };
 }
 test("disabled configuration, previews, invalid URLs and privacy signals are silent", () => {
   for (const opts of [{code: disabled},{host:"localhost"},{navigator:{globalPrivacyControl:true}},
@@ -79,6 +80,28 @@ test("direct downloads, release navigation, APT intent and ignored links", () =>
   r.click("https://github.com/timox/SCMixer/releases",{},{defaultPrevented:true});
   assert.deepEqual(r.calls.slice(1).map(x=>x.data.payload.name),
     ["timoxvasio_download","scmixer_download","scmixer_releases","timoxvasio_releases","timoxvasio_apt_guide","scmixer_apt_guide"]);
+});
+test("first real interaction is sent once, without input details", () => {
+  for (const type of ["pointerdown","keydown","wheel"]) {
+    const r=run();
+    r.input(type,{isTrusted:false}); assert.equal(r.calls.length,1);
+    r.input(type,{key:"s",clientX:12}); r.input("keydown"); r.input("wheel");
+    assert.equal(r.calls.length,2);
+    assert.deepEqual(r.calls[1].data.payload,{...r.calls[0].data.payload,name:"interaction"});
+  }
+});
+test("opt-out panel and objections never send an interaction", () => {
+  const r=run();
+  r.input("pointerdown",{target:r.nodes.find(x=>x.tag==="button")});
+  assert.equal(r.calls.length,1);
+  r.toggle(); r.input("keydown"); assert.equal(r.calls.length,1);
+  const saved=run({optOut:true}); saved.input("wheel"); assert.equal(saved.calls.length,0);
+});
+test("declared automation is reported with the page view and never as an interaction", () => {
+  const r=run({navigator:{webdriver:true}});
+  r.input("pointerdown");
+  assert.deepEqual(r.calls.map(x=>x.data.payload.name),[undefined,"automated"]);
+  assert.equal(run({navigator:{webdriver:true},optOut:true}).calls.length,0);
 });
 test("unknown referrer is not transmitted", () => {
   const r=run({consent:"yes",referrer:"https://private.example/user?id=secret"});
