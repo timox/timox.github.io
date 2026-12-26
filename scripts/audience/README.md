@@ -31,11 +31,13 @@ The endpoint and public website ID supplied by the maintainer are configured in 
 - timoxvasio_download / scmixer_download: activation of direct GitHub release binary links (.exe, .deb, .zip).
 - timoxvasio_releases / scmixer_releases: release index or release notes link, not a binary download.
 - timoxvasio_apt_guide / scmixer_apt_guide: explicitly marked project-specific Linux guide links, not package installations.
+- automated: sent with the page view when `navigator.webdriver` is true. The browser declares that it is controlled by a program.
+- interaction: first trusted pointer press, key press or wheel scroll of a page load, outside the opt-out panel. Sent at most once, without key, position or target. Never sent by a browser that declares itself automated.
 - Referrer: origin only for a small allowlist (GitHub, Renoise, SuperCollider, common search/community sites); others and direct visits are unclassified.
 - Umami receives ordinary IP and User-Agent through HTTP even with credentials omitted. It may derive pseudonymous sessions and approximate geography. Do not treat statistics as anonymous simply because there are no cookies.
 - Opt-out only in localStorage, with existing sessionStorage refusals respected; no user tracking ID stored by the script. Requests already sent cannot be recalled.
 
-Clicks and page views are lower bounds (opt-outs, blockers, navigation and delivery failures, context menu downloads), not unique users, successful downloads or installs. GitHub releases accessed directly and APT requests are invisible. No attempt is made to identify individual users or reliably classify bots. No download is blocked or delayed for statistics. Generated APT browse pages are not instrumented.
+Clicks and page views are lower bounds (opt-outs, blockers, navigation and delivery failures, context menu downloads), not unique users, successful downloads or installs. GitHub releases accessed directly and APT requests are invisible. No attempt is made to identify individual users and bot classification is only an estimate: a page view with neither automated nor interaction is undetermined (a bot, or a person who left without acting), and bots can hide automation or imitate input. No download is blocked or delayed for statistics. Generated APT browse pages are not instrumented.
 
 ## Test
 
