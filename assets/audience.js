@@ -1,8 +1,8 @@
-/* Optional site-only audience measurement. Disabled until approved and configured. */
+/* Optional site-only audience measurement. Requires visitor opt-in. */
 (() => {
   "use strict";
-  const config = Object.freeze({ endpoint: "", website: "" });
-  // No external requests, storage, or UI in the default configuration.
+  const config = Object.freeze({ endpoint: "https://gateway.umami.is/api/send", website: "7f725552-5c91-4edb-9fb2-fd576abdaffe" });
+  // Empty either field to disable all analytics requests, storage and UI.
   if (!config.endpoint || !config.website || location.hostname !== "timox.github.io") return;
   let endpoint;
   try { endpoint = new URL(config.endpoint); } catch { return; }
