@@ -15,12 +15,14 @@ Recommend Umami initially for low operational cost. Prefer self-hosting if sover
 
 References: https://umami.is/pricing ; https://docs.umami.is/docs/api/sending-stats ; https://docs.umami.is/docs/sessions ; https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience
 
-## Activation (separate approval required)
+## Activation: Umami Cloud
+
+The endpoint and public website ID supplied by the maintainer are configured in this proposed change. Merge/deploy only after completing the outstanding privacy and verification steps.
 
 1. Choose and approve a collector (free plan or already-hosted instance); check current terms, data location, access, retention, server logs and data-processing arrangements. No automatic upgrade.
-2. Create the site in Umami; set the HTTPS /api/send endpoint and public website UUID in assets/audience.js. The Cloud endpoint documented by Umami is https://gateway.umami.is/api/send. For self-hosted, use the approved instance. Do not add tokens.
-3. Update privacy/index.html before activation with the actual controller, collector/hosting, retention, recipients, rights and contact information; confirm privacy settings. The probe currently requires explicit opt-in, not presumed CNIL exemption. Do not disable opt-in without a documented legal assessment.
-4. Verify cross-origin POST access, successful ingestion and country/OS/referrer in the selected collector. Check consent, withdrawal and DNT/GPC, and inspect payloads in browser devtools. No live collector was used for this PR.
+2. The public website UUID and HTTPS /api/send endpoint are configured in assets/audience.js. The Cloud endpoint documented by Umami is https://gateway.umami.is/api/send. For self-hosted, use the approved instance. Do not add tokens.
+3. Confirm the selected account data region (Settings → Account), plan/retention and the site controller's privacy contact; complete privacy/index.html before deployment. See https://docs.umami.is/docs/cloud/faq and https://umami.is/privacy-faq. The probe currently requires explicit opt-in, not presumed CNIL exemption. Do not disable opt-in without a documented legal assessment.
+4. Verify cross-origin POST access, successful ingestion and country/OS/referrer in the selected collector. Check consent, withdrawal and DNT/GPC, and inspect payloads in browser devtools. No live collector was used for this PR; tests intercept requests locally.
 5. To disable, empty either configuration field; no third-party requests then occur. Downloads are always normal links.
 
 ## Event semantics

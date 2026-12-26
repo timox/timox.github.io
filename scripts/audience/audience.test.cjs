@@ -5,7 +5,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "../..");
 const original = fs.readFileSync(path.join(root, "assets/audience.js"), "utf8");
-const configured = original.replace('endpoint: "", website: ""',
+const configPattern = /endpoint: "[^"]*", website: "[^"]*"/;
+assert.match(original, configPattern);
+const disabled = original.replace(configPattern, 'endpoint: "", website: ""');
+const configured = original.replace(configPattern,
   'endpoint: "https://stats.example.test/api/send", website: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"');
 function run({ code = configured, host = "timox.github.io", pathname = "/timoxvasio/index.html",
   consent = null, navigator = {}, referrer = "https://forum.renoise.com/t/test?secret=abc#x" } = {}) {
@@ -28,8 +31,8 @@ function run({ code = configured, host = "timox.github.io", pathname = "/timoxva
   };
   return { calls, handlers, storage, nodes, click, toggle: () => nodes.find(x => x.tag === "button").events.click() };
 }
-test("default, previews, invalid URLs and privacy signals are silent", () => {
-  for (const opts of [{code: original},{host:"localhost"},{navigator:{globalPrivacyControl:true}},
+test("disabled configuration, previews, invalid URLs and privacy signals are silent", () => {
+  for (const opts of [{code: disabled},{host:"localhost"},{navigator:{globalPrivacyControl:true}},
     {navigator:{doNotTrack:"1"}},{pathname:"/unlisted.html"},
     {code:configured.replace("https://stats", "http://stats")}]) {
     const r=run({...opts, consent:"yes"}); assert.equal(r.calls.length,0); assert.equal(r.nodes.length,0);
@@ -80,4 +83,13 @@ test("all existing HTML pages reference local probe exactly once; privacy page i
     assert.equal(path.resolve(root,path.dirname(page),matches[0][1]),path.join(root,"assets/audience.js"),page);
   }
   assert.ok(!fs.readFileSync(path.join(root,"privacy/index.html"),"utf8").includes("audience.js"));
+});
+
+test("production configuration uses the selected website and requires opt-in", () => {
+  const r = run({code: original});
+  assert.equal(r.calls.length, 0);
+  r.toggle();
+  assert.equal(r.calls.length, 1);
+  assert.equal(r.calls[0].url, "https://gateway.umami.is/api/send");
+  assert.equal(r.calls[0].data.payload.website, "7f725552-5c91-4edb-9fb2-fd576abdaffe");
 });
