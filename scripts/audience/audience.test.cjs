@@ -11,9 +11,11 @@ const disabled = original.replace(configPattern, 'endpoint: "", website: ""');
 const configured = original.replace(configPattern,
   'endpoint: "https://stats.example.test/api/send", website: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"');
 function run({ code = configured, host = "timox.github.io", pathname = "/timoxvasio/index.html",
-  consent = null, navigator = {}, referrer = "https://forum.renoise.com/t/test?secret=abc#x" } = {}) {
+  consent = null, optOut = false, unavailable = false, navigator = {}, referrer = "https://forum.renoise.com/t/test?secret=abc#x" } = {}) {
   const calls = [], handlers = {}, storage = new Map(), nodes = [];
-  if (consent) storage.set("timox-audience-consent", consent);
+  const session = new Map();
+  if (optOut) storage.set("timox-audience-consent", "no");
+  if (consent) session.set("timox-audience-consent", consent);
   const el = tag => ({ tag, style: {}, events: {}, setAttribute() {}, append() {},
     addEventListener(name, callback) { this.events[name] = callback; } });
   const doc = { referrer, documentElement: {lang:"en"}, body: {append() {}},
@@ -21,8 +23,9 @@ function run({ code = configured, host = "timox.github.io", pathname = "/timoxva
     createTextNode(value) { return value; },
     addEventListener(name, callback) { handlers[name] = callback; } };
   vm.runInNewContext(code, { URL, location: { hostname: host, pathname, origin: "https://" + host,
-    search:"?secret", hash:"#secret" }, navigator, window: {}, document: doc,
-    sessionStorage: {getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v)},
+    search:"?secret", hash:"#secret" }, navigator, window: {addEventListener() {}}, document: doc,
+    sessionStorage: {getItem: k => session.get(k), setItem: (k,v) => session.set(k,v), removeItem: k => session.delete(k)},
+    localStorage: unavailable ? undefined : {getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v), removeItem: k => storage.delete(k)},
     fetch(url, req) { calls.push({url, req, data:JSON.parse(req.body)}); return Promise.resolve(); } });
   const click = (href, audience, opts = {}) => {
     const type = opts.type || "click";
@@ -38,11 +41,20 @@ test("disabled configuration, previews, invalid URLs and privacy signals are sil
     const r=run({...opts, consent:"yes"}); assert.equal(r.calls.length,0); assert.equal(r.nodes.length,0);
   }
 });
-test("explicit opt-in, minimized payload and revocation", () => {
-  const r=run(); assert.equal(r.calls.length,0);
-  r.click("https://github.com/timox/TimoxVasio/releases/download/v1/setup.exe");
-  assert.equal(r.calls.length,0); r.toggle();
-  assert.equal(r.storage.get("timox-audience-consent"),"yes");
+test("saved and legacy objections prevent all events until re-enabled", () => {
+  for (const opts of [{optOut:true}, {consent:"no"}]) {
+    const r=run(opts);
+    r.click("https://github.com/timox/TimoxVasio/releases");
+    assert.equal(r.calls.length,0);
+    r.toggle();
+    assert.equal(r.calls.length,1);
+  }
+  assert.equal(run({unavailable:true}).calls.length,0);
+});
+test("automatic page view, minimized payload and revocation", () => {
+  const r=run();
+  assert.equal(r.calls.length,1);
+  assert.equal(r.storage.size,0);
   assert.deepEqual(r.calls[0].data,{type:"event",payload:{
     website:"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",hostname:"timox.github.io",
     url:"/timoxvasio/",referrer:"https://forum.renoise.com"}});
@@ -85,10 +97,8 @@ test("all existing HTML pages reference local probe exactly once; privacy page i
   assert.ok(!fs.readFileSync(path.join(root,"privacy/index.html"),"utf8").includes("audience.js"));
 });
 
-test("production configuration uses the selected website and requires opt-in", () => {
+test("production configuration uses the selected website and sends a page view by default", () => {
   const r = run({code: original});
-  assert.equal(r.calls.length, 0);
-  r.toggle();
   assert.equal(r.calls.length, 1);
   assert.equal(r.calls[0].url, "https://gateway.umami.is/api/send");
   assert.equal(r.calls[0].data.payload.website, "7f725552-5c91-4edb-9fb2-fd576abdaffe");

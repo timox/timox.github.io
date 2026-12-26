@@ -1,5 +1,5 @@
 # timox / audio projects
-Static English site. No external fonts or build step. An optional local audience probe requires visitor opt-in; navigation and downloads do not require JavaScript.
+Static English site. No external fonts or build step. An optional local audience probe runs by default with a browser opt-out; navigation and downloads do not require JavaScript.
 
 Preview: `python3 -m http.server 8000` from this directory.
 
@@ -94,4 +94,4 @@ SCMixer 0.2.43 Linux is a Debian 13 build only.
 
 ## Optional audience measurement
 
-See [scripts/audience/README.md](scripts/audience/README.md) for the comparison, activation checklist and event definitions. The Umami Cloud endpoint and public website ID are configured in the local probe; visitors must opt in.
+See [scripts/audience/README.md](scripts/audience/README.md) for the comparison, activation checklist and event definitions. The Umami Cloud endpoint and public website ID are configured in the local probe; visitors can opt out.
