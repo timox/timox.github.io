@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SC-VST 1.2.4 for Windows · Getting started</title>
+  <title>SC-VST 1.2.7 for Windows · Getting started</title>
   <meta name="description" content="Choose a SuperCollider VST3 for Windows. Process a track in Renoise or route Firefox through a plug-in to Ableton Live.">
   <link rel="icon" href="../assets/icon.svg">
   <link rel="canonical" href="https://timox.github.io/sc-vst/">
@@ -20,12 +20,12 @@
   <main>
     <section class="lead">
       <div>
-        <p class="label">1.2.4 · Windows x64</p>
+        <p class="label">1.2.7 · Windows x64</p>
         <h1>SC-VST</h1>
         <p>Two VST3 effects share a SuperCollider editor. Choose <strong>Direct</strong> to process a track in your DAW. Choose <strong>TimoxVasio SC FX</strong> to take audio from another app or send the result to one.</p>
         <div class="actions">
-          <a class="download" href="https://github.com/timox/SC-VST/releases/download/v1.2.4/Timox-SC-FX-Direct-1.2.4-Setup-x64.exe">Direct 1.2.4 ↓</a>
-          <a class="download" href="https://github.com/timox/SC-VST/releases/download/v1.2.4/TimoxVasio-SC-FX-1.2.4-Setup-x64.exe">TimoxVasio SC FX 1.2.4 ↓</a>
+          <a class="download" href="https://github.com/timox/SC-VST/releases/download/v1.2.7/Timox-SC-FX-Direct-1.2.7-Setup-x64.exe">Direct 1.2.7 ↓</a>
+          <a class="download" href="https://github.com/timox/SC-VST/releases/download/v1.2.7/TimoxVasio-SC-FX-1.2.7-Setup-x64.exe">TimoxVasio SC FX 1.2.7 ↓</a>
         </div>
         <p>Both can coexist. Accept the separate SuperCollider 3.14.1 x64 installation offered by Setup, even if you have SCMixer. Rescan VST3 effects in your host.</p>
         <p class="fine">Unsigned installers. <a href="#docs">Check the SHA256 sums and guides</a>.</p>
@@ -52,7 +52,7 @@
       <div>
         <p class="label">02</p>
         <h2>Edit the effect</h2>
-        <p>For builds with SC-DSP presets, use the <a href="../sc-dsp/">effect dictionary</a> to look up each control and its range.</p>
+        <p>For SC-DSP presets, use the <a href="../sc-dsp/">effect dictionary</a> to look up each control and its range.</p>
         <p>Open <strong>Fiche DSP</strong> to inspect the arguments of the selected function. In this EQ example, find the frequency control and check its range before changing it.</p>
         <p>In <strong>Fonction SuperCollider</strong>, edit the function and press <strong>Ctrl + Enter</strong> or click <strong>Évaluer le code</strong>. Turn Dry/Wet down to compare with the original loop.</p>
       </div>
@@ -89,7 +89,7 @@
     <section class="row" id="synthdef">
       <h2>Adapt a SuperCollider SynthDef</h2>
       <div>
-        <p><strong>Start with the SuperCollider source.</strong> In both SC-VST 1.2.4 effects, the editor takes a Function. The plug-in wraps it in a SynthDef and compiles it with sclang. A compiled <code>.scsyndef</code> file alone cannot be imported here.</p>
+        <p><strong>Start with the SuperCollider source.</strong> In both SC-VST 1.2.7 effects, the editor takes a Function. The plug-in wraps it in a SynthDef and compiles it with sclang. A compiled <code>.scsyndef</code> file alone cannot be imported here.</p>
         <h3>Try a stereo low-pass filter</h3>
         <p>Play a loop at low volume. Replace the contents of <strong>Fonction SuperCollider</strong> with this function in either Direct or TimoxVasio SC FX.</p>
         <pre><code>// @range freq 200 8000
@@ -105,16 +105,16 @@
           <li>Expose up to 16 numeric arguments after <code>input</code>. Give each a named <code>// @range</code> line with a minimum and maximum. The default range is 0 to 1.</li>
           <li>Use UGens available in the embedded engine. A buffer number or a custom UGen from a separate scsynth session does not bring that resource into the plug-in. Only evaluate source you trust.</li>
         </ul>
-        <p>Check the <a href="https://github.com/timox/SC-VST/blob/v1.2.4/direct/compile.scd">actual SynthDef wrapper</a> or try the <a href="../scmixer/#synthdef">same low-pass filter in SCMixer</a>.</p>
+        <p>Check the <a href="https://github.com/timox/SC-VST/blob/v1.2.7/direct/compile.scd">actual SynthDef wrapper</a> or try the <a href="../scmixer/#synthdef">same low-pass filter in SCMixer</a>.</p>
       </div>
     </section>
     <section class="row" id="docs">
       <h2>Guides in French</h2>
-      <div><p><a href="https://github.com/timox/SC-VST/blob/main/docs/quickstart.md">Three routing examples</a> · <a href="https://github.com/timox/SC-VST/blob/main/docs/guide-direct.md">Direct editor</a></p><p>These guides follow development. Check the <a href="https://github.com/timox/SC-VST/releases/tag/v1.2.4">release notes and SHA256SUMS</a> for version 1.2.4.</p></div>
+      <div><p><a href="https://github.com/timox/SC-VST/blob/main/docs/quickstart.md">Three routing examples</a> · <a href="https://github.com/timox/SC-VST/blob/main/docs/guide-direct.md">Direct editor</a></p><p>These guides follow development. Check the <a href="https://github.com/timox/SC-VST/releases/tag/v1.2.7">release notes and SHA256SUMS</a> for version 1.2.7.</p></div>
     </section>
     <section class="row" id="preview">
-      <h2>Development · 1.2.7</h2>
-      <div><p>Both development builds include <a href="../sc-dsp/">41 SC-DSP presets</a> with parameter notes. The five Mix 3 EQs smooth changes over 12 ms. The public 1.2.4 installers above predate these presets.</p><p>The relay checks the identity of published ports even when audio is idle. A failed HTTP check leaves the connection open. <a href="https://github.com/timox/SC-VST/blob/main/CHANGELOG.md">Development notes</a></p></div>
+      <h2>New in 1.2.7</h2>
+      <div><p>Both installers include <a href="../sc-dsp/">41 SC-DSP presets</a> with parameter notes. The five Mix 3 EQs smooth changes over 12 ms.</p><p>The relay checks the identity of published ports even when audio is idle. A failed HTTP check leaves the connection open. <a href="https://github.com/timox/SC-VST/blob/main/CHANGELOG.md">Changelog in French</a></p></div>
     </section>
   </main>
   <footer>

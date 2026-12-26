@@ -20,12 +20,12 @@
   <main>
     <section class="lead">
       <div>
-        <p class="label">0.2.44 · Windows x64 and Linux amd64</p>
+        <p class="label">Windows x64 0.2.49 · Linux amd64 0.2.44</p>
         <h1>SCMixer</h1>
         <p>SCMixer is a modular graphical environment for designing, routing and processing audio with SuperCollider.</p>
         <p>Build signal chains without writing SuperCollider code. Each processing unit (<em>SynthDef</em>) has a graphical interface and documentation. Inspect the DSP formula, adjust its parameters or create a reusable variant.</p>
         <p>The experimental design workspace turns a chain into a standalone Windows application with its own interface.</p>
-        <div class="actions"><a class="download" href="https://github.com/timox/SCMixer/releases/download/v0.2.44-windows-linux/SCMixer-0.2.44-Windows-Setup.exe">Windows 0.2.44 ↓</a><a href="../apt/" data-audience="scmixer_apt_guide">Linux via APT</a><a href="#docs">Guides &amp; checksums</a></div>
+        <div class="actions"><a class="download" href="https://github.com/timox/SCMixer/releases/download/v0.2.49-windows/SCMixer-0.2.49-Windows-Setup.exe">Windows 0.2.49 ↓</a><a href="../apt/" data-audience="scmixer_apt_guide">Linux via APT</a><a href="#docs">Guides &amp; checksums</a></div>
         <p><a href="#lanes">Lanes view</a> · <a href="#module">Design workspace</a> · <a href="#dictionary">SC-DSP</a> · <a href="#install">Installation</a> · <a href="#start">First session</a></p>
         <p class="fine">README · <a href="https://github.com/timox/SCMixer/blob/main/README.en.md">English</a> · <a lang="fr" hreflang="fr" href="https://github.com/timox/SCMixer/blob/main/README.md">Français</a></p>
       </div>
@@ -67,7 +67,7 @@
         <p>Send the four decks to <a href="https://github.com/timox/SCMixer/blob/main/docs/mixxx-timoxvasio-scmixer.md#un-compresseur-par-platine">four separate input lanes</a>. Insert a compressor in each lane before the decks meet at Master. Place probes before and after each compressor to compare levels and check for clipping.</p>
         <h3>One compressor for Renoise and Mixxx</h3>
         <p>Route both inputs through a transit lane called <strong>Music</strong>. Insert the compressor there and send Music to Master. Send the mic straight to Master and Cue so the Music compressor leaves the voice untouched.</p>
-        <p><a href="../timoxvasio/">TimoxVasio</a> brings the two applications into SCMixer on separate inputs on Windows. To use one interface directly, select ASIO direct or WASAPI direct in 0.2.44.</p>
+        <p><a href="../timoxvasio/">TimoxVasio</a> brings the two applications into SCMixer on separate inputs on Windows. To use one interface directly, select ASIO direct or WASAPI direct.</p>
       </div>
     </section>
     <section class="row" id="processing">
@@ -80,11 +80,11 @@
     </section>
     <section class="row illustrated" id="module">
       <div>
-        <p class="label">Design workspace · Experimental · 0.2.44</p>
+        <p class="label">Design workspace · Experimental</p>
         <h2>Build a standalone Windows module</h2>
         <p>Expose each deck’s filter frequency and lock the technical settings. Each source lane becomes one strip. Use four separate lanes for independent decks. Turn on DJ VCF on each one before saving the model. In this example all four low-pass filters start at 1 kHz with Q set to 0.707.</p>
         <p>In <strong>Couloirs → Session</strong>, choose <strong>Enregistrer comme modèle → Préparer la maquette… → Modifier la maquette…</strong>. Choose knobs, faders, meters and tabs. Uncheck a control to lock its value. The Notice lists those constants.</p>
-        <p>Save the layout and paste the validated JSON into <code>model</code> in the Windows workflow. A public build shares the model and sources. Extract the entire ZIP. The unsigned application runs on Windows x64 without SCMixer or SuperCollider. VST3, file playback and solo are unsupported. FaustCollision translation is experimental. Compare the sound with SCMixer and check CPU load before live use.</p>
+        <p>Save the layout, then choose <strong>Exporter → Lancer la compilation Windows</strong>. By default the model goes to <a href="https://github.com/timox/SCMixer-Builder">SCMixer-Builder</a>, a public repository. A public build shares the model and sources. For a confidential model, use a private copy. Extract the entire ZIP. The unsigned application runs on Windows x64 without installing SCMixer or SuperCollider. With MIDI, OSC or an audio file source, keep the bundled <code>supercollider</code> folder beside the EXE. VST3 and solo are unsupported. FaustCollision translation is experimental. Compare the sound with SCMixer and check CPU load before live use.</p>
         <p>With four DJ VCFs active and filter and EQ controls moving, the FMA module rendered 12 seconds in 0.787 s, down from 0.875 s. On the same Windows machine, scsynth took 1.011 s and the optional AVX2 build took 0.780 s. These offline tests exclude Qt, meters and audio drivers. <a href="module/#mesures">Offline method, limits and raw data (FR)</a></p>
         <p><a href="module/">Try the interactive mock-up (FR)</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/preparer-une-maquette-portable.md">Build guide (FR)</a></p>
       </div>
@@ -94,21 +94,21 @@
     </section>
     <section class="row illustrated" id="editor">
       <div>
-        <p class="label">0.2.45 · In development</p>
+        <p class="label">Layout editor · Windows 0.2.49</p>
         <h2>Arrange the controls</h2>
-        <p>In the updated editor, set the value of a locked control without changing the model or the session audio. Move and resize controls, choose a palette, set label fonts and select one of ten knob styles.</p>
+        <p>Set the value of a locked control without changing the model or the session audio. Move and resize controls, choose a palette, set label fonts and select one of ten knob styles.</p>
         <p>Detach the control surface into its own window. To start a build from the editor, enter a token under <strong>Exporter → Réglages GitHub…</strong>.</p>
       </div>
       <figure>
         <a href="../assets/scmixer/editeur-maquette-selection.png"><img src="../assets/scmixer/editeur-maquette-selection.png" width="1600" height="940" loading="lazy" alt="Layout editor showing the structure, properties of the selected control and the module surface."></a>
-        <figcaption>Development build · <a href="https://github.com/timox/SCMixer/blob/main/docs/preparer-une-maquette-portable.md">Layout and export guide (FR)</a></figcaption>
+        <figcaption>Editor screenshot from a 0.2.45 build · <a href="https://github.com/timox/SCMixer/blob/main/docs/preparer-une-maquette-portable.md">Layout and export guide (FR)</a></figcaption>
       </figure>
     </section>
     <section class="row" id="dictionary">
       <h2>SC-DSP · Shared dictionary</h2>
       <div>
-        <p>SCMixer 0.2.44 ships with the 41 effects in <a href="../sc-dsp/">SC-DSP 1.4.1</a>. The five <a href="../sc-dsp/#mix3">Mix 3 EQs</a> smooth control changes over 12 ms.</p>
-        <p>The development branch uses <a href="https://github.com/timox/SCMixer/blob/main/engine/src/contract/sc-dsp.json">SC-DSP 1.4.2</a>. Check the catalogue for parameters, sources and licenses. <a href="#synthdef">Adapt a SynthDef</a> · <a href="../credits/#sc-dsp">Effect credits</a></p>
+        <p>SCMixer includes the 41 effects in <a href="../sc-dsp/">SC-DSP</a>. Windows 0.2.49 uses catalogue 1.4.2 and Linux 0.2.44 uses 1.4.1. The five <a href="../sc-dsp/#mix3">Mix 3 EQs</a> smooth control changes over 12 ms.</p>
+        <p>Check the <a href="https://github.com/timox/SCMixer/blob/v0.2.49-windows/engine/src/contract/sc-dsp.json">1.4.2 catalogue</a> for parameters, sources and licenses. <a href="#synthdef">Adapt a SynthDef</a> · <a href="../credits/#sc-dsp">Effect credits</a></p>
       </div>
     </section>
     <section class="row" id="install">
@@ -122,15 +122,27 @@
     <section class="row" id="versions">
       <h2>Compatible versions</h2>
       <div>
-        <p>For routing between Windows applications, use TimoxVasio 1.16.4 (minimum 1.3.5 with API 2.0). Direct mode works without it. Linux APT installs SuperCollider from your distribution.</p>
-        <p>For processing inside Renoise or Live, <a href="../sc-vst/">SC-VST 1.2.4</a> offers a direct effect and a TimoxVasio insert. Both need a separate SuperCollider 3.14.1 x64 installation.</p>
+        <p>For routing between Windows applications, use TimoxVasio 1.17.2 (minimum 1.3.5 with API 2.0). Direct mode works without it. Linux APT installs SuperCollider from your distribution.</p>
+        <p>For processing inside Renoise or Live, <a href="../sc-vst/">SC-VST 1.2.7</a> offers a direct effect and a TimoxVasio insert. Both need a separate SuperCollider 3.14.1 x64 installation.</p>
+      </div>
+    </section>
+    <section class="row" id="new">
+      <h2>New in 0.2.49 for Windows</h2>
+      <div>
+        <ul>
+          <li>Place controls in tables, give each lane its own tab and add labels, level meters and X/Y surfaces to a standalone module.</li>
+          <li>Control the module over MIDI or OSC, choose its MIDI ports or present it as a MIDI device. The last option needs Windows 11 with Windows MIDI Services.</li>
+          <li>Read an audio file in the module.</li>
+          <li>Add a level meter or an X/Y surface to a lane from the library.</li>
+        </ul>
+        <p>Linux packages stay at 0.2.44. <a href="https://github.com/timox/SCMixer/releases/tag/v0.2.49-windows">Release notes</a></p>
       </div>
     </section>
     <section class="row" id="next">
-      <h2>New in 0.2.44</h2>
+      <h2>Controls introduced in 0.2.44</h2>
       <div>
         <p><a href="#preview">Trace a pair</a> · <a href="#tempo">Tempo and MIDI</a> · <a href="#offline">Render through Master</a> · <a href="module/">Interactive module (FR)</a></p>
-        <p><strong>The following controls are included in 0.2.44. The step-by-step guides use screenshots from earlier versions.</strong></p>
+        <p><strong>The following controls are available since 0.2.44. The step-by-step guides use screenshots from earlier versions.</strong></p>
         <h3>Use your interface without TimoxVasio</h3>
         <p>Choose <strong>ASIO direct</strong> or <strong>WASAPI direct</strong>, in shared or exclusive mode, to open one audio interface from SCMixer. You still need TimoxVasio to route audio between applications. <a href="https://github.com/timox/SCMixer/blob/main/docs/asio-direct.md">Audio modes in French</a></p>
         <h3>Trace four pairs in one lane</h3>
@@ -275,7 +287,7 @@
     </section>
     <section class="row" id="docs">
       <h2>Guides in French</h2>
-      <div><p><a href="https://github.com/timox/SCMixer/blob/main/docs/guide-demarrage.md">First session</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/renoise-timoxvasio-scmixer.md">Renoise</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/mixxx-timoxvasio-scmixer.md">Mixxx</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/mixxx-renoise-scmixer.md">Both apps</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/captures.md">Session gallery</a></p><p>Check the <a href="https://github.com/timox/SCMixer/releases/tag/v0.2.44-windows-linux">release notes and SHA256SUMS.txt</a> for Windows 0.2.44. On Linux, use <code>SHA256SUMS</code> from the same release.</p></div>
+      <div><p><a href="https://github.com/timox/SCMixer/blob/main/docs/guide-demarrage.md">First session</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/renoise-timoxvasio-scmixer.md">Renoise</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/mixxx-timoxvasio-scmixer.md">Mixxx</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/mixxx-renoise-scmixer.md">Both apps</a> · <a href="https://github.com/timox/SCMixer/blob/main/docs/captures.md">Session gallery</a></p><p>Check the <a href="https://github.com/timox/SCMixer/releases/tag/v0.2.49-windows">release notes and SHA256SUMS.txt</a> for Windows 0.2.49. On Linux, use <code>SHA256SUMS</code> from <a href="https://github.com/timox/SCMixer/releases/tag/v0.2.44-windows-linux">0.2.44</a>.</p></div>
     </section>
   </main>
   <footer>
