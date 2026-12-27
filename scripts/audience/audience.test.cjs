@@ -11,7 +11,7 @@ const disabled = original.replace(configPattern, 'endpoint: "", website: ""');
 const configured = original.replace(configPattern,
   'endpoint: "https://stats.example.test/api/send", website: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"');
 function run({ code = configured, host = "timox.github.io", pathname = "/timoxvasio/index.html",
-  consent = null, optOut = false, unavailable = false, navigator = {}, referrer = "https://forum.renoise.com/t/test?secret=abc#x" } = {}) {
+  consent = null, optOut = false, unavailable = false, navigator = {}, zone = "Europe/Paris", referrer = "https://forum.renoise.com/t/test?secret=abc#x" } = {}) {
   const calls = [], handlers = {}, storage = new Map(), nodes = [];
   const session = new Map();
   if (optOut) storage.set("timox-audience-consent", "no");
@@ -22,7 +22,7 @@ function run({ code = configured, host = "timox.github.io", pathname = "/timoxva
     createElement(tag) { const node = el(tag); nodes.push(node); return node; },
     createTextNode(value) { return value; },
     addEventListener(name, callback) { handlers[name] = callback; } };
-  vm.runInNewContext(code, { URL, location: { hostname: host, pathname, origin: "https://" + host,
+  vm.runInNewContext(code, { URL, Intl: {DateTimeFormat: () => ({resolvedOptions: () => { if (!zone) throw new Error("unavailable"); return {timeZone: zone}; }})}, location: { hostname: host, pathname, origin: "https://" + host,
     search:"?secret", hash:"#secret" }, navigator, window: {addEventListener() {}}, document: doc,
     sessionStorage: {getItem: k => session.get(k), setItem: (k,v) => session.set(k,v), removeItem: k => session.delete(k)},
     localStorage: unavailable ? undefined : {getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v), removeItem: k => storage.delete(k)},
@@ -58,7 +58,7 @@ test("automatic page view, minimized payload and revocation", () => {
   assert.equal(r.storage.size,0);
   assert.deepEqual(r.calls[0].data,{type:"event",payload:{
     website:"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",hostname:"timox.github.io",
-    url:"/timoxvasio/",referrer:"https://forum.renoise.com"}});
+    url:"/timoxvasio/",referrer:"https://forum.renoise.com",tag:"tz-europe"}});
   assert.equal(r.calls[0].req.credentials,"omit"); assert.equal(r.calls[0].req.referrerPolicy,"no-referrer");
   assert.equal(r.calls[0].req.keepalive,true);
   r.toggle(); r.click("https://github.com/timox/TimoxVasio/releases/download/v1/setup.exe");
@@ -102,6 +102,20 @@ test("declared automation is reported with the page view and never as an interac
   r.input("pointerdown");
   assert.deepEqual(r.calls.map(x=>x.data.payload.name),[undefined,"automated"]);
   assert.equal(run({navigator:{webdriver:true},optOut:true}).calls.length,0);
+});
+test("time zone is reduced to a broad area", () => {
+  for (const [zone,tag] of [["America/New_York","tz-america"],["America/Argentina/Salta","tz-america"],
+    ["UTC","tz-utc"],["Etc/UTC","tz-utc"],["Etc/GMT","tz-utc"],["Etc/GMT+5","tz-other"],
+    ["Asia/Tokyo","tz-asia"],["Private/Place","tz-other"],[null,"tz-other"]]) {
+    const r=run({zone}); assert.equal(r.calls[0].data.payload.tag,tag);
+    assert.ok(!r.calls[0].req.body.includes("York"));
+  }
+});
+test("language is sent only when well formed", () => {
+  for (const language of ["fr","fr-FR","zh-Hant-TW"])
+    assert.equal(run({navigator:{language}}).calls[0].data.payload.language,language);
+  for (const language of [undefined,"","C","en-US@posix","x".repeat(60)])
+    assert.ok(!("language" in run({navigator:{language}}).calls[0].data.payload));
 });
 test("unknown referrer is not transmitted", () => {
   const r=run({consent:"yes",referrer:"https://private.example/user?id=secret"});

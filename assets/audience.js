@@ -45,11 +45,26 @@
   const automated = navigator.webdriver === true;
   let interacted = false;
 
+  // Compared with the IP-based city in Umami, these help spot servers and VPNs.
+  // Only the continent-level zone is sent, never the exact time zone.
+  function coarseZone() {
+    try {
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (/^(?:Etc\/)?(?:UTC|UCT|GMT|Universal|Zulu|Greenwich)$/.test(zone)) return "tz-utc";
+      const area = /^(Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Europe|Indian|Pacific)\//.exec(zone);
+      return area ? "tz-" + area[1].toLowerCase() : "tz-other";
+    } catch { return "tz-other"; }
+  }
+  const tag = coarseZone();
+  const language = /^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,3}$/i.test(navigator.language || "") ?
+    navigator.language : "";
+
   function send(name) {
     if (!allowed || !enabled()) return;
-    const payload = { website: config.website, hostname: "timox.github.io", url: page, referrer };
+    const payload = { website: config.website, hostname: "timox.github.io", url: page, referrer, tag };
+    if (language) payload.language = language;
     if (name) payload.name = name;
-    // Do not attach full URLs, cookies, identifiers, screen or language.
+    // Do not attach full URLs, cookies, identifiers, screen or exact time zone.
     // The browser's normal IP and User-Agent are still visible to the receiver.
     try {
       fetch(endpoint.href, { method: "POST", credentials: "omit", referrerPolicy: "no-referrer",

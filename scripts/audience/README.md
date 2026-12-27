@@ -27,10 +27,12 @@ The endpoint and public website ID supplied by the maintainer are configured in 
 
 ## Event semantics
 
-- Page views: fixed allowlist of static HTML paths; no query strings, fragment, raw referrer, visitor ID, screen size or language in payload.
+- Page views: fixed allowlist of static HTML paths; no query strings, fragment, raw referrer, visitor ID, screen size or exact time zone in payload.
 - timoxvasio_download / scmixer_download: activation of direct GitHub release binary links (.exe, .deb, .zip).
 - timoxvasio_releases / scmixer_releases: release index or release notes link, not a binary download.
 - timoxvasio_apt_guide / scmixer_apt_guide: explicitly marked project-specific Linux guide links, not package installations.
+- language: the browser's main language (for example fr-FR), in Umami's language field; omitted if missing or malformed.
+- tag: broad area of the browser time zone: tz-utc, tz-europe, tz-america, tz-asia, tz-africa, tz-australia, tz-pacific, tz-atlantic, tz-indian, tz-arctic, tz-antarctica or tz-other. A US city with tz-utc or tz-asia and no interaction suggests a server or VPN; no single signal is proof.
 - automated: sent with the page view when `navigator.webdriver` is true. The browser declares that it is controlled by a program.
 - interaction: first trusted pointer press, key press or wheel scroll of a page load, outside the opt-out panel. Sent at most once, without key, position or target. Never sent by a browser that declares itself automated.
 - Referrer: origin only for a small allowlist (GitHub, Renoise, SuperCollider, common search/community sites); others and direct visits are unclassified.
