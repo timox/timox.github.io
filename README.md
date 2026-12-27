@@ -59,7 +59,8 @@ Review changes to main carefully, especially workflows and scripts.
 
 Publish stable GitHub Releases with SHA256SUMS (SCMixer) or SHA256SUMS.txt (TimoxVasio).
 See scripts/apt/build.py for accepted filenames and suites. Reusing an indexed
-version with different bytes fails the build. Three versions per package and suite
+version with different bytes fails the build in stable. In unstable, the package is
+left out with a warning and the rest of the site is still deployed. Three versions per package and suite
 are retained. Keep old releases available. Check the deployed /apt/ page after a run.
 
 ### Public unstable channel

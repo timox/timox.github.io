@@ -75,7 +75,7 @@ def snapshot():
     return inputs, hashlib.sha256(json.dumps(sorted(state)).encode()).hexdigest()
 
 
-def candidates(repo, checksum, rules, stable, revision):
+def candidates(repo, checksum, rules, stable, revision, published):
     for assets in stable:
         sums = None
         for filename, url in assets.items():
@@ -92,9 +92,19 @@ def candidates(repo, checksum, rules, stable, revision):
 
     # Fetch a single snapshot, even if a draft changes during the build.
     base = f'https://api.github.com/repos/timox/{repo}/contents'
+    drafts = {}
     for filename, digest in json.loads(fetch(f'{base}/manifest.json?ref={revision}')):
         if not re.fullmatch('[a-f0-9]{64}', digest):
             raise ValueError('Invalid draft digest')
+        drafts.setdefault(filename, set()).add(digest)
+    for filename, digests in sorted(drafts.items()):
+        # Several drafts can rebuild one version. Keep the published bytes, never guess.
+        if len(digests) > 1:
+            digests &= published
+        if len(digests) != 1:
+            print(f'::warning::{filename} was rebuilt without a new version and is left out of unstable')
+            continue
+        digest, = digests
         for pattern, name, suites in rules:
             if re.fullmatch(pattern, filename, re.ASCII):
                 yield filename, f'{base}/{digest}.deb?ref={revision}', digest, name, suites, '-unstable'
@@ -112,9 +122,10 @@ def build(root):
         history = {}
     inputs, fingerprint = snapshot()
     (root / 'inputs.sha256').write_text(fingerprint + '\n')
+    published = {digest for key, digest in history.items() if key.split('/')[0].endswith('-unstable')}
     packages = {suite + suffix: {} for suffix in ('', '-unstable') for suite in SUITES}
     for repo, (checksum, rules) in SOURCES.items():
-        for filename, url, digest, name, suites, suffix in candidates(repo, checksum, rules, *inputs[repo]):
+        for filename, url, digest, name, suites, suffix in candidates(repo, checksum, rules, *inputs[repo], published):
             path = root / 'pool' / ('unstable' if suffix else 'main') / name / filename
             path.parent.mkdir(parents=True, exist_ok=True)
             data = fetch(url)
@@ -132,6 +143,9 @@ def build(root):
             for suite in suites:
                 suite += suffix
                 key = f'{suite}/{name}/{version}'
+                if suffix and history.get(key, digest) != digest:
+                    print(f'::warning::{key} was rebuilt without a new version and is left out')
+                    continue
                 if history.setdefault(key, digest) != digest:
                     raise ValueError(f'Republished version {key}')
                 packages[suite].setdefault(name, {})[version] = path
