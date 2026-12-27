@@ -23,7 +23,8 @@
   <rect x="500" y="252" width="260" height="84" rx="10" fill="#0b6e70"/>
   <text x="630" y="288" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">Mixxx via TimoxVasio</text>
   <text x="630" y="312" font-size="16" fill="#e3f5f4" text-anchor="middle">Link participant for the deck</text>
-  <path d="M792 152H934M792 294H934" stroke="#0b6e70" stroke-width="2.5" marker-start="url(#c)" marker-end="url(#c)"/>
+  <path d="M792 152H934" stroke="#0b6e70" stroke-width="2.5" marker-start="url(#c)" marker-end="url(#c)"/>
+  <path d="M792 294H934" stroke="#0b6e70" stroke-width="2.5" marker-start="url(#c)" marker-end="url(#c)"/>
   <text x="863" y="219" font-size="16" font-weight="700" fill="#0b6e70" text-anchor="middle">Ableton Link</text>
   <text x="863" y="241" font-size="15" fill="#4c5866" text-anchor="middle">local network</text>
   <rect x="940" y="50" width="290" height="320" rx="14" fill="#f1ecfa" stroke="#c3b1e3"/>
