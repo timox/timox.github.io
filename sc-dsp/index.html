@@ -21,10 +21,10 @@
   <main>
     <section class="lead">
       <div>
-        <p class="label">SuperCollider / SC-DSP 1.4.1</p>
+        <p class="label">SuperCollider / SC-DSP 1.4.2</p>
         <h1>Effect dictionary<span>.</span></h1>
         <p>Find a sound, check its controls and read the SuperCollider expression behind it. All 41 effects are available in <a href="../scmixer/">SCMixer</a> and in <a href="../sc-vst/">SC-VST 1.2.7</a>.</p>
-        <div class="actions"><a class="download" href="#index">Browse effects</a><a href="#variants">Make a variant</a><a href="https://github.com/timox/SC-DSP/blob/b84defb88763aaeb477c13e8011ffcda027d2548/catalog.json">Catalogue JSON</a></div>
+        <div class="actions"><a class="download" href="#index">Browse effects</a><a href="#variants">Make a variant</a><a href="https://github.com/timox/SC-DSP/blob/1989d077429beb355b7a8bc6dfae3557391bdaa4/catalog.json">Catalogue JSON</a></div>
       </div>
       <figure>
         <a href="../assets/scmixer/gfx-rlpf.png"><img src="../assets/scmixer/gfx-rlpf.png" width="1920" height="1022" alt="SCMixer’s GFX RLPF sheet showing the RLPF.ar arguments, linked controls and code."></a>
@@ -42,6 +42,13 @@
         <div><h3><a href="#space">Space</a> <small>3</small></h3><a href="#scmixer.delay">Delay</a><a href="#scmixer.reverb">Reverb</a><a href="#scmixer.width">Stereo Width</a></div>
         <div><h3><a href="#dj">DJ</a> <small>4</small></h3><a href="#scmixer.djeq">DJ EQ 4</a><a href="#scmixer.djvcf">DJ VCF</a><a href="#scmixer.djcross">DJ Crossfader</a><a href="#scmixer.djmonitor">DJ Monitor</a></div>
         <div><h3><a href="#mix3">Mix 3</a> <small>5</small></h3><a href="#scmixer.mixwarmchannel">Mix3 Warm Channel</a><a href="#scmixer.mixwarmmaster">Mix3 Warm Master</a><a href="#scmixer.mixorbitmanual">Mix3 Orbit Manual</a><a href="#scmixer.mixorbitweb">Mix3 Orbit Web</a><a href="#scmixer.mixcr1604">Mix3 CR1604</a></div>
+      </div>
+    </section>
+    <section class="row" id="lowend">
+      <h2>In development · Low End</h2>
+      <div>
+        <p>Low End is a stereo Faust processor for kick and bass. It splits the signal at 50 to 300 Hz and adjusts attacks and sustained notes separately below that point. Six profiles share the same controls: Tight Kick, Deep Bass, Acid, Punch &amp; Sustain, Clean Low End and Warm Low End.</p>
+        <p>The profiles were tuned on synthetic signals. The processor has no limiter, so leave some headroom. It is separate from the 41 SuperCollider effects and is not in a public SCMixer or SC-VST release yet. <a href="https://github.com/timox/SC-DSP/tree/1989d077429beb355b7a8bc6dfae3557391bdaa4/LowEnd">Design and measurements (FR)</a></p>
       </div>
     </section>
     <section class="row">
