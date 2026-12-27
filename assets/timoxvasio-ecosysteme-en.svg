@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1040" width="1280" height="1040" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="TimoxVasio ecosystem. SC-DSP supplies its effects to SC-VST and SCMixer. SCMixer-Builder compiles an SCMixer model into a standalone Windows application. TimoxVasio connects SC-VST, SCMixer, ASIO and Windows software, the sound card and PipeWire on Linux.">
-<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b6e70"/></marker><marker id="c" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a86a00"/></marker><marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a5cb8"/></marker></defs>
-<rect width="1280" height="1040" rx="14" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1275" width="1280" height="1275" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="TimoxVasio ecosystem. SC-DSP supplies its effects to SC-VST and SCMixer. SCMixer-Builder compiles an SCMixer model into a standalone Windows application. TimoxVasio connects SC-VST, SCMixer, ASIO and Windows software, the sound card and PipeWire on Linux. In an Ableton Link session, TimoxVasio shares tempo and phase with Renoise, Traktor and Mixxx. An experimental audio relay for Linux and dedicated players are in preparation.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b6e70"/></marker><marker id="c" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a86a00"/></marker><marker id="b" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a5cb8"/></marker><marker id="l" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563a8"/></marker></defs>
+<rect width="1280" height="1275" rx="14" fill="#fff"/>
 <rect x="400" y="30" width="280" height="86" rx="10" fill="#efe9fa" stroke="#7a5cb8" stroke-width="1.5"/>
 <text x="540.0" y="69.0" font-size="23" fill="#1d2733" text-anchor="middle" font-weight="700">SC-DSP</text>
 <text x="540.0" y="92.0" font-size="17" fill="#4c5866" text-anchor="middle">41 SuperCollider effects</text>
@@ -84,12 +84,39 @@
 <text x="1105.0" y="862.0" font-size="17" fill="#4c5866" text-anchor="middle">PipeWire graph</text>
 <path d="M1105 716L1105 794" fill="none" stroke="#0b6e70" stroke-width="3.5" marker-end="url(#a)" marker-start="url(#a)"/>
 <text x="1119" y="762" font-size="17" fill="#4c5866" text-anchor="start">network</text>
-<rect x="30" y="920" width="1220" height="56" rx="10" fill="#fff" stroke="#7a5cb8" stroke-width="1.5" stroke-dasharray="6 5"/>
-<text x="640" y="954" font-size="17" fill="#4c5866" text-anchor="middle"><tspan font-weight="700" fill="#1d2733">timox.github.io</tspan> · documentation, SC-DSP dictionary and APT repository for Linux packages</text>
-<path d="M330 1008L380 1008" fill="none" stroke="#0b6e70" stroke-width="3.5" marker-end="url(#a)"/>
-<text x="396" y="1014" font-size="17" fill="#4c5866" text-anchor="start">audio</text>
-<path d="M500 1008L550 1008" fill="none" stroke="#a86a00" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#c)"/>
-<text x="566" y="1014" font-size="17" fill="#4c5866" text-anchor="start">control</text>
-<path d="M720 1008L770 1008" fill="none" stroke="#7a5cb8" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#b)"/>
-<text x="786" y="1014" font-size="17" fill="#4c5866" text-anchor="start">integration and build</text>
+<path d="M640 716L640 944" fill="none" stroke="#2563a8" stroke-width="3" marker-end="url(#l)" marker-start="url(#l)"/>
+<text x="654" y="926" font-size="17" fill="#4c5866" text-anchor="start">Link: tempo, beat phase, Start and Stop</text>
+<rect x="30" y="950" width="1220" height="180" rx="10" fill="#e9f1fb" stroke="#2563a8" stroke-width="2"/>
+<text x="50" y="988" font-size="23" fill="#1d2733" font-weight="700">Ableton Link session</text>
+<text x="300" y="987" font-size="17" fill="#4c5866">applications stay in time on the local network</text>
+<rect x="50" y="1012" width="275" height="104" rx="10" fill="#fff" stroke="#2563a8" stroke-width="1.5"/>
+<text x="187.5" y="1049" font-size="19" fill="#1d2733" text-anchor="middle" font-weight="700">Link applications</text>
+<text x="187.5" y="1072" font-size="17" fill="#4c5866" text-anchor="middle">Renoise, Traktor,</text>
+<text x="187.5" y="1095" font-size="17" fill="#4c5866" text-anchor="middle">Live…</text>
+<rect x="351" y="1012" width="275" height="104" rx="10" fill="#fff" stroke="#2563a8" stroke-width="1.5"/>
+<text x="488.5" y="1049" font-size="19" fill="#1d2733" text-anchor="middle" font-weight="700">Mixxx</text>
+<text x="488.5" y="1072" font-size="17" fill="#4c5866" text-anchor="middle">joins with a script</text>
+<text x="488.5" y="1095" font-size="17" fill="#4c5866" text-anchor="middle">through TimoxVasio</text>
+<rect x="652" y="1012" width="275" height="104" rx="10" fill="#fff" stroke="#2563a8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="789.5" y="1049" font-size="19" fill="#1d2733" text-anchor="middle" font-weight="700">Dedicated players</text>
+<text x="789.5" y="1072" font-size="17" fill="#4c5866" text-anchor="middle">planned: audio and</text>
+<text x="789.5" y="1095" font-size="17" fill="#4c5866" text-anchor="middle">tempo sync</text>
+<rect x="953" y="1012" width="275" height="104" rx="10" fill="#fff" stroke="#2563a8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="1090.5" y="1049" font-size="19" fill="#1d2733" text-anchor="middle" font-weight="700">Linux relay</text>
+<text x="1090.5" y="1072" font-size="17" fill="#4c5866" text-anchor="middle">soon, experimental:</text>
+<text x="1090.5" y="1095" font-size="17" fill="#4c5866" text-anchor="middle">audio only</text>
+<path d="M1105 892L1105 1006" fill="none" stroke="#0b6e70" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="30" y="1155" width="1220" height="56" rx="10" fill="#fff" stroke="#7a5cb8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="640" y="1189" font-size="17" fill="#4c5866" text-anchor="middle"><tspan font-weight="700" fill="#1d2733">timox.github.io</tspan> · documentation, SC-DSP dictionary and APT repository for Linux packages</text>
+<path d="M150 1243L200 1243" fill="none" stroke="#0b6e70" stroke-width="3.5" marker-end="url(#a)"/>
+<text x="216" y="1249" font-size="17" fill="#4c5866" text-anchor="start">audio</text>
+<path d="M310 1243L360 1243" fill="none" stroke="#a86a00" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#c)"/>
+<text x="376" y="1249" font-size="17" fill="#4c5866" text-anchor="start">control</text>
+<path d="M890 1243L940 1243" fill="none" stroke="#7a5cb8" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#b)"/>
+<text x="956" y="1249" font-size="17" fill="#4c5866" text-anchor="start">integration and build</text>
+
+<path d="M490 1243L540 1243" fill="none" stroke="#2563a8" stroke-width="3" marker-end="url(#l)"/>
+<text x="556" y="1249" font-size="17" fill="#4c5866">Link</text>
+<rect x="670" y="1232" width="50" height="22" rx="5" fill="#fff" stroke="#2563a8" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="736" y="1249" font-size="17" fill="#4c5866">in preparation</text>
 </svg>

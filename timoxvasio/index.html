@@ -20,19 +20,19 @@
   <main>
     <section class="lead">
       <div>
-        <p class="label">Windows 10 / 11 · x64 · Public release 1.17.2</p>
+        <p class="label">Windows 10 / 11 · x64 · Public release 1.18.10</p>
         <h1>TimoxVasio<span>.</span></h1>
         <p>TimoxVasio is free and open-source software for audio virtualization and routing on Windows.</p>
         <p>Its virtual ASIO driver lets several applications share one interface and exchange audio in real time. Route individual ASIO and WASAPI channels in the same graph with <a href="latency/">little added latency</a>.</p>
         <p>Automate routes through the API or send audio over the network to PipeWire on Linux.</p>
         <p class="actions" id="downloads">
-          <a class="download" href="https://github.com/timox/TimoxVasio/releases/download/v1.17.2/TimoxVasio-1.17.2-Setup.exe">Windows 1.17.2 ↓</a>
-          <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.17.2">Notes and checksums</a>
+          <a class="download" href="https://github.com/timox/TimoxVasio/releases/download/v1.18.10/TimoxVasio-1.18.10-Setup.exe">Windows 1.18.10 ↓</a>
+          <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.18.10">Notes and checksums</a>
           <a href="../apt/#stable" data-audience="timoxvasio_apt_guide">Linux · PWAR and SDK</a>
           <a href="latency/">SSL 12 latency tests</a>
         </p>
-        <p class="fine"><a href="#remote">Version 1.17.2</a> adds browser control, a single log view and a separate view for MIDI clock.</p>
-        <p><a href="#usage">Routing diagrams</a> · <a href="#install">Install</a> · <a href="#limits">Known limitations</a> · <a href="#docs">API and SDK</a> · <a href="#new">Changes</a></p>
+        <p class="fine"><a href="#release">Version 1.18.10</a> adds an Ableton Link workspace, brings Mixxx into the session and keeps audio running while you edit cables.</p>
+        <p><a href="#usage">Routing diagrams</a> · <a href="#install">Install</a> · <a href="#link">Mixxx and Link</a> · <a href="#limits">Known limitations</a> · <a href="#docs">API and SDK</a> · <a href="#new">Changes</a></p>
         <a lang="fr" hreflang="fr" href="https://github.com/timox/TimoxVasio/blob/main/docs/guide-illustre.md">Guide illustré en français ↗</a>
         <p class="fine">README · <a href="https://github.com/timox/TimoxVasio/blob/main/README.en.md">English</a> · <a lang="fr" hreflang="fr" href="https://github.com/timox/TimoxVasio/blob/main/README.md">Français</a></p>
       </div>
@@ -49,6 +49,7 @@
           <li>Mix channels independently and <a href="#signal-quality">measure a connection</a>.</li>
           <li><a href="#midi">Route MIDI and clock messages</a> between applications and hardware.</li>
           <li>Send audio to another PC with <a href="#routing">PWAR</a> and control routes with the <a href="#docs">API and C++ SDK</a>.</li>
+          <li><a href="#link">Bring Mixxx into an Ableton Link session</a> with a script.</li>
           <li><a href="#remote">Control the engine from a browser</a> on a trusted network.</li>
         </ul>
       </div>
@@ -85,7 +86,7 @@
         <p><a href="../scmixer/#lanes">SCMixer</a> receives the separate inputs and processes them with SuperCollider. To process a track inside a VST3 host, use <a href="../sc-vst/">Timox SC FX Direct</a>. Choose TimoxVasio SC FX to connect the insert to other applications. Both plug-ins need a separate SuperCollider 3.14.1 x64 installation.</p>
         <p>SCMixer and SC-VST share the <a href="../sc-dsp/">SC-DSP</a> effects. <a href="https://github.com/timox/SCMixer-Builder">SCMixer-Builder</a> compiles an SCMixer model into a standalone Windows application (experimental).</p>
         <figure>
-          <a href="../assets/timoxvasio-ecosysteme-en.svg"><img src="../assets/timoxvasio-ecosysteme-en.svg" width="1280" height="1040" loading="lazy" alt="SC-DSP feeds SC-VST and SCMixer. SCMixer-Builder compiles an SCMixer model into a standalone Windows app. TimoxVasio connects SC-VST, SCMixer, ASIO and Windows software, the sound card and PipeWire on Linux."></a>
+          <a href="../assets/timoxvasio-ecosysteme-en.svg"><img src="../assets/timoxvasio-ecosysteme-en.svg" width="1280" height="1275" loading="lazy" alt="SC-DSP feeds SC-VST and SCMixer. SCMixer-Builder compiles an SCMixer model into a standalone Windows app. TimoxVasio connects SC-VST, SCMixer, ASIO and Windows software, the sound card and PipeWire on Linux. In an Ableton Link session, TimoxVasio shares tempo and phase with Renoise, Traktor and Mixxx. An experimental audio relay for Linux and dedicated players are in preparation."></a>
           <figcaption><a href="../assets/timoxvasio-ecosysteme-en.svg">Open full size</a></figcaption>
         </figure>
       </div>
@@ -94,7 +95,7 @@
       <div>
         <h2>Install on Windows</h2>
         <p>Use Windows 10 or 11 x64 and 64-bit ASIO applications. <a href="#downloads">Download the installer</a> and choose your output in the assistant on first launch.</p>
-        <p class="fine">Setup 1.17.2 includes ASIO driver 1.2.10. Close audio apps before installation. Driver registration requires administrator rights. Restart the apps afterwards.</p>
+        <p class="fine">Setup 1.18.10 includes ASIO driver 1.2.10. Close audio apps before installation. Driver registration requires administrator rights. Restart the apps afterwards.</p>
       </div>
       <figure>
         <a href="../assets/setup-assistant.png"><img src="../assets/setup-assistant.png" width="1920" height="1032" alt="Setup assistant showing the Windows output option and a list of installed ASIO drivers. Open full size."></a>
@@ -117,7 +118,7 @@
       <div>
         <p>Choose <strong>TimoxConsole</strong> in Setup for a guided session. Start the engine, then launch the Start menu shortcut or run this command in PowerShell from the installation directory.</p>
         <pre><code>.\bin\TimoxConsole.exe setup</code></pre>
-        <p>See the <a href="https://github.com/timox/TimoxVasio/blob/main/docs/API_QUICKSTART.en.md">routing API</a> to automate connections. For your own client, select <strong>C++ client SDK</strong> in Setup or extract the SDK 1.4.0 ZIP from the <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.17.2">1.17.2 release</a>. The ZIP includes the console and example code. Install the engine and driver separately.</p>
+        <p>See the <a href="https://github.com/timox/TimoxVasio/blob/main/docs/API_QUICKSTART.en.md">routing API</a> to automate connections. For your own client, select <strong>C++ client SDK</strong> in Setup or extract the SDK 1.4.1 ZIP from the <a href="https://github.com/timox/TimoxVasio/releases/tag/v1.18.10">1.18.10 release</a>. The ZIP includes the console and example code. Install the engine and driver separately.</p>
       </div>
     </section>
     <section class="row">
@@ -179,6 +180,39 @@
         <p>If the module stalls, try <strong>Restart MIDI module</strong> first. Save your work before restarting Windows MIDI Services. This interrupts MIDI for every app. A forced stop requires separate confirmation.</p>
       </div>
     </section>
+    <section class="row diagram" id="link">
+      <h2>Bring Mixxx into an Ableton Link session</h2>
+      <figure>
+        <a href="../assets/mixxx-link-en.svg"><img src="../assets/mixxx-link-en.svg" width="1260" height="470" loading="lazy" alt="The Mixette Link Peer script exchanges tempo and phase with TimoxVasio over a private MIDI port, which joins the Link session on behalf of the Mixxx deck alongside Renoise, Traktor and other Link apps."></a>
+        <figcaption>Requires TimoxVasio 1.18.10. <a href="../assets/mixxx-link-en.svg">Open full size</a></figcaption>
+      </figure>
+    </section>
+    <section class="row" id="link-setup">
+      <h2>One script in Mixxx, one participant in TimoxVasio</h2>
+      <div>
+        <p>With the <strong>Mixette Link Peer</strong> script, a Mixxx deck shares tempo and beat phase with Renoise, Traktor or any other Link application. TimoxVasio joins the session on behalf of the deck. Move the pitch fader in Mixxx and the other applications follow. Change the tempo elsewhere and the deck follows.</p>
+        <p>Mixxx follows Link here, not MIDI clock. The script and TimoxVasio exchange tempo and phase as MIDI control messages over a virtual port reserved for them.</p>
+        <p>The script is kept in the <a href="https://github.com/timox/k3/tree/main/mixxx_midi_clock">k3 repository</a> with the author’s other Mixxx files. It works without a Xone K3.</p>
+        <h3>Connect a deck</h3>
+        <ol>
+          <li>Start the MIDI module in TimoxVasio. Open <strong>Ableton Link → Connect Mixxx</strong>, select a MIDI group used only by Mixxx and choose <strong>Connect</strong>. Review any conflicting routes before you confirm that they can be disabled.</li>
+          <li>Copy <a href="https://github.com/timox/k3/blob/main/mixxx_midi_clock/MixetteFollow.js"><code>MixetteFollow.js</code></a> and <a href="https://github.com/timox/k3/blob/main/mixxx_midi_clock/MixettePeer.midi.xml"><code>MixettePeer.midi.xml</code></a> to <code>%LOCALAPPDATA%\Mixxx\controllers</code>. In Mixxx, open <strong>Preferences → Controllers</strong> and enable only <strong>Mixette Link Peer</strong> on that group.</li>
+          <li>Load a track with an analysed beat grid on deck 1. Turn <strong>SYNC</strong> off on that deck and press play. To use another deck, change <code>deck</code> at the top of the script.</li>
+          <li>Enable Link in the other applications. In TimoxVasio, check for <strong>Connected · Deck 1</strong> and <strong>Following tempo</strong>. The card compares the tempo received with the deck’s tempo and shows how early or late the deck is in milliseconds.</li>
+        </ol>
+        <h3>Share Start and Stop</h3>
+        <p>Playback stays manual by default. In Mixxx 2.5 or later, tick <strong>Share Start/Stop</strong> in the mapping settings and cue the first beat. In TimoxVasio, tick <strong>Standalone Link</strong>. <strong>Start</strong> and <strong>Stop</strong> then control the deck.</p>
+        <p>A <strong>Start on next bar</strong> button is in development for the release after 1.18.10.</p>
+        <h3>Limits</h3>
+        <ul>
+          <li>The script handles one deck and sets its pitch range to ±50% while connected. It never moves the playhead.</li>
+          <li>Any participant can change the tempo. The session history warns when it jumps back and forth.</li>
+          <li>The displayed phase excludes the delay of your audio interface. If Mixxx sounds late, raise <code>advanceMs</code> in the script.</li>
+        </ul>
+        <p>To send MIDI clock from Mixxx to a drum machine without Link, use the separate <strong>Mixette MIDI Clock</strong> mapping from the same folder.</p>
+        <p><a href="https://github.com/timox/k3/tree/main/mixxx_midi_clock#readme">Script guide (FR)</a> · <a href="https://github.com/timox/TimoxVasio/blob/main/docs/MIDI_PATCHBAY.en.md#delegating-one-link-participant-to-mixxx">Link guide</a></p>
+      </div>
+    </section>
     <section class="row" id="new">
       <h2>Since 1.5.17</h2>
       <div>
@@ -191,10 +225,25 @@
         <p>Since 1.16.5, typing a negative route gain applies it only when you confirm the value. Level and LUFS calculations run outside the audio callback. The ASIO driver waits for the engine to signal sample rate and buffer changes. The API adds <code>virtualSoundCard.changed</code>. <a href="https://github.com/timox/TimoxVasio/blob/main/CHANGELOG.md">Changelog in French</a></p>
       </div>
     </section>
-    <section class="row" id="remote">
-      <h2>New in 1.17.2</h2>
+    <section class="row" id="release">
+      <h2>New in 1.18.10</h2>
       <div>
-        <p>This is the first public release since 1.16.4 and includes the changes from 1.16.5 to 1.17.1. <a href="https://github.com/timox/TimoxVasio/blob/main/CHANGELOG.md">Changelog in French</a></p>
+        <ul>
+          <li>The <strong>Ableton Link</strong> workspace shows tempo, phase and connections. Tick <strong>Standalone Link</strong> to set the BPM, tap the tempo or send Start and Stop, even with the MIDI module stopped.</li>
+          <li><a href="#link">A Mixxx deck can join the session</a> and TimoxVasio shows how closely it follows.</li>
+          <li><strong>Link Lead</strong> lets an incoming MIDI clock set the tempo of the Link session.</li>
+          <li>The MIDI <strong>Overview</strong> traces each signal from source to destination and lists filtered or missing paths.</li>
+          <li>ASIO audio keeps running while you connect and disconnect cables.</li>
+        </ul>
+        <p><a href="https://github.com/timox/TimoxVasio/releases/tag/v1.18.10">Release notes (FR)</a></p>
+        <h3>In preparation</h3>
+        <p>An experimental relay will carry Link Audio between the session and PipeWire on Linux. It transports audio only and leaves tempo to the applications. Dedicated Link players with both audio and tempo sync are planned after that.</p>
+      </div>
+    </section>
+    <section class="row" id="remote">
+      <h2>Since 1.17.2</h2>
+      <div>
+        <p>Version 1.17.2 introduced these features. <a href="https://github.com/timox/TimoxVasio/blob/main/CHANGELOG.md">Changelog in French</a></p>
         <h3>Follow the MIDI clock</h3>
         <p>The separate <strong>Clock</strong> view shows which device sends the clock, what the generator follows and which devices receive it. The generator can halve or double the incoming tempo. With Ableton Link, MIDI devices receive Start at the beginning of the bar and Stop when playback stops. <strong>Link clock</strong> adds a second clock beside the source selected for <strong>Clock out</strong>.</p>
         <h3>Control the PC from a phone</h3>

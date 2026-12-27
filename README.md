@@ -13,6 +13,10 @@ The homepage and `timoxvasio/index.html` distinguish the latest verified Windows
 
 The [setup assistant screenshot](https://github.com/timox/TimoxVasio/blob/v1.4.4/docs/images/timoxvasio-assistant-demarrage.png) comes from the TimoxVasio illustrated guide. Keep the caption aligned with the version shown in the screenshot.
 
+## Mixxx and Ableton Link
+
+The `#link` sections of `timoxvasio/index.html` cover the Mixette Link Peer script, which lives in [timox/k3](https://github.com/timox/k3/tree/main/mixxx_midi_clock) and needs TimoxVasio 1.18.10 or later. Move **Start on next bar** out of the in-development note once a public release contains it. Keep the steps in line with that README and the TimoxVasio MIDI guide.
+
 ## Illustrated guides and credits
 
 Label features that are only on a main branch as in development, and move them into the main guide once a public release contains them.
@@ -25,7 +29,7 @@ Update `credits/index.html` when studying a new project or integrating code. Lin
 
 ## SC-DSP dictionary
 
-The static [dictionary](sc-dsp/) documents [SC-DSP 1.4.1](https://github.com/timox/SC-DSP/blob/b84defb88763aaeb477c13e8011ffcda027d2548/catalog.json). When updating the catalogue, compare each effect ID, expression, parameter order, range, unit and default with that file. Keep the index, credits and version in sync. The [GFX RLPF screenshot](https://github.com/timox/SCMixer/blob/main/docs/images/renoise-decembre/gfx-rlpf.png) illustrates the older clipboard label.
+The static [dictionary](sc-dsp/) documents [SC-DSP 1.4.2](https://github.com/timox/SC-DSP/blob/1989d077429beb355b7a8bc6dfae3557391bdaa4/catalog.json). When updating the catalogue, compare each effect ID, expression, parameter order, range, unit and default with that file. Keep the index, credits and version in sync. The [GFX RLPF screenshot](https://github.com/timox/SCMixer/blob/main/docs/images/renoise-decembre/gfx-rlpf.png) illustrates the older clipboard label.
 
 ## Signed Linux repository
 
