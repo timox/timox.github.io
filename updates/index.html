@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>December 2026 · timox audio updates</title>
-<meta name="description" content="TimoxVasio 1.17.2, SCMixer 0.2.51, SC-VST 1.2.7 and a script that brings Mixxx into an Ableton Link session.">
+<meta name="description" content="TimoxVasio 1.18.10, SCMixer 0.2.51, SC-VST 1.2.7 and a script that brings Mixxx into an Ableton Link session.">
 <link rel="canonical" href="https://timox.github.io/updates/">
 <link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/home.css">
 <style>
@@ -19,10 +19,11 @@ h2,p{margin:0 0 1em}h2{font-size:1.4rem}small{color:var(--muted);display:block;f
 <div><p>Mix four decks with individual EQ and filter controls. Trace each stereo pair in the <a href="../scmixer/#lanes">Lanes view</a> and compare two probes to locate a level change. On Windows, choose direct ASIO or WASAPI for a single interface, or TimoxVasio for routing between apps.</p>
 <p>The experimental PipeWire build runs on Debian 13 and Ubuntu 26.04, amd64. Use stable APT for these packages. The experimental standalone editor can turn a saved session into a standalone Windows application. <a href="../scmixer/#new">Version 0.2.51</a> adds a digital filter, a maximizer and spectrographs you can place on a link. It also splits a source into as many as eight stereo pairs. Linux catches up with Windows.</p>
 <p><a href="../scmixer/#next">Four-deck setup</a> · <a href="../apt/#stable" data-audience="scmixer_apt_guide">APT packages</a> · <a href="../scmixer/module/">Standalone editor (FR)</a> · <a href="https://github.com/timox/SCMixer/releases/tag/v0.2.51-windows-linux">Downloads and changes</a></p></div></section>
-<section><h2>TimoxVasio<small>Public 1.17.2 · 1.18 in development</small></h2>
-<div><p>Version 1.17.2 uses driver 1.2.10. It combines log views, records who changed a setting and lets one approved device edit routes from a browser on a trusted network. A separate Clock view shows MIDI clock sources and receivers, and MIDI devices follow Ableton Link Start and Stop.</p>
-<p><strong>In development for 1.18</strong> · <a href="../timoxvasio/#link">A Mixxx script lets a deck join an Ableton Link session</a> with Renoise, Traktor and other Link apps. TimoxVasio hosts the participant, can start playback on the next bar and shows how early or late the deck is.</p>
-<p>On Linux, use the SDK 1.4.0 to control the PC over SSH or PWAR 0.1.0~alpha.3 to receive audio in PipeWire. Both packages are in stable APT.</p>
+<section><h2>TimoxVasio<small>Public 1.18.10</small></h2>
+<div><p>Version 1.18.10 adds an <a href="../timoxvasio/#release">Ableton Link workspace</a> with tap tempo, Start and Stop. Audio keeps running while you edit cables. The ASIO driver stays at 1.2.10.</p>
+<p><a href="../timoxvasio/#link">A Mixxx script lets a deck join the Link session</a> with Renoise, Traktor and other Link apps. TimoxVasio joins on its behalf and shows how early or late the deck is.</p>
+<p><strong>In preparation</strong> · An experimental Linux relay for Link Audio, audio only, then dedicated Link players with audio and tempo sync.</p>
+<p>On Linux, use the SDK 1.4.1 to control the PC over SSH or PWAR 0.1.0~alpha.3 to receive audio in PipeWire. Both packages are in stable APT.</p>
 <p><a href="../timoxvasio/#downloads">Windows setup</a> · <a href="../timoxvasio/#usage">Routing diagrams</a> · <a href="../timoxvasio/#remote">Remote access</a> · <a href="../apt/#stable" data-audience="timoxvasio_apt_guide">Linux packages</a> · <a href="../#ecosystem">Ecosystem diagram</a></p></div></section>
 <section><h2>SC-DSP 1.4.2<small>41 effects</small></h2>
 <div><p>Five new Mix 3 profiles bring the total to 41. Compare the two Orbit models to hear how different crossover frequencies change the same three controls. Gain, cutoff and bypass changes use 12 ms smoothing. Version 1.4.2 only edits the help text.</p>

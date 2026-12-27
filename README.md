@@ -15,7 +15,7 @@ The [setup assistant screenshot](https://github.com/timox/TimoxVasio/blob/v1.4.4
 
 ## Mixxx and Ableton Link
 
-The `#link` sections of `timoxvasio/index.html` cover the Mixette Link Peer script, which lives in [timox/k3](https://github.com/timox/k3/tree/main/mixxx_midi_clock) and depends on TimoxVasio 1.18. Remove the in-development label once 1.18 is public. Keep the steps in line with that README and the TimoxVasio MIDI guide.
+The `#link` sections of `timoxvasio/index.html` cover the Mixette Link Peer script, which lives in [timox/k3](https://github.com/timox/k3/tree/main/mixxx_midi_clock) and needs TimoxVasio 1.18.10 or later. Move **Start on next bar** out of the in-development note once a public release contains it. Keep the steps in line with that README and the TimoxVasio MIDI guide.
 
 ## Illustrated guides and credits
 
